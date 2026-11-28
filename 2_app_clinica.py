@@ -26,7 +26,37 @@ from ficha_clinica_real import renderizar_ficha_real
 # ==============================================================================
 # 1. TEMA VISUAL Y COMPONENTES ESTILO COPILOT STUDIO
 # ==============================================================================
-def apply_copilot_theme():
+        /* Cargador centrado estilo Copilot */
+        .copilot-loader-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(248, 250, 252, 0.78);
+            backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .copilot-spinner {
+            width: 30px;  /* 25% más grande que los 24px estándar */
+            height: 30px;
+            border: 3.5px solid #BFDBFE;
+            border-top: 3.5px solid #0F6CBD;
+            border-radius: 50%;
+            animation: spin-copilot 0.8s linear infinite;
+            margin-bottom: 12px;
+        }
+        .copilot-loader-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #0F172A;
+        }
+        @keyframes spin-copilot {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
     st.markdown("""
     <style>
         #MainMenu, footer, header {visibility: hidden;}
@@ -680,7 +710,15 @@ if vista_activa == "🩺 Consulta Clínica":
             "   - SI HAY SOSPECHA CLÍNICA DE DISFAGIA SIN FEES/VFSS: Mantén 'adaptacion_dietetica_iddsi' vacío ('') o limita la indicación exclusivamente a derivación instrumental ('Contraindicada la modificación empírica de consistencias; derivar a FEES/VFSS antes de pautar dieta') sin nombrar niveles IDDSI."
         )
 
-        with st.spinner("Sintetizando evidencia clínica y verificando cortafuegos de seguridad..."):
+        loader = st.empty()
+        loader.markdown("""
+        <div class="copilot-loader-overlay">
+            <div class="copilot-spinner"></div>
+            <div class="copilot-loader-text">Analizando...</div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        try:
             for intento in range(1, 4):
                 try:
                     llm_activo = LlamaOpenAI(model="gpt-4o", temperature=0.1 if intento == 1 else 0.0)
@@ -690,6 +728,9 @@ if vista_activa == "🩺 Consulta Clínica":
                     break
                 except ValidationError as e:
                     prompt += f"\nCORRECCIÓN (Intento {intento}): {e}"
+        finally:
+            loader.empty()
+
 
     if "reporte" in st.session_state:
         reporte = st.session_state["reporte"]
