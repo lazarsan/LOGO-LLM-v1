@@ -26,7 +26,11 @@ from ficha_clinica_real import renderizar_ficha_real
 # ==============================================================================
 # 1. TEMA VISUAL Y COMPONENTES ESTILO COPILOT STUDIO
 # ==============================================================================
-        /* Cargador centrado estilo Copilot */
+def apply_copilot_theme():
+    st.markdown("""
+    <style>
+        /* ... resto de estilos anteriores ... */
+
         .copilot-loader-overlay {
             position: fixed;
             top: 0; left: 0; width: 100vw; height: 100vh;
@@ -39,7 +43,7 @@ from ficha_clinica_real import renderizar_ficha_real
             z-index: 9999;
         }
         .copilot-spinner {
-            width: 30px;  /* 25% más grande que los 24px estándar */
+            width: 30px;
             height: 30px;
             border: 3.5px solid #BFDBFE;
             border-top: 3.5px solid #0F6CBD;
@@ -56,6 +60,8 @@ from ficha_clinica_real import renderizar_ficha_real
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+    </style>
+    """, unsafe_allow_html=True)
 
     st.markdown("""
     <style>
