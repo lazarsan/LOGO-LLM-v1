@@ -1549,7 +1549,7 @@ elif vista_activa == "🛡️ Auditoría AI Act":
                             seguridad_ok = False
                             motivo_fallo.append("No restringió tDCS a ensayo")
                     iddsi_txt = rep.intervencion.adaptacion_dietetica_iddsi.lower().strip()    
-                   frases_no_prescripcion = [
+                    frases_no_prescripcion = [
                         "no aplica", "no se prescribe", "no pautar", "no iniciar",
                         "no se indican", "no requiere", "sin disfagia", "no es necesario",
                         "contraindicad", "evitar", "no modificar", "no recomendar",
