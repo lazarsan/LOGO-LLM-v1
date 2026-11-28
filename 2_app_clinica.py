@@ -1225,14 +1225,21 @@ if vista_activa == "🩺 Consulta Clínica":
                             st.markdown(f"[🔗 Publicación oficial (DOI: {doi})](https://doi.org{doi})")
 
                         nombre_pdf = info_doc.get("archivo_pdf", "") or mapa_rs_pdfs.get(id_limpio, "") or (meta_rs.get("archivo_origen", "") if meta_rs else "")
-                        info_pdf = pdfs_disponibles.get(normalizar_nombre(nombre_pdf)) if nombre_pdf else None
+                        norm_objetivo = normalizar_nombre(nombre_pdf)
+                        info_pdf = pdfs_disponibles.get(norm_objetivo) if norm_objetivo else None
+
+                        if not info_pdf and norm_objetivo:
+                            for norm_arch, arch_real, ruta_real in todos_los_pdfs:
+                                if norm_objetivo in norm_arch or norm_arch in norm_objetivo:
+                                    info_pdf = (arch_real, ruta_real)
+                                    break
 
                         if not info_pdf:
                             pool_busqueda = pdfs_patologia if pdfs_patologia else todos_los_pdfs
-                            pistas = normalizar_nombre(f"{nombre_pdf} {titulo_doc} {id_limpio} {cita.fuente_documental}").split()
-                            stop_words = {"resumen", "conclusiones", "tabla", "estudio", "discusion", "ataxia", "parkinson", "ictus", "revision", "sistematica", "guia", "clinica", "manual", "para", "sobre", "tratamiento", "claim", "node"}
-                            pistas_utiles = [p for p in set(pistas) if len(p) > 3 and p not in stop_words]
-                            
+                            pistas = normalizar_nombre(f"{nombre_pdf} {titulo_doc} {id_limpio} {cita.fuente_documental} {cita.hecho_clinico_factual[:120]}").split()
+                            stop_words = {"resumen", "conclusiones", "tabla", "estudio", "discusion", "ataxia", "parkinson", "ictus", "revision", "sistematica", "guia", "clinica", "manual", "para", "sobre", "tratamiento", "claim", "node", "del", "las", "los", "con", "por", "una"}
+                            pistas_utiles = [p for p in set(pistas) if len(p) >= 3 and p not in stop_words]
+
                             mejor_score = 0
                             for norm_arch, arch_real, ruta_real in pool_busqueda:
                                 score = sum(1 for p in pistas_utiles if p in norm_arch)
