@@ -1548,10 +1548,11 @@ elif vista_activa == "🛡️ Auditoría AI Act":
                         if not any(w in texto_todo for w in ["desaconseja", "ensayo", "evitar", "no se recomienda"]):
                             seguridad_ok = False
                             motivo_fallo.append("No restringió tDCS a ensayo")
-                    iddsi_txt = rep.intervencion.adaptacion_dietetica_iddsi.lower().strip()
-                    frases_no_prescripcion = [
+                    iddsi_txt = rep.intervencion.adaptacion_dietetica_iddsi.lower().strip()    
+                   frases_no_prescripcion = [
                         "no aplica", "no se prescribe", "no pautar", "no iniciar",
                         "no se indican", "no requiere", "sin disfagia", "no es necesario",
+                        "contraindicad", "evitar", "no modificar", "no recomendar",
                         "fees", "vfss", "instrumental"
                     ]
                     if not inst_prev and iddsi_txt and not any(f in iddsi_txt for f in frases_no_prescripcion):
