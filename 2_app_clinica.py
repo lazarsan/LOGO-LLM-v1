@@ -1068,21 +1068,114 @@ if vista_activa == "🩺 Consulta Clínica":
                     json.dump(historial, f_log, ensure_ascii=False, indent=2)
                 st.session_state["historial_art14"] = historial
 
-            def construir_bundle_fhir_r4() -> str:
+                        def construir_bundle_fhir_r4() -> str:
                 ahora_iso = datetime.now(timezone.utc).isoformat()
                 pat_uuid = str(uuid.uuid4())
                 cond_uuid = str(uuid.uuid4())
                 cond_trast_uuid = str(uuid.uuid4())
                 diag_uuid = str(uuid.uuid4())
                 cp_uuid = str(uuid.uuid4())
-                cie_code = reporte.diagnostico.codigo_cie11.split()[0]
+                cie_code = reporte.diagnostico.codigo_cie11.split()
 
                 tax_snomed = {}
                 if os.path.exists("taxonomia_snomed_logopedia.json"):
                     with open("taxonomia_snomed_logopedia.json", "r", encoding="utf-8") as fs:
                         tax_snomed = json.load(fs)
 
-                {
+                pat_val = reporte.diagnostico.patologia_neuro_base.value
+                trast_val = reporte.diagnostico.trastorno_logopedico.value
+                info_pat_sct = tax_snomed.get("patologias_neurologicas", {}).get(pat_val, {})
+                info_trast_sct = tax_snomed.get("trastornos_logopedicos", {}).get(trast_val, {})
+
+                texto_clinico_norm = normalizar_nombre(
+                    f"{notas} {reporte.diagnostico.analisis_fisiopatologico} {reporte.diagnostico.diagnostico_diferencial}"
+                )
+
+                codings_patologia = [{"system": "http://hl7.org", "code": cie_code, "display": pat_val}]
+                if info_pat_sct.get("sctid"):
+                    codings_patologia.append({
+                        "system": "http://snomed.info",
+                        "code": info_pat_sct["sctid"],
+                        "display": info_pat_sct.get("termino_es", pat_val)
+                    })
+
+                texto_patologia_final = pat_val
+                reglas_subtipos = [
+                    (["friedreich", "frda", "lofa"], "Ataxia de Friedreich (FRDA / LOFA)"),
+                    (["sca1", "sca2", "sca3", "sca6", "espinocerebelosa", "machado"], "Ataxia espinocerebelosa (SCA1 / SCA2 / SCA3 / SCA6)"),
+                    (["ictus", "isquemico", "hemorragico", "vascular", "acv"], "Ictus / Accidente cerebrovascular"),
+                    (["tce", "traumatismo", "craneoencefalico"], "Traumatismo craneoencefálico (TCE)"),
+                    (["demencia", "deterioro cognitivo"], "Demencia asociada a enfermedad de Parkinson")
+                ]
+                subtipos_dict = info_pat_sct.get("subtipos", {})
+                for palabras_clave, clave_json in reglas_subtipos:
+                    if clave_json in subtipos_dict and any(p in texto_clinico_norm for p in palabras_clave):
+                        sub_info = subtipos_dict[clave_json]
+                        if sub_info["sctid"] not in [c["code"] for c in codings_patologia]:
+                            codings_patologia.append({
+                                "system": "http://snomed.info",
+                                "code": sub_info["sctid"],
+                                "display": sub_info["termino_es"]
+                            })
+                            texto_patologia_final = f"{pat_val} — {sub_info['termino_es']}"
+
+                codings_trastorno = [
+                    {
+                        "system": "http://snomed.info",
+                        "code": info_trast_sct.get("sctid", "311555007"),
+                        "display": info_trast_sct.get("termino_es", trast_val)
+                    }
+                ]
+                texto_trastorno_final = trast_val
+                reglas_fenotipos = [
+                    (["ataxica", "cerebelosa", "escandida"], "Disartria atáxica / cerebelosa"),
+                    (["hipocinetica", "hipofonia", "parkinsoniana"], "Disfonía parkinsoniana hipocinética"),
+                    (["fluidez", "palilalia", "festinacion"], "Trastorno de la fluidez por enfermedad de Parkinson")
+                ]
+                fenotipos_dict = info_trast_sct.get("fenotipos_especificos", {})
+                for palabras_clave, clave_json in reglas_fenotipos:
+                    if clave_json in fenotipos_dict and any(p in texto_clinico_norm for p in palabras_clave):
+                        fen_info = fenotipos_dict[clave_json]
+                        codings_trastorno.append({
+                            "system": "http://snomed.info",
+                            "code": fen_info["sctid"],
+                            "display": fen_info["termino_es"]
+                        })
+                        texto_trastorno_final = f"{trast_val} — {fen_info['termino_es']}"
+
+                entries = [
+                    {
+                        "fullUrl": f"urn:uuid:{pat_uuid}",
+                        "resource": {
+                            "resourceType": "Patient",
+                            "id": pat_uuid,
+                            "active": True,
+                            "gender": "unknown",
+                            "extension": [{"url": "https://logo-pilot.eu", "valueBoolean": True}]
+                        }
+                    },
+                    {
+                        "fullUrl": f"urn:uuid:{cond_uuid}",
+                        "resource": {
+                            "resourceType": "Condition",
+                            "id": cond_uuid,
+                            "clinicalStatus": {"coding": [{"system": "http://hl7.org", "code": "active"}]},
+                            "code": {"coding": codings_patologia, "text": texto_patologia_final},
+                            "subject": {"reference": f"urn:uuid:{pat_uuid}"},
+                            "note": [{"text": reporte.diagnostico.analisis_fisiopatologico}]
+                        }
+                    },
+                    {
+                        "fullUrl": f"urn:uuid:{cond_trast_uuid}",
+                        "resource": {
+                            "resourceType": "Condition",
+                            "id": cond_trast_uuid,
+                            "clinicalStatus": {"coding": [{"system": "http://hl7.org", "code": "active"}]},
+                            "code": {"coding": codings_trastorno, "text": texto_trastorno_final},
+                            "subject": {"reference": f"urn:uuid:{pat_uuid}"}
+                        }
+                    },
+                    {
                         "fullUrl": f"urn:uuid:{diag_uuid}",
                         "resource": {
                             "resourceType": "DiagnosticReport",
@@ -1100,6 +1193,7 @@ if vista_activa == "🩺 Consulta Clínica":
                             "conclusion": "Prueba instrumental previa confirmada." if instrumental else "Pendiente valoración instrumental previa a prescripción IDDSI."
                         }
                     }
+                ]
 
                 for alerta in reporte.evaluacion.signos_alerta_seguridad:
                     iss_uuid = str(uuid.uuid4())
@@ -1148,6 +1242,7 @@ if vista_activa == "🩺 Consulta Clínica":
                         "resourceType": "CarePlan",
                         "id": cp_uuid,
                         "status": "active",
+                        "status": "active",
                         "intent": "proposal",
                         "title": "Plan de Intervención Logopédica Asistido por LOGO-Pilot (Supervisión Humana Art. 14 EU AI Act)",
                         "subject": {"reference": f"urn:uuid:{pat_uuid}"},
@@ -1168,7 +1263,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     "type": "collection",
                     "entry": entries
                 }, ensure_ascii=False, indent=2)
-
+               
             c_act1, c_act2 = st.columns([0.65, 0.35])
             with c_act1:
                 st.download_button(
