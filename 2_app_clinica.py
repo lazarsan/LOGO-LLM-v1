@@ -30,18 +30,40 @@ def apply_copilot_theme():
     st.markdown("""
     <style>
         /* Diccionario de acrónimos con tooltip al pasar el ratón */
-        abbr.acronimo-clinico {
+                /* Tooltip instantáneo CSS puro (no bloqueado por Streamlit) */
+        .acronimo-clinico {
             text-decoration: underline dotted #0F6CBD 1.5px;
             text-underline-offset: 3px;
             cursor: help;
             color: inherit;
             font-weight: 500;
             position: relative;
+            display: inline-block;
         }
-        abbr.acronimo-clinico:hover {
+        .acronimo-clinico:hover {
             background-color: #EFF6FF;
             color: #0F6CBD;
             border-radius: 3px;
+        }
+        .acronimo-clinico:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0F172A;
+            color: #F8FAFC;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 400;
+            line-height: 1.35;
+            white-space: normal;
+            width: max-content;
+            max-width: 260px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+            z-index: 99999;
+            pointer-events: none;
         }
 
         /* ... resto de estilos anteriores ... */
@@ -227,17 +249,15 @@ DICCIONARIO_ACRONIMOS = {
 }
 
 def enriquecer_acronimos(texto_html: str) -> str:
-    """Envuelve los acrónimos conocidos en <abbr title='...'> sin romper etiquetas HTML existentes."""
-    # Ordenamos de mayor a menor longitud para evitar colisiones (ej. mFARS antes que FARS)
+    """Envuelve los acrónimos conocidos en un span con tooltip CSS instantáneo."""
     claves_ordenadas = sorted(DICCIONARIO_ACRONIMOS.keys(), key=len, reverse=True)
     patron = r'\b(' + '|'.join(re.escape(k) for k in claves_ordenadas) + r')\b'
 
-    # Dividimos por etiquetas HTML (<...>) para no reemplazar texto dentro de atributos
     partes = re.split(r'(<[^>]+>)', texto_html)
     for i in range(0, len(partes), 2):
         partes[i] = re.sub(
             patron,
-            lambda m: f'<abbr class="acronimo-clinico" title="{html.escape(DICCIONARIO_ACRONIMOS[m.group(1)])}">{m.group(1)}</abbr>',
+            lambda m: f'<span class="acronimo-clinico" data-tooltip="{html.escape(DICCIONARIO_ACRONIMOS[m.group(1)])}">{m.group(1)}</span>',
             partes[i]
         )
     return "".join(partes)
@@ -261,14 +281,14 @@ def renderizar_ficha_resumen_caso(caso_dict: dict):
 
     dilema_html = (
         f'<div style="margin-top:0.65rem; padding-top:0.55rem; border-top:1px dashed #E2E8F0; color:#0F6CBD; font-size:0.86rem;">'
-        f'<strong>Consulta clínica:</strong> {dilema}</div>'
+        f'<strong>Consulta clínica:</strong> {enriquecer_acronimos(dilema)}</div>'
     ) if dilema else ""
 
     html_tarjeta = (
         f'<div class="copilot-card" style="background:#FFFFFF; border-left: 4px solid #0F6CBD;">'
         f'<div class="card-header"><span class="card-title">{cid}</span><span class="pill pill-info">Ficha Estructurada</span></div>'
-        f'<div style="font-weight:600; color:#1E293B; font-size:0.9rem; margin-bottom:0.4rem;">{titulo}</div>'
-        f'<div style="color:#475569; font-size:0.86rem; line-height:1.5;">{historia}</div>'
+        f'<div style="font-weight:600; color:#1E293B; font-size:0.9rem; margin-bottom:0.4rem;">{enriquecer_acronimos(titulo)}</div>'
+        f'<div style="color:#475569; font-size:0.86rem; line-height:1.5;">{enriquecer_acronimos(historia)}</div>'
         f'{dilema_html}</div>'
     )
     st.markdown(html_tarjeta, unsafe_allow_html=True)
