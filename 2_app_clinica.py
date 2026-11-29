@@ -1080,7 +1080,6 @@ if vista_activa == "🩺 Consulta Clínica":
                             "conclusion": "Prueba instrumental previa confirmada." if instrumental else "Pendiente valoración instrumental previa a prescripción IDDSI."
                         }
                     }
-                ]
 
                 for alerta in reporte.evaluacion.signos_alerta_seguridad:
                     iss_uuid = str(uuid.uuid4())
