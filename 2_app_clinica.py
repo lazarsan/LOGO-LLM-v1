@@ -1068,7 +1068,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     json.dump(historial, f_log, ensure_ascii=False, indent=2)
                 st.session_state["historial_art14"] = historial
 
-             def construir_bundle_fhir_r4() -> str:
+            def construir_bundle_fhir_r4() -> str:
                 ahora_iso = datetime.now(timezone.utc).isoformat()
                 pat_uuid = str(uuid.uuid4())
                 cond_uuid = str(uuid.uuid4())
