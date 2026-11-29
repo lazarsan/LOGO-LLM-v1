@@ -1,99 +1,132 @@
 {
-  "sistema_terminologico": "http://snomed.info",
-  "version_edicion": "SNOMED CT International / Extensión SNS España",
+  "metadata": {
+    "version": "2.0",
+    "sistema": "SNOMED CT (http://snomed.info)",
+    "idioma_preferente": "es",
+    "nota_regulatoria": "Mapeo terminológico de referencia para prototipo CDSS LOGO-Pilot. Verificar contra la Edición Nacional para España del Ministerio de Sanidad antes de despliegue hospitalario en producción."
+  },
   "patologias_neurologicas": {
     "Daño Cerebral Adquirido": {
       "sctid": "127295002",
-      "fsn": "Traumatic or non-traumatic brain injury (disorder)",
-      "termino_es": "Lesión cerebral adquirida",
+      "termino_es": "Lesión cerebral adquirida / traumática",
+      "fsn": "Traumatic brain injury (disorder)",
+      "cie11_ref": "8B11 / 8B20 / NA07",
       "subtipos": {
-        "ictus_isquemico": {"sctid": "422504002", "termino_es": "Ictus isquémico"},
-        "ictus_hemorragico": {"sctid": "230706003", "termino_es": "Ictus hemorrágico"},
-        "tce": {"sctid": "127295002", "termino_es": "Traumatismo craneoencefálico"}
+        "Ictus / Accidente cerebrovascular": {
+          "sctid": "230690007",
+          "termino_es": "Accidente cerebrovascular",
+          "fsn": "Cerebrovascular accident (disorder)"
+        },
+        "Traumatismo craneoencefálico (TCE)": {
+          "sctid": "127295002",
+          "termino_es": "Traumatismo craneoencefálico",
+          "fsn": "Traumatic brain injury (disorder)"
+        }
       }
     },
     "Enfermedad de Parkinson": {
       "sctid": "49049000",
+      "termino_es": "Enfermedad de Parkinson",
       "fsn": "Parkinson's disease (disorder)",
-      "termino_es": "Enfermedad de Parkinson"
+      "cie11_ref": "8A00.0",
+      "subtipos": {
+        "Demencia asociada a enfermedad de Parkinson": {
+          "sctid": "425390006",
+          "termino_es": "Demencia asociada a la enfermedad de Parkinson",
+          "fsn": "Dementia associated with Parkinson's disease (disorder)"
+        }
+      }
     },
     "Ataxia Hereditaria": {
-      "sctid": "85102008",
-      "fsn": "Hereditary ataxia (disorder)",
+      "sctid": "73211009",
       "termino_es": "Ataxia hereditaria",
+      "fsn": "Hereditary ataxia (disorder)",
+      "cie11_ref": "8A03.10",
       "subtipos": {
-        "friedreich": {"sctid": "192900001", "termino_es": "Ataxia de Friedreich"},
-        "espinocerebelosa": {"sctid": "230233000", "termino_es": "Ataxia espinocerebelosa (SCA)"}
+        "Ataxia de Friedreich (FRDA / LOFA)": {
+          "sctid": "10394003",
+          "termino_es": "Ataxia de Friedreich",
+          "fsn": "Friedreich ataxia (disorder)"
+        },
+        "Ataxia espinocerebelosa (SCA1 / SCA2 / SCA3 / SCA6)": {
+          "sctid": "129609000",
+          "termino_es": "Ataxia espinocerebelosa",
+          "fsn": "Spinocerebellar ataxia (disorder)"
+        }
       }
     }
   },
   "trastornos_logopedicos": {
     "Disfagia Neurogénica": {
       "sctid": "40739000",
-      "fsn": "Oropharyngeal dysphagia (disorder)",
-      "termino_es": "Disfagia orofaríngea neurogénica",
+      "termino_es": "Disfagia neurogénica",
+      "fsn": "Neurogenic dysphagia (disorder)",
       "hallazgos_asociados": {
-        "aspiracion_silente": {"sctid": "426976009", "termino_es": "Aspiración silente"},
-        "penetracion_laringea": {"sctid": "71341000119105", "termino_es": "Penetración laríngea"}
+        "Aspiración en vía aérea / silente": {
+          "sctid": "413585005",
+          "termino_es": "Aspiración en tracto respiratorio",
+          "fsn": "Aspiration into respiratory tract (disorder)"
+        }
       }
     },
     "Disartria": {
       "sctid": "8011004",
-      "fsn": "Dysarthria (disorder)",
       "termino_es": "Disartria",
-      "subtipos": {
-        "ataxica": {"sctid": "229668001", "termino_es": "Disartria atáxica"},
-        "hipocinetica": {"sctid": "229667006", "termino_es": "Disartria hipocinética"}
+      "fsn": "Dysarthria (disorder)",
+      "fenotipos_especificos": {
+        "Disartria atáxica / cerebelosa": {
+          "sctid": "76628002",
+          "termino_es": "Disartria atáxica",
+          "fsn": "Ataxic dysarthria (disorder)"
+        },
+        "Disfonía parkinsoniana hipocinética": {
+          "sctid": "51100001",
+          "termino_es": "Disfonía parkinsoniana hipocinética",
+          "fsn": "Hypokinetic parkinsonian dysphonia (disorder)"
+        },
+        "Trastorno de la fluidez por enfermedad de Parkinson": {
+          "sctid": "15755701000119105",
+          "termino_es": "Trastorno de la fluidez debido a enfermedad de Parkinson",
+          "fsn": "Fluency disorder due to Parkinson disease (disorder)"
+        }
       }
     },
     "Afasia": {
       "sctid": "87486003",
-      "fsn": "Aphasia (disorder)",
-      "termino_es": "Afasia"
+      "termino_es": "Afasia",
+      "fsn": "Aphasia (disorder)"
     },
     "Dispraxia / Apraxia del Habla / Orofacial": {
-      "sctid": "229721007",
-      "fsn": "Apraxia of speech (disorder)",
-      "termino_es": "Apraxia del habla / Dispraxia orofacial"
+      "sctid": "708248009",
+      "termino_es": "Apraxia del habla",
+      "fsn": "Apraxia of speech (disorder)"
     }
   },
-  "procedimientos_diagnosticos": {
-    "VFSS": {
-      "sctid": "409052002",
-      "fsn": "Videofluoroscopic swallowing study (procedure)",
-      "termino_es": "Videofluoroscopia de la deglución (VFSS)"
-    },
-    "FEES": {
-      "sctid": "444831000124102",
-      "fsn": "Fiberoptic endoscopic evaluation of swallowing (procedure)",
-      "termino_es": "Evaluación endoscópica de la deglución por fibra óptica (FEES)"
-    },
-    "evaluacion_logopedica": {
+  "procedimientos_logopedicos": {
+    "evaluacion_funcional": {
       "sctid": "225368008",
-      "fsn": "Speech and language assessment (procedure)",
-      "termino_es": "Evaluación logopédica funcional"
-    }
-  },
-  "intervenciones_logopedicas": {
+      "termino_es": "Evaluación logopédica funcional",
+      "fsn": "Speech and language therapy assessment (procedure)"
+    },
+    "vfss": {
+      "sctid": "409052002",
+      "termino_es": "Estudio videofluoroscópico de la deglución (VFSS)",
+      "fsn": "Videofluoroscopic swallowing study (procedure)"
+    },
+    "fees": {
+      "sctid": "444831000124102",
+      "termino_es": "Evaluación endoscópica de la deglución por fibra óptica (FEES)",
+      "fsn": "Fiberoptic endoscopic evaluation of swallowing (procedure)"
+    },
     "terapia_deglucion": {
       "sctid": "229065009",
-      "fsn": "Swallowing therapy (regime/therapy)",
-      "termino_es": "Terapia de rehabilitación y compensación de la deglución"
+      "termino_es": "Terapia de rehabilitación y compensación de la deglución",
+      "fsn": "Swallowing therapy (regime/therapy)"
     },
-    "terapia_habla_voz": {
+    "terapia_habla_lenguaje": {
       "sctid": "311555007",
-      "fsn": "Speech and language therapy (regime/therapy)",
-      "termino_es": "Terapia del habla, voz y lenguaje"
-    },
-    "modificacion_dietetica": {
-      "sctid": "183051005",
-      "fsn": "Dietary modification (regime/therapy)",
-      "termino_es": "Modificación de texturas y viscosidades dietéticas (IDDSI)"
-    },
-    "caa": {
-      "sctid": "229064008",
-      "fsn": "Augmentative and alternative communication therapy (regime/therapy)",
-      "termino_es": "Intervención con Comunicación Aumentativa y Alternativa (CAA)"
+      "termino_es": "Terapia del habla, voz y lenguaje",
+      "fsn": "Speech and language therapy (regime/therapy)"
     }
   }
 }
