@@ -245,7 +245,7 @@ DICCIONARIO_ACRONIMOS = {
     "GRADE": "Grading of Recommendations Assessment, Development and Evaluation (sistema de certeza de evidencia)",
     "CIE-11": "Clasificación Internacional de Enfermedades, 11.ª revisión (OMS)",
     "FHIR": "Fast Healthcare Interoperability Resources (estándar HL7 de interoperabilidad clínica)",
-    "CAA": "Comunicación Aumentativa y Alternativa"
+    "CAA": "Comunicación Aumentativa y Alternativa",
 
     # --- Semiología Neurológica y Estándares SNOMED CT ---
     "LOFA": "Late-Onset Friedreich's Ataxia (Ataxia de Friedreich de inicio tardío, >25 años)",
