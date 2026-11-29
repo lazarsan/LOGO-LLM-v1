@@ -28,6 +28,20 @@ from ficha_clinica_real import renderizar_ficha_real
 # ==============================================================================
 def apply_copilot_theme():
     st.markdown("""
+            /* Diccionario de acrónimos con tooltip al pasar el ratón */
+        abbr.acronimo-clinico {
+            text-decoration: underline dotted #0F6CBD 1.5px;
+            text-underline-offset: 3px;
+            cursor: help;
+            color: inherit;
+            font-weight: 500;
+            position: relative;
+        }
+        abbr.acronimo-clinico:hover {
+            background-color: #EFF6FF;
+            color: #0F6CBD;
+            border-radius: 3px;
+        }
     <style>
         /* ... resto de estilos anteriores ... */
 
@@ -150,15 +164,90 @@ def limpiar_estado_anterior():
     st.session_state.pop("ensayos_externos", None)
     st.session_state.pop("enlaces_externos", None)
 
+DICCIONARIO_ACRONIMOS = {
+    # --- Deglución e Instrumental ---
+    "FEES": "Evaluación Endoscópica de la Deglución por Fibra Óptica (Fiberoptic Endoscopic Evaluation of Swallowing)",
+    "VFSS": "Estudio Videofluoroscópico de la Deglución (Videofluoroscopic Swallowing Study)",
+    "MECV-V": "Método de Exploración Clínica Volumen-Viscosidad (cribado clínico de disfagia orofaríngea)",
+    "EAT-10": "Eating Assessment Tool-10 (cuestionario de despistaje de síntomas de disfagia)",
+    "IDDSI": "Iniciativa Internacional de Estandarización de Dietas para la Disfagia (niveles 0 a 7)",
+    "PAS": "Penetration-Aspiration Scale (escala de penetración-aspiración de Rosenbek, 1–8)",
+
+    # --- Afasia y Lenguaje (DCA) ---
+    "TBDA": "Test de Boston para el Diagnóstico de las Afasias",
+    "BDAE": "Boston Diagnostic Aphasia Examination (Test de Boston para el Diagnóstico de las Afasias)",
+    "BETA-R": "Batería para la Evaluación de los Trastornos Afásicos (Revisada)",
+    "BETA": "Batería para la Evaluación de los Trastornos Afásicos",
+    "BNT": "Boston Naming Test (Test de Denominación de Boston)",
+    "TT": "Token Test (Test de las Fichas para comprensión auditiva)",
+    "WAB-R": "Western Aphasia Battery-Revised (Batería de Afasias de Western Revisada)",
+    "WAB": "Western Aphasia Battery (Batería de Afasias de Western)",
+    "PALPA": "Psycholinguistic Assessments of Language Processing in Aphasia (Evaluación del Procesamiento Lingüístico)",
+    "EPLA": "Evaluación del Procesamiento Lingüístico en la Afasia (adaptación española de PALPA)",
+    "INCOG": "Guías internacionales de rehabilitación cognitivo-comunicativa tras TCE (INCOG 2.0)",
+
+    # --- Disartria y Voz (Parkinson / DCA / Ataxias) ---
+    "FDA-2": "Frenchay Dysarthria Assessment-2 (Escala de Evaluación de la Disartria de Frenchay)",
+    "PED": "Protocolo de Evaluación de la Disartria",
+    "ROMP": "Radboud Oral Motor Inventory for Parkinson's Disease (Escala de Motricidad Oral de Radboud)",
+    "Radboud": "Escala de Motricidad Oral de Radboud (valoración de habla, deglución y sialorrea en Parkinson)",
+    "CAPE-V": "Consensus Auditory-Perceptual Evaluation of Voice (evaluación perceptiva de la voz)",
+    "VHI": "Voice Handicap Index (Índice de Incapacidad Vocal — impacto funcional en hipofonía)",
+    "LSVT": "Lee Silverman Voice Treatment (terapia intensiva de voz de alta amplitud en Parkinson)",
+
+    # --- Dispraxia / Apraxia del Habla ---
+    "ABA-2": "Apraxia Battery for Adults-2 (Batería de Apraxia para Adultos)",
+    "ASRS": "Apraxia of Speech Rating Scale (Escala de Calificación de la Apraxia del Habla)",
+    "PBF": "Protocolos de Praxias Bucofaciales y Verbales",
+
+    # --- Neuromodulación, Fuerza y Escalas Neurológicas ---
+    "NMES": "Estimulación Eléctrica Neuromuscular (Neuromuscular Electrical Stimulation)",
+    "EMST": "Entrenamiento de la Fuerza Muscular Espiratoria (Expiratory Muscle Strength Training)",
+    "MEP": "Presión Espiratoria Máxima (Maximal Expiratory Pressure)",
+    "tDCS": "Estimulación Transcraneal por Corriente Directa (Transcranial Direct Current Stimulation)",
+    "SARA": "Scale for the Assessment and Rating of Ataxia (escala de gravedad de la ataxia, 0–40)",
+    "mFARS": "Modified Friedreich's Ataxia Rating Scale (escala clínica funcional modificada para Friedreich)",
+    "FARS": "Friedreich's Ataxia Rating Scale (escala específica para Ataxia de Friedreich)",
+
+    # --- Patologías, Metodología y Estándares ---
+    "DCA": "Daño Cerebral Adquirido",
+    "TCE": "Traumatismo Craneoencefálico",
+    "EP": "Enfermedad de Parkinson",
+    "AH": "Ataxia Hereditaria",
+    "FRDA": "Ataxia de Friedreich (Friedreich's Ataxia)",
+    "SCA": "Ataxia Espinocerebelosa (Spinocerebellar Ataxia)",
+    "ECA": "Ensayo Clínico Aleatorizado",
+    "RS": "Revisión Sistemática",
+    "GRADE": "Grading of Recommendations Assessment, Development and Evaluation (sistema de certeza de evidencia)",
+    "CIE-11": "Clasificación Internacional de Enfermedades, 11.ª revisión (OMS)",
+    "FHIR": "Fast Healthcare Interoperability Resources (estándar HL7 de interoperabilidad clínica)",
+    "CAA": "Comunicación Aumentativa y Alternativa"
+}
+
+def enriquecer_acronimos(texto_html: str) -> str:
+    """Envuelve los acrónimos conocidos en <abbr title='...'> sin romper etiquetas HTML existentes."""
+    # Ordenamos de mayor a menor longitud para evitar colisiones (ej. mFARS antes que FARS)
+    claves_ordenadas = sorted(DICCIONARIO_ACRONIMOS.keys(), key=len, reverse=True)
+    patron = r'\b(' + '|'.join(re.escape(k) for k in claves_ordenadas) + r')\b'
+
+    # Dividimos por etiquetas HTML (<...>) para no reemplazar texto dentro de atributos
+    partes = re.split(r'(<[^>]+>)', texto_html)
+    for i in range(0, len(partes), 2):
+        partes[i] = re.sub(
+            patron,
+            lambda m: f'<abbr class="acronimo-clinico" title="{html.escape(DICCIONARIO_ACRONIMOS[m.group(1)])}">{m.group(1)}</abbr>',
+            partes[i]
+        )
+    return "".join(partes)
 
 def formatear_texto_copilot(texto: str) -> str:
     seguro = html.escape(texto)
-    return re.sub(
+    con_citas = re.sub(
         r'\[([A-Z0-9_-]{3,}(?:\s*[·|]\s*[A-Z0-9_-]+)?)\]',
         r'<span class="cite-chip">📄 \1</span>',
         seguro
     )
-
+    return enriquecer_acronimos(con_citas)
 
 def renderizar_ficha_resumen_caso(caso_dict: dict):
     if not caso_dict:
@@ -845,7 +934,14 @@ if vista_activa == "🩺 Consulta Clínica":
                 c_ev_i.popover("ℹ️").caption("Marca únicamente las escalas o derivaciones que consideres indicadas para el paciente.")
 
                 for esc in reporte.evaluacion.escalas_sugeridas:
-                    st.checkbox(esc, value=True, key=f"e_{esc}")
+                    c_chk, c_lbl = st.columns([0.07, 0.93])
+                    with c_chk:
+                        st.checkbox(esc, value=True, key=f"e_{esc}", label_visibility="collapsed")
+                    with c_lbl:
+                        st.markdown(
+                            f'<div style="padding-top: 2px; font-size: 0.92rem; color: #1E293B; line-height: 1.4;">{formatear_texto_copilot(esc)}</div>',
+                            unsafe_allow_html=True
+                        )
 
                 if reporte.evaluacion.criterios_derivacion:
                     st.info("**Derivación Multidisciplinar:** " + ", ".join(reporte.evaluacion.criterios_derivacion))
