@@ -211,6 +211,7 @@ DICCIONARIO_ACRONIMOS = {
 
     # --- Disartria y Voz (Parkinson / DCA / Ataxias) ---
     "FDA-2": "Frenchay Dysarthria Assessment-2 (Escala de Evaluación de la Disartria de Frenchay)",
+    "GRBAS": "Escala perceptual de calidad vocal y disfonía: G (Grado global), R (Rugosidad), B (Soplosidad), A (Astenia/debilidad) y S (Tensión/esfuerzo)",
     "PED": "Protocolo de Evaluación de la Disartria",
     "ROMP": "Radboud Oral Motor Inventory for Parkinson's Disease (Escala de Motricidad Oral de Radboud)",
     "Radboud": "Escala de Motricidad Oral de Radboud (valoración de habla, deglución y sialorrea en Parkinson)",
