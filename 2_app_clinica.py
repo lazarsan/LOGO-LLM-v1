@@ -1062,50 +1062,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     with open("taxonomia_snomed_logopedia.json", "r", encoding="utf-8") as fs:
                         tax_snomed = json.load(fs)
 
-                pat_val = reporte.diagnostico.patologia_neuro_base.value
-                trast_val = reporte.diagnostico.trastorno_logopedico.value
-                info_pat_sct = tax_snomed.get("patologias_neurologicas", {}).get(pat_val, {})
-                info_trast_sct = tax_snomed.get("trastornos_logopedicos", {}).get(trast_val, {})
-
-                codings_patologia = [{"system": "http://hl7.org", "code": cie_code, "display": pat_val}]
-                if info_pat_sct.get("sctid"):
-                    codings_patologia.append({"system": "http://snomed.info", "code": info_pat_sct["sctid"], "display": info_pat_sct.get("termino_es", pat_val)})
-
-                entries = [
-                    {
-                        "fullUrl": f"urn:uuid:{pat_uuid}",
-                        "resource": {
-                            "resourceType": "Patient",
-                            "id": pat_uuid,
-                            "active": True,
-                            "gender": "unknown",
-                            "extension": [{"url": "https://logo-pilot.eu", "valueBoolean": True}]
-                        }
-                    },
-                    {
-                        "fullUrl": f"urn:uuid:{cond_uuid}",
-                        "resource": {
-                            "resourceType": "Condition",
-                            "id": cond_uuid,
-                            "clinicalStatus": {"coding": [{"system": "http://hl7.org", "code": "active"}]},
-                            "code": {"coding": codings_patologia, "text": pat_val},
-                            "subject": {"reference": f"urn:uuid:{pat_uuid}"},
-                            "note": [{"text": reporte.diagnostico.analisis_fisiopatologico}]
-                        }
-                    },
-                    {
-                        "fullUrl": f"urn:uuid:{cond_trast_uuid}",
-                        "resource": {
-                            "resourceType": "Condition",
-                            "id": cond_trast_uuid,
-                            "clinicalStatus": {"coding": [{"system": "http://hl7.org", "code": "active"}]},
-                            "code": {
-                                "coding": [{"system": "http://snomed.info", "code": info_trast_sct.get("sctid", "311555007"), "display": info_trast_sct.get("termino_es", trast_val)}],
-                                "text": trast_val
-                            },
-                            "subject": {"reference": f"urn:uuid:{pat_uuid}"}
-                        }
-                    },
+                cond_trast_uuid
                     {
                         "fullUrl": f"urn:uuid:{diag_uuid}",
                         "resource": {
