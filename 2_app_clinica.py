@@ -246,6 +246,14 @@ DICCIONARIO_ACRONIMOS = {
     "CIE-11": "Clasificación Internacional de Enfermedades, 11.ª revisión (OMS)",
     "FHIR": "Fast Healthcare Interoperability Resources (estándar HL7 de interoperabilidad clínica)",
     "CAA": "Comunicación Aumentativa y Alternativa"
+
+    # --- Semiología Neurológica y Estándares SNOMED CT ---
+    "LOFA": "Late-Onset Friedreich's Ataxia (Ataxia de Friedreich de inicio tardío, >25 años)",
+    "Sialorrea": "Hipersalivación o babeo crónico por déficit de aclaramiento deglutorio (frecuente en Parkinson y ELA)",
+    "Disartria hipocinética": "Trastorno motor del habla por rigidez y bradicinesia (hipofonía, voz soplada, monotonalidad y taquilalia)",
+    "Disartria atáxica": "Trastorno motor del habla por incoordinación cerebelosa (habla escandida, irregularidad articulatoria y prosódica)",
+    "SNOMED-CT": "Systematized Nomenclature of Medicine – Clinical Terms (estándar internacional de terminología clínica)",
+    "SCTID": "Identificador numérico único de concepto clínico en SNOMED CT"
 }
 
 def enriquecer_acronimos(texto_html: str) -> str:
