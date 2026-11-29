@@ -214,6 +214,7 @@ DICCIONARIO_ACRONIMOS = {
     "DCA": "Daño Cerebral Adquirido",
     "TCE": "Traumatismo Craneoencefálico",
     "EP": "Enfermedad de Parkinson",
+    "ELA": "Esclerosis Lateral Amiotrófica (enfermedad neurodegenerativa de motoneurona)",
     "AH": "Ataxia Hereditaria",
     "FRDA": "Ataxia de Friedreich (Friedreich's Ataxia)",
     "SCA": "Ataxia Espinocerebelosa (Spinocerebellar Ataxia)",
