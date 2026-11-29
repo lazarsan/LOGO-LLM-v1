@@ -1062,8 +1062,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     with open("taxonomia_snomed_logopedia.json", "r", encoding="utf-8") as fs:
                         tax_snomed = json.load(fs)
 
-                cond_trast_uuid
-                    {
+                {
                         "fullUrl": f"urn:uuid:{diag_uuid}",
                         "resource": {
                             "resourceType": "DiagnosticReport",
