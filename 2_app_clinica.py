@@ -28,7 +28,8 @@ from ficha_clinica_real import renderizar_ficha_real
 # ==============================================================================
 def apply_copilot_theme():
     st.markdown("""
-            /* Diccionario de acrónimos con tooltip al pasar el ratón */
+    <style>
+        /* Diccionario de acrónimos con tooltip al pasar el ratón */
         abbr.acronimo-clinico {
             text-decoration: underline dotted #0F6CBD 1.5px;
             text-underline-offset: 3px;
@@ -42,7 +43,7 @@ def apply_copilot_theme():
             color: #0F6CBD;
             border-radius: 3px;
         }
-    <style>
+
         /* ... resto de estilos anteriores ... */
 
         .copilot-loader-overlay {
