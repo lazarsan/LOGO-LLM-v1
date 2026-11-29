@@ -654,20 +654,20 @@ apply_copilot_theme()
 
 archivos_img = glob.glob("**/*.png", recursive=True) + glob.glob("**/*.jpg", recursive=True) + glob.glob("**/*.jpeg", recursive=True)
 img_b64 = base64.b64encode(open(archivos_img[0], "rb").read()).decode() if archivos_img else ""
-logo_html = f'<img src="data:image/png;base64,{img_b64}" style="height:34px; margin-right:12px; border-radius:6px;">' if img_b64 else '<span style="font-size:1.4rem; margin-right:10px;">🧭</span>'
+logo_html = f'<img src="data:image/png;base64,{img_b64}" style="height:44px; margin-right:14px; border-radius:8px;">' if img_b64 else '<span style="font-size:1.75rem; margin-right:12px;">🧭</span>'
 
 st.markdown(f"""
-<div class="top-navbar">
+<div class="top-navbar" style="padding: 0.85rem 1.4rem;">
     <div style="display:flex; align-items:center;">
         {logo_html}
         <div>
-            <span class="nav-title">LOGO-Pilot</span>
-            <span style="color:#64748B; font-size:0.88rem; margin-left:8px;">Soporte Clínico en Logopedia Neurológica</span>
+            <span class="nav-title" style="font-size:1.28rem;">LOGO-Pilot</span>
+            <span style="color:#475569; font-size:0.98rem; margin-left:10px; font-weight:500;">Soporte Clínico en Logopedia Neurológica</span>
         </div>
     </div>
-    <div style="display:flex; align-items:center; gap:8px;">
-        <span class="pill pill-info">DCA · Parkinson · Ataxias</span>
-        <span class="nav-badge">● Supervisión Humana Activa (Art. 14)</span>
+    <div style="display:flex; align-items:center; gap:10px;">
+        <span class="pill pill-info" style="font-size:0.82rem; padding: 3px 10px;">DCA · Parkinson · Ataxias</span>
+        <span class="nav-badge" style="font-size:0.84rem; padding: 4px 12px;">● Supervisión Humana Activa (Art. 14)</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
