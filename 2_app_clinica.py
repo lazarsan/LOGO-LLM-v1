@@ -924,12 +924,12 @@ if vista_activa == "🩺 Consulta Clínica":
 
         analizar = st.button("✨ Analizar Caso Clínico", type="primary", use_container_width=True)
 
-        if analizar and notas:
-            notas_limpias = anonimizar_texto_clinico(notas)
-            consulta = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
-            nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta)
-            contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
-            contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias)
+    if analizar and notas:
+        notas_limpias = anonimizar_texto_clinico(notas)
+        consulta = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
+        nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta)
+        contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
+        contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias)
 
         prompt = (
             "Eres un Sistema de Soporte a la Decisión Clínica (CDSS) experto en Logopedia Neurológica. "
