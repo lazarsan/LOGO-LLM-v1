@@ -12,6 +12,115 @@ import urllib.parse
 from enum import Enum
 from typing import List, Literal, Optional
 import streamlit as st
+from fpdf import FPDF
+
+def limpiar_texto_pdf(texto: str) -> str:
+    """Normaliza caracteres especiales (comillas curvas, viñetas, emojis) a Latin-1 seguro para FPDF."""
+    reemplazos = {
+        "“": '"', "”": '"', "‘": "'", "’": "'",
+        "—": "-", "–": "-", "•": "-", "·": "|",
+        "≥": ">=", "≤": "<=", "→": "->"
+    }
+    for k, v in reemplazos.items():
+        texto = texto.replace(k, v)
+    return texto.encode("latin-1", "replace").decode("latin-1")
+
+def construir_informe_pdf(
+    datos_locales: dict,
+    registro_evento: dict,
+    reporte,
+    escalas_aprobadas: list,
+    int_aprobadas: list,
+    nota_supervisor: str,
+    ruta_logo: str = ""
+) -> bytes:
+    """Genera un PDF clínico estructurado re-vinculando datos identificativos solo en local."""
+    pdf = FPDF()
+    pdf.set_auto_page_break(auto=True, margin=18)
+    pdf.add_page()
+
+    # Cabecera institucional
+    if ruta_logo and os.path.exists(ruta_logo):
+        try:
+            pdf.image(ruta_logo, x=14, y=12, w=18)
+            pdf.set_xy(36, 13)
+        except Exception:
+            pdf.set_xy(14, 13)
+    else:
+        pdf.set_xy(14, 13)
+
+    pdf.set_font("Helvetica", "B", 14)
+    pdf.set_text_color(15, 23, 42)
+    pdf.cell(0, 7, limpiar_texto_pdf("LOGO-Pilot | Informe Clínico Logopédico Validado"), ln=True)
+
+    pdf.set_x(36 if (ruta_logo and os.path.exists(ruta_logo)) else 14)
+    pdf.set_font("Helvetica", "", 9)
+    pdf.set_text_color(100, 116, 139)
+    pdf.cell(0, 5, limpiar_texto_pdf(f"Supervisión Humana Obligatoria (Art. 14 Reglamento UE 2024/1689) | Fecha UTC: {registro_evento['timestamp_utc'][:19]}Z"), ln=True)
+    pdf.ln(6)
+
+    # Bloque de Identificación Local (Solo presente en el PDF local, nunca en la nube)
+    pdf.set_fill_color(241, 245, 249)
+    pdf.set_draw_color(203, 213, 225)
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.set_text_color(15, 23, 42)
+    pdf.cell(0, 7, limpiar_texto_pdf(" 1. IDENTIFICACIÓN DEL PACIENTE Y PROFESIONAL (RE-VINCULACIÓN LOCAL)"), border=1, ln=True, fill=True)
+
+    pdf.set_font("Helvetica", "", 9.5)
+    pac_nombre = datos_locales.get("paciente") or "No consignado (Registro seudonimizado)"
+    pac_nhc = datos_locales.get("nhc") or "N/D"
+    prof_nombre = datos_locales.get("profesional") or "No consignado"
+    prof_col = datos_locales.get("colegiado") or "N/D"
+
+    pdf.cell(0, 6, limpiar_texto_pdf(f"Paciente: {pac_nombre}   |   NHC / ID Historia: {pac_nhc}"), border="LR", ln=True)
+    pdf.cell(0, 6, limpiar_texto_pdf(f"Logopeda Supervisor: {prof_nombre}   |   N.º Colegiado: {prof_col}"), border="LRB", ln=True)
+    pdf.ln(4)
+
+    # Helper de secciones
+    def seccion(titulo: str, cuerpo: str):
+        pdf.set_font("Helvetica", "B", 10.5)
+        pdf.set_text_color(15, 108, 189)
+        pdf.cell(0, 7, limpiar_texto_pdf(titulo), ln=True)
+        pdf.set_font("Helvetica", "", 9.5)
+        pdf.set_text_color(30, 41, 59)
+        pdf.multi_cell(0, 5.2, limpiar_texto_pdf(cuerpo))
+        pdf.ln(3)
+
+    seccion(
+        "2. ORIENTACIÓN DIAGNÓSTICA Y CODIFICACIÓN",
+        f"Patología Base: {reporte.diagnostico.patologia_neuro_base.value} | Dominio: {reporte.diagnostico.trastorno_logopedico.value}\n"
+        f"Código CIE-11: {reporte.diagnostico.codigo_cie11}"
+    )
+    seccion("3. ANÁLISIS FISIOPATOLÓGICO", reporte.diagnostico.analisis_fisiopatologico)
+    seccion("4. DIAGNÓSTICO DIFERENCIAL", reporte.diagnostico.diagnostico_diferencial)
+    seccion("5. SÍNTESIS DE DECISIÓN CLÍNICA", reporte.intervencion.respuesta_dilema_clinico)
+
+    txt_esc = "\n".join([f"- {x}" for x in escalas_aprobadas]) or "- Ninguna escala seleccionada."
+    seccion("6. EVALUACIÓN Y PRUEBAS VALIDADAS POR EL LOGOPEDA", txt_esc)
+
+    txt_int = "\n".join([f"- {x}" for x in int_aprobadas]) or "- Ninguna intervención seleccionada."
+    iddsi_final = reporte.intervencion.adaptacion_dietetica_iddsi or "No prescrita (pendiente de evaluación instrumental FEES/VFSS)."
+    seccion("7. PLAN DE INTERVENCIÓN VALIDADO Y PAUTA IDDSI", f"{txt_int}\n\nAdaptación Dietética (IDDSI): {iddsi_final}")
+
+    # Sello de Supervisión Art. 14
+    pdf.set_fill_color(239, 246, 255)
+    pdf.set_draw_color(191, 219, 254)
+    pdf.set_font("Helvetica", "B", 9.5)
+    pdf.set_text_color(29, 78, 216)
+    pdf.cell(0, 7, limpiar_texto_pdf(" REGISTRO DE SUPERVISIÓN HUMANA (ART. 14 EU AI ACT)"), border=1, ln=True, fill=True)
+    pdf.set_font("Helvetica", "", 9)
+    pdf.set_text_color(30, 41, 59)
+    pdf.multi_cell(
+        0, 5,
+        limpiar_texto_pdf(
+            f"Tasa de intervención profesional (Human Override Rate): {registro_evento['human_override_rate_pct']}% "
+            f"({registro_evento['escalas_sugeridas_n'] + registro_evento['intervenciones_sugeridas_n'] - len(escalas_aprobadas) - len(int_aprobadas)} ítems modificados/descartados).\n"
+            f"Justificación clínica: {nota_supervisor.strip() or 'Validado conforme a criterio clínico.'}\n\n"
+            f"Firma del Logopeda Supervisor: ___________________________"
+        ),
+        border="LRB"
+    )
+    return bytes(pdf.output())
 
 from pydantic import BaseModel, Field, model_validator, ValidationError
 from llama_index.core import Document, VectorStoreIndex, Settings
@@ -1274,36 +1383,6 @@ if vista_activa == "🩺 Consulta Clínica":
                 }, ensure_ascii=False, indent=2)
                
             c_act1, c_act2 = st.columns([0.65, 0.35])
-            with c_act1:
-                st.download_button(
-                    "✅ Validar y Guardar en Historia Clínica",
-                    data=resumen_txt,
-                    file_name="informe_LOGO_Pilot_validado.txt",
-                    on_click=registrar_validacion_humana,
-                    type="primary",
-                    use_container_width=True
-                )
-            with c_act2:
-                with st.popover("🏥 Interoperabilidad FHIR", use_container_width=True):
-                    st.markdown("**Exportación Estándar HL7 FHIR R4**")
-                    st.caption("Genera un Bundle interoperable (Patient, Condition, DiagnosticReport, DetectedIssue, CarePlan) en estado `proposal`.")
-                    st.download_button(
-                        label="Descargar Bundle HL7 FHIR R4 (.json)",
-                        data=construir_bundle_fhir_r4(),
-                        file_name=f"LOGO_Pilot_FHIR_R4_{reporte.diagnostico.codigo_cie11.split()[0]}.json",
-                        mime="application/json",
-                        use_container_width=True
-                    )
-                    with st.expander("Previsualizar recursos FHIR"):
-                        bundle_dict = json.loads(construir_bundle_fhir_r4())
-                        for entry in bundle_dict.get("entry", []):
-                            res = entry.get("resource", {})
-                            rtype = res.get("resourceType")
-                            if rtype == "Condition":
-                                cods = " | ".join([f"{c.get('code')}" for c in res.get("code", {}).get("coding", [])])
-                                st.markdown(f"**🩺 Condition:** {res.get('code', {}).get('text')} (`{cods}`)")
-                            elif rtype == "CarePlan":
-                                st.markdown(f"**📋 CarePlan (`{res.get('intent')}`):** {len(res.get('activity', []))} actividades validadas.")
 
         # COLUMNA DERECHA: INSPECTOR CITARAG (BAJO DEMANDA)
         if col_der is not None:
