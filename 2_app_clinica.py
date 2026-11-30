@@ -1193,7 +1193,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 cond_trast_uuid = str(uuid.uuid4())
                 diag_uuid = str(uuid.uuid4())
                 cp_uuid = str(uuid.uuid4())
-                cie_code = reporte.diagnostico.codigo_cie11.split()
+                cie_code = reporte.diagnostico.codigo_cie11.split()[0]
 
                 tax_snomed = {}
                 if os.path.exists("taxonomia_snomed_logopedia.json"):
@@ -1382,7 +1382,73 @@ if vista_activa == "🩺 Consulta Clínica":
                     "entry": entries
                 }, ensure_ascii=False, indent=2)
                
-            c_act1, c_act2 = st.columns([0.65, 0.35])
+           with st.expander("🔒 Datos identificativos para el informe final (Solo local · No se envían a la IA)", expanded=False):
+                st.caption("Estos datos se incorporan únicamente en tu navegador al generar el PDF/TXT final y nunca se transmiten ni almacenan en servidores externos.")
+                c_id1, c_id2 = st.columns(2)
+                pac_nombre_loc = c_id1.text_input("Nombre y Apellidos del Paciente:", placeholder="Opcional", key="loc_pac_nom")
+                pac_nhc_loc = c_id2.text_input("NHC / Código Historia Clínica:", placeholder="Opcional", key="loc_pac_nhc")
+                prof_nombre_loc = c_id1.text_input("Logopeda Supervisor:", placeholder="Opcional", key="loc_prof_nom")
+                prof_col_loc = c_id2.text_input("N.º de Colegiado:", placeholder="Opcional", key="loc_prof_col")
+
+            datos_locales_dict = {
+                "paciente": pac_nombre_loc.strip(),
+                "nhc": pac_nhc_loc.strip(),
+                "profesional": prof_nombre_loc.strip(),
+                "colegiado": prof_col_loc.strip()
+            }
+
+            ruta_logo_actual = archivos_img[0] if archivos_img else ""
+            pdf_bytes = construir_informe_pdf(
+                datos_locales=datos_locales_dict,
+                registro_evento=registro_evento,
+                reporte=reporte,
+                escalas_aprobadas=escalas_aprobadas,
+                int_aprobadas=int_aprobadas,
+                nota_supervisor=nota_supervisor,
+                ruta_logo=ruta_logo_actual
+            )
+
+            c_act1, c_act2, c_act3 = st.columns([0.42, 0.30, 0.28])
+            with c_act1:
+                st.download_button(
+                    "📄 Validar y Descargar PDF Clínico",
+                    data=pdf_bytes,
+                    file_name="informe_LOGO_Pilot_validado.pdf",
+                    mime="application/pdf",
+                    on_click=registrar_validacion_humana,
+                    type="primary",
+                    use_container_width=True
+                )
+            with c_act2:
+                st.download_button(
+                    "📝 Descargar TXT",
+                    data=resumen_txt,
+                    file_name="informe_LOGO_Pilot_validado.txt",
+                    on_click=registrar_validacion_humana,
+                    use_container_width=True
+                )
+            with c_act3:
+                with st.popover("🏥 FHIR R4", use_container_width=True):
+                    st.markdown("**Exportación HL7 FHIR R4**")
+                    st.caption("Bundle interoperable seudonimizado en estado `proposal`.")
+                    st.download_button(
+                        label="Descargar Bundle (.json)",
+                        data=construir_bundle_fhir_r4(),
+                        file_name=f"LOGO_Pilot_FHIR_R4_{reporte.diagnostico.codigo_cie11.split()[0]}.json",
+                        mime="application/json",
+                        use_container_width=True
+                    )
+                    with st.expander("Previsualizar recursos FHIR"):
+                        bundle_dict = json.loads(construir_bundle_fhir_r4())
+                        for entry in bundle_dict.get("entry", []):
+                            res = entry.get("resource", {})
+                            rtype = res.get("resourceType")
+                            if rtype == "Condition":
+                                cods = " | ".join([f"{c.get('code')}" for c in res.get("code", {}).get("coding", [])])
+                                st.markdown(f"**🩺 Condition:** {res.get('code', {}).get('text')} (`{cods}`)")
+                            elif rtype == "CarePlan":
+                                st.markdown(f"**📋 CarePlan (`{res.get('intent')}`):** {len(res.get('activity', []))} actividades validadas.")
+
 
         # COLUMNA DERECHA: INSPECTOR CITARAG (BAJO DEMANDA)
         if col_der is not None:
