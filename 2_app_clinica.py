@@ -284,6 +284,24 @@ def normalizar_nombre(texto: str) -> str:
     sin_acentos = ''.join(c for c in unicodedata.normalize('NFD', texto) if unicodedata.category(c) != 'Mn')
     return sin_acentos.lower().replace("_", " ").replace("-", " ").strip()
 
+def anonimizar_texto_clinico(texto: str) -> str:
+    """Elimina identificadores directos (nombres tras guion/etiqueta, DNI, teléfonos) antes de enviar a la IA."""
+    # 1. Nombres en mayúsculas tras guion en títulos (ej. "INFORME LOGOPÉDICO INDIVIDUAL – CARLOS TORRÓ CALOMARDE")
+    texto = re.sub(
+        r'([–—-]\s*)([A-ZÁÉÍÓÚÑ]{2,}(?:\s+[A-ZÁÉÍÓÚÑ]{2,}){1,3})',
+        r'\1[PACIENTE ANONIMIZADO]',
+        texto
+    )
+    # 2. Nombres tras etiquetas explícitas (ej. "Paciente: Juan Pérez", "Nombre y apellidos: ...")
+    texto = re.sub(
+        r'(?i)\b(paciente|nombre(?:\s+y\s+apellidos)?|usuario/a)\s*:\s*([A-ZÁÉÍÓÚÑ][a-záéíóúñA-ZÁÉÍÓÚÑ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñA-ZÁÉÍÓÚÑ]+){1,3})',
+        r'\1: [PACIENTE ANONIMIZADO]',
+        texto
+    )
+    # 3. DNI / NIE y teléfonos
+    texto = re.sub(r'\b[0-9]{8}[A-Za-z]\b|\b[XYZxyz][0-9]{7}[A-Za-z]\b', '[ID_ANONIMIZADO]', texto)
+    texto = re.sub(r'\b(?:\+34\s?)?[6789][0-9]{2}[\s.-]?[0-9]{3}[\s.-]?[0-9]{3}\b', '[TEL_ANONIMIZADO]', texto)
+    return texto
 
 def limpiar_estado_anterior():
     st.session_state.pop("reporte", None)
@@ -885,8 +903,8 @@ if vista_activa == "🩺 Consulta Clínica":
         elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
             archivo_informe = st.file_uploader("Sube el informe clínico:", type=["pdf", "docx", "txt", "xlsx"])
             if archivo_informe:
-                texto_auto = extraer_texto_archivo(archivo_informe)
-                st.success("Informe cargado y anonimizado localmente.")
+                texto_auto = anonimizar_texto_clinico(extraer_texto_archivo(archivo_informe))
+                st.success("Informe cargado y seudonimizado localmente.")
 
         else:
             texto_auto = renderizar_ficha_real()
@@ -906,11 +924,12 @@ if vista_activa == "🩺 Consulta Clínica":
 
         analizar = st.button("✨ Analizar Caso Clínico", type="primary", use_container_width=True)
 
-    if analizar and notas:
-        consulta = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas}"
-        nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta)
-        contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
-        contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas)
+        if analizar and notas:
+            notas_limpias = anonimizar_texto_clinico(notas)
+            consulta = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
+            nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta)
+            contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
+            contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias)
 
         prompt = (
             "Eres un Sistema de Soporte a la Decisión Clínica (CDSS) experto en Logopedia Neurológica. "
@@ -940,6 +959,8 @@ if vista_activa == "🩺 Consulta Clínica":
             "8. NO REDUNDANCIA EN PRUEBAS YA REALIZADAS (REVISIÓN DE HISTORIAL):\n"
             "   - Antes de incluir cualquier escala o prueba en 'escalas_sugeridas', verifica si ya consta como realizada en los hallazgos clínicos del paciente (ej. SARA, MECV-V, EAT-10, WAB-R, FEES, VFSS).\n"
             "   - Si una prueba YA fue realizada, NO la pidas como valoración inicial pendiente. En su lugar, incluye únicamente las pruebas pendientes (ej. FEES o VFSS ante descenso de SatO2 en MECV-V, o evaluación perceptual/acústica vocal estandarizada como GRBAS/CAPE-V) o, si propones seguimiento evolutivo de una escala previa, indícalo explícitamente como 'Seguimiento evolutivo: [Nombre prueba] (ya consta basal previa)'."
+            "9. PRIVACIDAD Y ANONIMIZACIÓN ESTRICTA (RGPD):\n"
+            "   - NUNCA incluyas nombres propios, apellidos, iniciales ni datos identificativos del paciente en ningún campo de la respuesta (ni en 'analisis_fisiopatologico' ni en 'diagnostico_diferencial'). Refiérete siempre a él como 'el paciente' o 'la paciente'."
         )
 
         loader = st.empty()
