@@ -6,3 +6,4 @@ llama-index-embeddings-openai
 pypdf
 python-docx
 openpyxl
+fpdf2
