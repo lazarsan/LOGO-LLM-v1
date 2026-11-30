@@ -1382,7 +1382,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     "entry": entries
                 }, ensure_ascii=False, indent=2)
                
-           with st.expander("🔒 Datos identificativos para el informe final (Solo local · No se envían a la IA)", expanded=False):
+            with st.expander("🔒 Datos identificativos para el informe final (Solo local · No se envían a la IA)", expanded=False):
                 st.caption("Estos datos se incorporan únicamente en tu navegador al generar el PDF/TXT final y nunca se transmiten ni almacenan en servidores externos.")
                 c_id1, c_id2 = st.columns(2)
                 pac_nombre_loc = c_id1.text_input("Nombre y Apellidos del Paciente:", placeholder="Opcional", key="loc_pac_nom")
