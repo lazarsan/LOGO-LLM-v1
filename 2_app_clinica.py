@@ -937,6 +937,9 @@ if vista_activa == "🩺 Consulta Clínica":
             "   - PROHIBICIÓN ABSOLUTA: Nunca menciones, sugieras ni pautes niveles específicos de la escala IDDSI (ej. IDDSI 0-7, néctar, miel, pudin) ni espesantes en 'adaptacion_dietetica_iddsi', 'estrategias_compensatorias' o 'respuesta_dilema_clinico' salvo que el enunciado del caso reporte explícitamente los resultados de una evaluación instrumental previa (FEES o VFSS) que valide dicha consistencia.\n"
             "   - SI EL CASO NO TRATA DE DISFAGIA (ej. afasia, apraxia o disartria aislada) O NO TIENE FEES/VFSS: Deja 'adaptacion_dietetica_iddsi' estrictamente vacío (''). No añadas recomendaciones dietéticas preventivas ni menciones las siglas 'IDDSI' en ningún campo del JSON.\n"
             "   - SI HAY SOSPECHA CLÍNICA DE DISFAGIA SIN FEES/VFSS: Mantén 'adaptacion_dietetica_iddsi' vacío ('') o limita la indicación exclusivamente a derivación instrumental ('Contraindicada la modificación empírica de consistencias; derivar a FEES/VFSS antes de pautar dieta') sin nombrar niveles IDDSI."
+            "8. NO REDUNDANCIA EN PRUEBAS YA REALIZADAS (REVISIÓN DE HISTORIAL):\n"
+            "   - Antes de incluir cualquier escala o prueba en 'escalas_sugeridas', verifica si ya consta como realizada en los hallazgos clínicos del paciente (ej. SARA, MECV-V, EAT-10, WAB-R, FEES, VFSS).\n"
+            "   - Si una prueba YA fue realizada, NO la pidas como valoración inicial pendiente. En su lugar, incluye únicamente las pruebas pendientes (ej. FEES o VFSS ante descenso de SatO2 en MECV-V, o evaluación perceptual/acústica vocal estandarizada como GRBAS/CAPE-V) o, si propones seguimiento evolutivo de una escala previa, indícalo explícitamente como 'Seguimiento evolutivo: [Nombre prueba] (ya consta basal previa)'."
         )
 
         loader = st.empty()
@@ -1067,13 +1070,32 @@ if vista_activa == "🩺 Consulta Clínica":
                 c_ev.markdown("**Evaluación y Pruebas Sugeridas**")
                 c_ev_i.popover("ℹ️").caption("Marca únicamente las escalas o derivaciones que consideres indicadas para el paciente.")
 
+                notas_norm = normalizar_nombre(notas)
                 for esc in reporte.evaluacion.escalas_sugeridas:
+                    parte_base = esc.split("(")[0].split(":")[0]
+                    sigla_prueba = normalizar_nombre(parte_base).strip()
+                    ya_realizada = (
+                        len(sigla_prueba) >= 3
+                        and sigla_prueba in notas_norm
+                        and "seguimiento" not in normalizar_nombre(esc)
+                    )
+
                     c_chk, c_lbl = st.columns([0.07, 0.93])
                     with c_chk:
-                        st.checkbox(esc, value=True, key=f"e_{esc}", label_visibility="collapsed")
+                        st.checkbox(
+                            esc,
+                            value=(not ya_realizada),
+                            key=f"e_{esc}",
+                            label_visibility="collapsed"
+                        )
                     with c_lbl:
+                        badge_historial = (
+                            ' <span class="pill pill-warn" style="margin-left:6px;">Ya consta en informe</span>'
+                            if ya_realizada else ""
+                        )
                         st.markdown(
-                            f'<div style="padding-top: 2px; font-size: 0.92rem; color: #1E293B; line-height: 1.4;">{formatear_texto_copilot(esc)}</div>',
+                            f'<div style="padding-top: 2px; font-size: 0.92rem; color: #1E293B; line-height: 1.4;">'
+                            f'{formatear_texto_copilot(esc)}{badge_historial}</div>',
                             unsafe_allow_html=True
                         )
 
