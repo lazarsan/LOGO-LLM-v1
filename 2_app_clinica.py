@@ -39,25 +39,19 @@ def construir_informe_pdf(
     pdf.set_auto_page_break(auto=True, margin=18)
     pdf.add_page()
 
-    # Cabecera institucional
-    if ruta_logo and os.path.exists(ruta_logo):
-        try:
-            pdf.image(ruta_logo, x=14, y=12, w=18)
-            pdf.set_xy(36, 13)
-        except Exception:
-            pdf.set_xy(14, 13)
-    else:
-        pdf.set_xy(14, 13)
-
-    pdf.set_font("Helvetica", "B", 14)
+    # Cabecera clínica sobria (sin logotipo)
+    pdf.set_font("Helvetica", "B", 13)
     pdf.set_text_color(15, 23, 42)
-    pdf.cell(0, 7, limpiar_texto_pdf("LOGO-Pilot | Informe Clínico Logopédico Validado"), ln=True)
+    pdf.cell(0, 7, limpiar_texto_pdf("INFORME CLÍNICO LOGOPÉDICO VALIDADO"), ln=True)
 
-    pdf.set_x(36 if (ruta_logo and os.path.exists(ruta_logo)) else 14)
     pdf.set_font("Helvetica", "", 9)
     pdf.set_text_color(100, 116, 139)
-    pdf.cell(0, 5, limpiar_texto_pdf(f"Supervisión Humana Obligatoria (Art. 14 Reglamento UE 2024/1689) | Fecha UTC: {registro_evento['timestamp_utc'][:19]}Z"), ln=True)
-    pdf.ln(6)
+    pdf.cell(
+        0, 5,
+        limpiar_texto_pdf(f"Soporte CDSS con Supervisión Humana Obligatoria (Art. 14 Reglamento UE 2024/1689) | Fecha UTC: {registro_evento['timestamp_utc'][:19]}Z"),
+        ln=True
+    )
+    pdf.ln(5)
 
     # Bloque de Identificación Local (Solo presente en el PDF local, nunca en la nube)
     pdf.set_fill_color(241, 245, 249)
@@ -67,7 +61,7 @@ def construir_informe_pdf(
     pdf.cell(0, 7, limpiar_texto_pdf(" 1. IDENTIFICACIÓN DEL PACIENTE Y PROFESIONAL (RE-VINCULACIÓN LOCAL)"), border=1, ln=True, fill=True)
 
     pdf.set_font("Helvetica", "", 9.5)
-    pac_nombre = datos_locales.get("paciente") or "No consignado (Registro seudonimizado)"
+    pac_nombre = datos_locales.get("paciente") or "No consignado (Registro anonimizado)"
     pac_nhc = datos_locales.get("nhc") or "N/D"
     prof_nombre = datos_locales.get("profesional") or "No consignado"
     prof_col = datos_locales.get("colegiado") or "N/D"
