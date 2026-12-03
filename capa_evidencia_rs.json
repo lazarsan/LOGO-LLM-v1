@@ -188,11 +188,12 @@
     "patologia": "Ataxia Hereditaria",
     "subtipo_ataxia": "Ataxia de Friedreich",
     "dominio_clinico": "Disfagia Neurogénica",
+    "evidence_status": "contraindicated_or_harmful",
     "intervencion_evaluada": "Terapia logopédica",
     "herramientas_evaluacion": "EENM",
     "nivel_evidencia": "Baja calidad",
-    "limitaciones": "Poca generalización, tamaño muestral pequeño",
-    "contenido_chunk": "El tratamiento de la disfagia en la ataxia de Friedreich incluye técnicas compensatorias, cambios posturales y maniobras deglutorias. La modificación de texturas alimenticias es necesaria debido a la evolución de la enfermedad, que puede requerir el uso de PEG. La EENM se está estudiando como herramienta complementaria con resultados positivos, pero con poca generalización debido al tamaño muestral y errores de sesgo en los protocolos de tratamiento."
+    "limitaciones": "Poca generalización, tamaño muestral pequeño; desaconsejada condicionalmente por guías GRADE en Friedreich",
+    "contenido_chunk": "El tratamiento de la disfagia en la ataxia de Friedreich incluye técnicas compensatorias, cambios posturales y maniobras deglutorias. La modificación de texturas alimenticias requiere valoración instrumental previa debido a la evolución de la enfermedad. Aunque la electroestimulación neuromuscular (EENM) ha sido explorada en series pequeñas con alto riesgo de sesgo, las guías clínicas basadas en GRADE desaconsejan condicionalmente su uso en la ataxia de Friedreich."
   },
   {
     "rs_id": "COCHRANE-2014-RESUMEN",
