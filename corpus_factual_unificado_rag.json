@@ -993,10 +993,10 @@
     "claim_id": "CLM-M-00111",
     "doc_id": "DOC-0086",
     "patologia": "Daño Cerebral Adquirido",
-    "dominio_clinico": "Conflicto de interés",
-    "dato_factual_objetivo": "El artículo declara financiación por Nestlé Health Science y vínculos profesionales de parte de la autoría.",
-    "alerta_seguridad": "",
-    "localizador_pdf": "PDF p. 6"
+    "dominio_clinico": "Disfagia; diagnóstico",
+    "dato_factual_objetivo": "La revisión sistemática evidencia que las pruebas de agua detectan menos disfagia postictus que la VFSS (29–57 % frente a 35–67 %), los códigos hospitalarios infraestiman la prevalencia real (8,1–17,8 %) y el deterioro cognitivo en Parkinson puede enmascarar el reporte subjetivo de síntomas deglutorios.",
+    "alerta_seguridad": "No confiar únicamente en el autoinforme o códigos de alta en pacientes con deterioro cognitivo o sospecha de aspiración silente.",
+    "localizador_pdf": "PDF pp. 4–6"
   },
   {
     "claim_id": "CLM-M-00112",
@@ -1236,11 +1236,12 @@
     "claim_id": "CLM-M-00138",
     "doc_id": "DOC-0091",
     "patologia": "Enfermedad de Parkinson",
-    "dominio_clinico": "Licencias; gobernanza",
-    "dato_factual_objetivo": "Manual SEN 2024 explicita restricciones de reproducción y reutilización sin permiso escrito.",
-    "alerta_seguridad": "",
-    "localizador_pdf": "PDF p. 4"
+    "dominio_clinico": "Voz, habla y disfagia",
+    "dato_factual_objetivo": "La guía SEN 2024 recomienda intervención logopédica en enfermedad de Parkinson ante alteraciones vocales o deglutorias (grado A), destacando LSVT para hipofonía/disartria hipocinética (grado B), entrenamiento espiratorio EMST para seguridad deglutoria (grado B), ingestas en situación motora ON (grado C) y espesantes únicamente tras valoración instrumental con control hídrico-nutricional (grado C).",
+    "alerta_seguridad": "Individualizar según fatiga y estado motor ON/OFF; no indicar espesantes sin estudio instrumental previo (VFSS/FEES).",
+    "localizador_pdf": "Cap. 13, pp. 321-323"
   },
+
   {
     "claim_id": "CLM-M-00139",
     "doc_id": "DOC-0092",
@@ -3801,10 +3802,10 @@
     "claim_id": "CLM-M-00423",
     "doc_id": "DOC-0123",
     "patologia": "Ataxia Hereditaria",
-    "dominio_clinico": "Licencias",
-    "dato_factual_objetivo": "El artículo se declara Creative Commons Atribución–NoComercial–SinDerivadas.",
-    "alerta_seguridad": "",
-    "localizador_pdf": "PDF p. 1"
+    "dominio_clinico": "Disartria",
+    "dato_factual_objetivo": "El protocolo intensivo domiciliario en SCA1/2/3/6 mejora la precisión consonántica (p=0,006), la tensión vocal (p=0,006) y el control de tono e intensidad mediante sobrearticulación, enlentecimiento del habla y alargamiento de pausas, siendo eficaz en disartria leve y moderada con mayores ganancias en SCA6.",
+    "alerta_seguridad": "Evidencia limitada a cohortes SCA1/2/3/6 sin grupo control activo; no extrapolar automáticamente esta intensidad a Ataxia de Friedreich.",
+    "localizador_pdf": "PDF pp. 4–5"
   },
   {
     "claim_id": "CLM-M-00424",
@@ -4975,5 +4976,41 @@
     "dato_factual_objetivo": "Este artículo completo pertenece a la misma línea de investigación que el póster LSVT-X de Lowit y Egan del lote 02.",
     "alerta_seguridad": "No",
     "localizador_pdf": "PDF p. 1"
+  }
+  {
+    "claim_id": "CLM-M-00554",
+    "doc_id": "DOC-0091",
+    "patologia": "Enfermedad de Parkinson",
+    "dominio_clinico": "Disfagia; intervención",
+    "dato_factual_objetivo": "Se recomienda intervención logopédica en pacientes con enfermedad de Parkinson que presenten disfagia o alteraciones en el control de la saliva (grado de recomendación A), incluyendo entrenamiento de la musculatura espiratoria (EMST) para mejorar la seguridad deglutoria (grado de recomendación B).",
+    "alerta_seguridad": "La electroestimulación superficial suprahioidea no muestra superioridad frente a terapia convencional.",
+    "localizador_pdf": "Cap. 13, p. 323"
+  },
+  {
+    "claim_id": "CLM-M-00555",
+    "doc_id": "DOC-0091",
+    "patologia": "Enfermedad de Parkinson",
+    "dominio_clinico": "Disfagia; seguridad",
+    "dato_factual_objetivo": "Se aconseja que los pacientes con enfermedad de Parkinson y disfagia realicen las ingestas en situación motora ON, tras la toma de la medicación pautada (grado de recomendación C).",
+    "alerta_seguridad": "Evitar ingestas de riesgo durante periodos OFF; coordinar horarios de medicación dopaminérgica.",
+    "localizador_pdf": "Cap. 13, p. 323"
+  },
+  {
+    "claim_id": "CLM-M-00556",
+    "doc_id": "DOC-0091",
+    "patologia": "Enfermedad de Parkinson",
+    "dominio_clinico": "Disfagia; seguridad",
+    "dato_factual_objetivo": "La indicación de espesantes en pacientes con enfermedad de Parkinson y disfagia requiere previamente una valoración instrumental de la deglución (VFSS/FEES) y la monitorización continua del estado de hidratación y nutrición (grado de recomendación C).",
+    "alerta_seguridad": "No prescribir espesantes sin estudio instrumental previo ni descuidar riesgo de deshidratación.",
+    "localizador_pdf": "Cap. 13, p. 323"
+  },
+  {
+    "claim_id": "CLM-M-00557",
+    "doc_id": "DOC-0091",
+    "patologia": "Enfermedad de Parkinson",
+    "dominio_clinico": "Disfagia; rehabilitación",
+    "dato_factual_objetivo": "El abordaje de la disfagia en enfermedad de Parkinson comprende ejercicios de musculatura orofacial y laríngea, pudiendo resultar útiles el biofeedback visual, la estimulación termotáctil del istmo de las fauces y el programa LSVT (grado de recomendación C).",
+    "alerta_seguridad": "Adaptar técnicas sensitivo-motoras a los hallazgos instrumentales del paciente.",
+    "localizador_pdf": "Cap. 13, p. 323"
   }
 ]
