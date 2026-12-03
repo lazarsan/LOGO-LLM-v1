@@ -114,6 +114,18 @@ def construir_informe_pdf(
         ),
         border="LRB"
     )
+    pdf.ln(5)
+    pdf.set_font("Helvetica", "I", 7.8)
+    pdf.set_text_color(100, 116, 139)
+    pdf.multi_cell(
+        0, 4.2,
+        limpiar_texto_pdf(
+            "AVISO REGULATORIO Y EXENCIÓN DE RESPONSABILIDAD: LOGO-Pilot es un prototipo de investigación científica en fase de "
+            "validación clínica (sin marcado CE conforme al Reglamento (UE) 2017/745). Este informe constituye exclusivamente un apoyo "
+            "informativo generado bajo supervisión humana obligatoria (Art. 14 Reglamento (UE) 2024/1689) y no sustituye el juicio "
+            "diagnóstico ni la prescripción autónoma del profesional sanitario titulado, único responsable de la decisión clínica final."
+        )
+    )
     return bytes(pdf.output())
 
 from pydantic import BaseModel, Field, model_validator, ValidationError
@@ -1617,6 +1629,10 @@ if vista_activa == "🩺 Consulta Clínica":
                                     key=f"pdf_{id_limpio}_{idx}",
                                     use_container_width=True
                                 )
+    st.caption(
+        "⚖️ **Prototipo de investigación clínica (sin marcado CE · Reglamento UE 2017/745):** "
+        "Herramienta de apoyo informativo sujeta a supervisión humana obligatoria (Art. 14 EU AI Act). No sustituye el criterio clínico del profesional."
+    )
 
 # ==============================================================================
 # VISTA 2: EXTRACTOR Y AUDITOR DE EVIDENCIA CIENTÍFICA (C2)
