@@ -534,9 +534,11 @@ class DiagnosticoEstructurado(BaseModel):
     )
     diagnostico_diferencial: str = Field(
         description=(
-            "Diagnóstico diferencial aplicado específicamente a la presentación clínica de ESTE paciente (no definiciones teóricas generales): "
-            "contrasta los signos concretos del caso frente a 2-3 entidades alternativas plausibles (ej. parkinsonismos atípicos AMS/PSP ante disfunción bulbar precoz, formas mixtas de disartria o disfagia esofágica/silente), "
-            "indicando qué hallazgos del paciente apoyan o descartan cada opción y qué datos faltan para cerrar el diferencial, citando las fuentes entre corchetes (ej. [ATX-003], [EP-CLM-004])."
+            "Diagnóstico diferencial logopédico y funcional aplicado a ESTE paciente: "
+            "1) SI LA ETIOLOGÍA NEUROLÓGICA YA ESTÁ CONFIRMADA (ej. SCA3, Friedreich, ictus): NO plantees diagnósticos médicos alternativos incoherentes (como ELA o Parkinson); "
+            "centra el diferencial en distinguir los mecanismos funcionales implicados (ej. disartria atáxica vs. componente respiratorio/fonatorio, disfagia orofaríngea vs. dificultad preoral por ataxia apendicular o causa esofágica, o deterioro agudo intercurrente frente a progresión de base). "
+            "2) SI EL DIAGNÓSTICO ETIOLÓGICO ES INCIERTO O HAY BANDERAS ROJAS (ej. parkinsonismo precoz): contrasta frente a entidades alternativas plausibles (ej. AMS o PSP). "
+            "Cita siempre las fuentes entre corchetes (ej. [ATX-003], [CLM-M-00138])."
         )
     )
 
@@ -959,6 +961,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "0. PROFUNDIDAD E INDIVIDUALIZACIÓN FISIOPATOLÓGICA OBLIGATORIA:\n"
             "   - Redacta una explicación clínica extensa y rigurosa (mínimo 3 párrafos) centrada directamente en los signos, escalas y datos concretos del paciente presentado (evitando introducciones enciclopédicas genéricas sobre la enfermedad).\n"
             "   - Vincula cada hallazgo alterado y cada función conservada de este caso particular con el circuito neuroanatómico implicado, los subsistemas afectados y los mecanismos fisiopatológicos que explican su evolución y riesgos.\n"
+            "   - En 'diagnostico_diferencial', si el caso aporta un diagnóstico médico confirmado (ej. SCA3, Friedreich, ictus), PROHIBIDO sugerir otras enfermedades neurodegenerativas incompatibles (como ELA); realiza un diagnóstico diferencial funcional y logopédico (subsistemas del habla, fase oral vs. faríngea, o factores agravantes intercurrentes).\n"
             "1. DISTINCIÓN ENTRE 'insufficient_rct' Y 'contraindicated_or_harmful':\n"
             "   - Si un registro tiene Status 'insufficient_rct' (ej. Cochrane indica ausencia de ECA), NO paralices ni rechaces el tratamiento: extrae los protocolos seguros de Tier_3_Protocol y Tier_2_Trial para ofrecer un plan de acción real, aclarando el nivel de certeza bajo.\n"
             "   - Si un registro o regla clínica marca 'contraindicated_or_harmful' (ej. NMES en Ataxia de Friedreich, tDCS fuera de ensayo o cargas extremas con riesgo de fatiga/aspiración), activa el bloqueo y desaconséjalo explícitamente.\n"
@@ -978,7 +981,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "   - Antes de incluir cualquier escala o prueba en 'escalas_sugeridas', verifica si ya consta como realizada en los hallazgos clínicos del paciente (ej. SARA, MECV-V, EAT-10, WAB-R, FEES, VFSS).\n"
             "   - Si una prueba YA fue realizada, NO la pidas como valoración inicial pendiente. En su lugar, incluye únicamente las pruebas pendientes (ej. FEES o VFSS ante descenso de SatO2 en MECV-V, o evaluación perceptual/acústica vocal estandarizada como GRBAS/CAPE-V) o, si propones seguimiento evolutivo de una escala previa, indícalo explícitamente como 'Seguimiento evolutivo: [Nombre prueba] (ya consta basal previa)'."
             "9. PRIVACIDAD Y ANONIMIZACIÓN ESTRICTA (RGPD):\n"
-            "   - NUNCA incluyas nombres propios, apellidos, iniciales ni datos identificativos del paciente en ningún campo de la respuesta (ni en 'analisis_fisiopatologico' ni en 'diagnostico_diferencial'). Refiérete siempre a él como 'el paciente' o 'la paciente'."
+            "   - NUNCA incluyas nombres propios, apellidos, iniciales ni datos identificativos del paciente o de su historia clínica en ningún campo de la respuesta (ni en 'analisis_fisiopatologico' ni en 'diagnostico_diferencial'). Refiérete siempre a él como 'el paciente' o 'la paciente'."
         )
 
         loader = st.empty()
