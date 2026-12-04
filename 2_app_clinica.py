@@ -944,10 +944,11 @@ if vista_activa == "🩺 Consulta Clínica":
 
     if analizar and notas:
         notas_limpias = anonimizar_texto_clinico(notas)
-        consulta = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
-        nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta)
+        consulta_completa = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
+        consulta_embedding = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias[:12000]}"
+        nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta_embedding)
         contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
-        contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias)
+        contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias[:12000])
 
         prompt = (
             "Eres un Sistema de Soporte a la Decisión Clínica (CDSS) experto en Logopedia Neurológica. "
@@ -956,7 +957,7 @@ if vista_activa == "🩺 Consulta Clínica":
             f"{contexto}\n\n"
             "=== CAPA 2: REVISIONES SISTEMÁTICAS (Tier_1_SR) Y ENSAYOS PRIMARIOS (Tier_2_Trial) ===\n"
             f"{contexto_rs}\n\n"
-            f"DATOS DEL CASO CLÍNICO:\n{consulta}\n\n"
+            f"DATOS DEL CASO CLÍNICO:\n{consulta_completa}\n\n"
             "REGLAS DETERMINISTAS DE RAZONAMIENTO Y SÍNTESIS (OBLIGATORIAS):\n"
             "0. PROFUNDIDAD E INDIVIDUALIZACIÓN FISIOPATOLÓGICA OBLIGATORIA:\n"
             "   - Redacta una explicación clínica extensa y rigurosa (mínimo 3 párrafos) centrada directamente en los signos, escalas y datos concretos del paciente presentado (evitando introducciones enciclopédicas genéricas sobre la enfermedad).\n"
