@@ -526,14 +526,18 @@ class DiagnosticoEstructurado(BaseModel):
     )
     analisis_fisiopatologico: str = Field(
         description=(
-            "Análisis fisiopatológico exhaustivo y estructurado en varios párrafos (mínimo 180-250 palabras): "
-            "1) Correlato neuroanatómico y circuito afectado según la etiología base; "
-            "2) Desglose funcional detallado por subsistemas implicados (respiración, fonación, resonancia, articulación, prosodia, fases deglutorias o procesamiento lingüístico); "
-            "3) Mecanismo fisiopatológico que explica los signos clínicos del paciente y factores agravantes (fatiga neuromuscular, fluctuación motora, riesgo de aspiración)."
+            "Análisis fisiopatológico individualizado del caso clínico actual (mínimo 200-260 palabras, evitando introducciones genéricas de manual): "
+            "1) Correlación directa entre los hallazgos concretos del paciente (síntomas, puntuaciones de escalas, tiempos de evolución y comorbilidades aportadas) y el circuito neuroanatómico afectado; "
+            "2) Desglose funcional específico de los subsistemas alterados y conservados en ESTE paciente (respiración, fonación, resonancia, articulación, prosodia, fases deglutorias o procesamiento lingüístico); "
+            "3) Justificación fisiopatológica de los riesgos clínicos observados en el caso (ej. desaturación por volumen, fatiga neuromuscular, incoordinación fono-respiratoria o aspiración silente)."
         )
     )
     diagnostico_diferencial: str = Field(
-        description="Diferenciación clínica detallada frente a cuadros similares y límites de certeza diagnóstica, citando entre corchetes los nodos o estudios que respaldan cada criterio (ej. [ATX-003], [EP-CLM-004])."
+        description=(
+            "Diagnóstico diferencial aplicado específicamente a la presentación clínica de ESTE paciente (no definiciones teóricas generales): "
+            "contrasta los signos concretos del caso frente a 2-3 entidades alternativas plausibles (ej. parkinsonismos atípicos AMS/PSP ante disfunción bulbar precoz, formas mixtas de disartria o disfagia esofágica/silente), "
+            "indicando qué hallazgos del paciente apoyan o descartan cada opción y qué datos faltan para cerrar el diferencial, citando las fuentes entre corchetes (ej. [ATX-003], [EP-CLM-004])."
+        )
     )
 
     @model_validator(mode="after")
@@ -952,7 +956,9 @@ if vista_activa == "🩺 Consulta Clínica":
             f"{contexto_rs}\n\n"
             f"DATOS DEL CASO CLÍNICO:\n{consulta}\n\n"
             "REGLAS DETERMINISTAS DE RAZONAMIENTO Y SÍNTESIS (OBLIGATORIAS):\n"
-            "0. PROFUNDIDAD FISIOPATOLÓGICA OBLIGATORIA: En 'analisis_fisiopatologico', redacta una explicación clínica extensa y rigurosa (mínimo 3 párrafos) vinculando la lesión neuroanatómica con cada subsistema afectado y su impacto funcional.\n"
+            "0. PROFUNDIDAD E INDIVIDUALIZACIÓN FISIOPATOLÓGICA OBLIGATORIA:\n"
+            "   - Redacta una explicación clínica extensa y rigurosa (mínimo 3 párrafos) centrada directamente en los signos, escalas y datos concretos del paciente presentado (evitando introducciones enciclopédicas genéricas sobre la enfermedad).\n"
+            "   - Vincula cada hallazgo alterado y cada función conservada de este caso particular con el circuito neuroanatómico implicado, los subsistemas afectados y los mecanismos fisiopatológicos que explican su evolución y riesgos.\n"
             "1. DISTINCIÓN ENTRE 'insufficient_rct' Y 'contraindicated_or_harmful':\n"
             "   - Si un registro tiene Status 'insufficient_rct' (ej. Cochrane indica ausencia de ECA), NO paralices ni rechaces el tratamiento: extrae los protocolos seguros de Tier_3_Protocol y Tier_2_Trial para ofrecer un plan de acción real, aclarando el nivel de certeza bajo.\n"
             "   - Si un registro o regla clínica marca 'contraindicated_or_harmful' (ej. NMES en Ataxia de Friedreich, tDCS fuera de ensayo o cargas extremas con riesgo de fatiga/aspiración), activa el bloqueo y desaconséjalo explícitamente.\n"
