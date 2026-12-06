@@ -1797,9 +1797,26 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
 
     for msg in st.session_state["mensajes_ask"]:
         with st.chat_message(msg["role"]):
-            st.markdown(formatear_texto_copilot(msg["content"]), unsafe_allow_html=True)
+        st.markdown(formatear_texto_copilot(msg["content"]), unsafe_allow_html=True)
 
-    pregunta_clinica = st.chat_input("Escribe tu pregunta clínica en lenguaje natural...")
+        st.markdown("""
+    <div style="background:#EFF6FF; border:1.5px solid #93C5FD; border-radius:10px; padding:0.75rem 1rem 0.25rem 1rem; margin: 0.6rem 0 1rem 0;">
+        <span style="font-size:0.84rem; font-weight:600; color:#0F6CBD;">✍️ Escribe tu consulta clínica aquí:</span>
+    </div>
+    """, unsafe_allow_html=True)
+
+    with st.form("form_pregunta_clinica", clear_on_submit=True, border=True):
+        c_q1, c_q2 = st.columns([0.84, 0.16])
+        pregunta_clinica = c_q1.text_input(
+            "Consulta clínica",
+            placeholder="Ej. ¿Cuándo está indicada la videofluoroscopia en Ataxia de Friedreich?",
+            label_visibility="collapsed"
+        )
+        enviar_pregunta = c_q2.form_submit_button("Enviar ➤", type="primary", use_container_width=True)
+
+    if enviar_pregunta and pregunta_clinica.strip():
+        pregunta_segura = anonimizar_texto_clinico(pregunta_clinica)
+        st.session_state["mensajes_ask"].append({"role": "user", "content": pregunta_segura})
 
     if pregunta_clinica:
         pregunta_segura = anonimizar_texto_clinico(pregunta_clinica)
