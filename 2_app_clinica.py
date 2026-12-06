@@ -910,7 +910,7 @@ c_nav1, c_nav2, c_nav3 = st.columns([0.66, 0.18, 0.16])
 with c_nav1:
     vista_activa = st.segmented_control(
         "Espacio de trabajo",
-        ["🩺 Consulta Clínica", "💬 Ask LOGO-Pilot", "🧬 Evidencia Científica", "🛡️ Auditoría AI Act"],
+        ["🩺 Consulta Clínica", "💬 Pregunta a LOGO-Pilot", "🧬 Evidencia Científica", "🛡️ Auditoría AI Act"],
         default="🩺 Consulta Clínica",
         label_visibility="collapsed"
     )
