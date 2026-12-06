@@ -815,6 +815,65 @@ def buscar_evidencia_externa(patologia: str, trastorno: str) -> dict:
     }
     return {"datos_api": texto_recuperado, "enlaces": enlaces}
 
+    enlaces = {
+        "PubMed": f"https://nih.gov{query_enc}",
+        "PubMed Central (PMC)": f"https://nih.gov{query_enc}",
+        "Cochrane Library": f"https://cochranelibrary.com{query_enc}",
+        "speechBITE": "https://speechbite.com",
+        "ASHAWire": f"https://asha.org{query_enc}",
+        "ASHA Evidence Maps": "https://asha.org"
+    }
+    return {"datos_api": texto_recuperado, "enlaces": enlaces}
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def verificar_actualizaciones_evidencia() -> list:
+    """Consulta PubMed cada 24h en busca de nuevas Guías, RS o ECA (2026-2027) no presentes en mapa_fuentes.json."""
+    titulos_existentes = ""
+    if os.path.exists("mapa_fuentes.json"):
+        try:
+            with open("mapa_fuentes.json", "r", encoding="utf-8") as mf:
+                titulos_existentes = normalizar_nombre(json.dumps(json.load(mf), ensure_ascii=False))
+        except Exception:
+            pass
+
+    query = (
+        '("dysphagia"[Title/Abstract] OR "dysarthria"[Title/Abstract] OR "aphasia"[Title/Abstract] OR "apraxia of speech"[Title/Abstract]) '
+        'AND ("stroke"[Title/Abstract] OR "Parkinson"[Title/Abstract] OR "ataxia"[Title/Abstract]) '
+        'AND ("Systematic Review"[Publication Type] OR "Randomized Controlled Trial"[Publication Type] OR "Guideline"[Publication Type]) '
+        'AND ("2026"[Date - Publication] : "2027"[Date - Publication])'
+    )
+    query_enc = urllib.parse.quote_plus(query)
+    headers = {"User-Agent": "LOGO-Pilot-CDSS/1.0"}
+    novedades = []
+
+    try:
+        url_search = f"https://nih.gov{query_enc}&retmode=json&retmax=8&sort=pub_date"
+        ids = json.loads(urllib.request.urlopen(urllib.request.Request(url_search, headers=headers), timeout=6).read().decode()).get("esearchresult", {}).get("idlist", [])
+        if ids:
+            url_sum = f"https://nih.gov{','.join(ids)}&retmode=json"
+            resumenes = json.loads(urllib.request.urlopen(urllib.request.Request(url_sum, headers=headers), timeout=6).read().decode()).get("result", {})
+            for pmid in ids:
+                item = resumenes.get(pmid, {})
+                titulo = item.get("title", "").strip().rstrip(".")
+                if titulo and normalizar_nombre(titulo)[:45] not in titulos_existentes:
+                    autores = item.get("sortfirstauthor", "Autor n/d")
+                    revista = item.get("source", "")
+                    fecha = item.get("pubdate", "2026")
+                    pubtypes = ", ".join(item.get("pubtype", []))
+                    novedades.append({
+                        "pmid": pmid,
+                        "titulo": titulo,
+                        "autor": autores,
+                        "revista": revista,
+                        "fecha": fecha,
+                        "tipo": pubtypes,
+                        "url": f"https://nih.gov{pmid}/"
+                    })
+    except Exception:
+        return []
+    return novedades
+
 # ==============================================================================
 # 4. CONFIGURACIÓN DE PÁGINA Y CABECERA COPILOT STUDIO
 # ==============================================================================
@@ -845,15 +904,30 @@ if not os.getenv("OPENAI_API_KEY"):
     st.error("Falta configurar OPENAI_API_KEY en Secrets de Streamlit Cloud o en el entorno local.")
     st.stop()
 
-c_nav1, c_nav2 = st.columns([0.8, 0.2])
+novedades_evidencia = verificar_actualizaciones_evidencia()
+
+c_nav1, c_nav2, c_nav3 = st.columns([0.66, 0.18, 0.16])
 with c_nav1:
     vista_activa = st.segmented_control(
         "Espacio de trabajo",
-        ["🩺 Consulta Clínica", "🧬 Evidencia Científica", "🛡️ Auditoría AI Act"],
+        ["🩺 Consulta Clínica", "💬 Ask LOGO-Pilot", "🧬 Evidencia Científica", "🛡️ Auditoría AI Act"],
         default="🩺 Consulta Clínica",
         label_visibility="collapsed"
     )
 with c_nav2:
+    if novedades_evidencia:
+        with st.popover(f"🔔 {len(novedades_evidencia)} Nuevas Evidencias", use_container_width=True):
+            st.markdown("**Actualizaciones detectadas en PubMed (2026–2027)**")
+            st.caption("Nuevas Guías, RS o ECA no indexados aún en el corpus local:")
+            for nov in novedades_evidencia:
+                st.markdown(
+                    f"- **{nov['titulo']}** ({nov['autor']}, *{nov['revista']}*, {nov['fecha']}) "
+                    f"· `{nov['tipo']}` · [Ver en PubMed]({nov['url']})"
+                )
+            st.info("💡 Puedes descargar el PDF desde PubMed e incorporarlo auditado en la pestaña **🧬 Evidencia Científica**.")
+    else:
+        st.caption("✅ Corpus al día")
+with c_nav3:
     mostrar_inspector = st.toggle("Inspector CitaRAG", value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
 
 # ==============================================================================
@@ -1683,6 +1757,99 @@ if vista_activa == "🩺 Consulta Clínica":
         "⚖️ **Prototipo de investigación clínica (sin marcado CE · Reglamento UE 2017/745):** "
         "Herramienta de apoyo informativo sujeta a supervisión humana obligatoria (Art. 14 EU AI Act). No sustituye el criterio clínico del profesional."
     )
+
+# ==============================================================================
+# VISTA 1B: ASK LOGO-PILOT (PREGUNTAS CLÍNICAS EN LENGUAJE NATURAL CON CITA-RAG)
+# ==============================================================================
+elif vista_activa == "💬 Pregunta a LOGO-Pilot":
+    st.markdown("#### 💬 Pregunta a LOGO-Pilot · Consulta Clínica Basada en Evidencia")
+    st.caption(
+        "Formula cualquier pregunta clínica sobre logopedia neurológica (DCA, Parkinson o Ataxias Hereditarias). "
+        "Todas las respuestas se generan exclusivamente a partir del corpus auditado y respetan los cortafuegos GRADE/ESO."
+    )
+
+    c_ask_filt, c_ask_clear = st.columns([0.82, 0.18])
+    with c_ask_filt:
+        filtro_pat_ask = st.selectbox(
+            "Filtrar contexto por patología (opcional):",
+            ["Todas las patologías (DCA · Parkinson · Ataxias)", "Daño Cerebral Adquirido", "Enfermedad de Parkinson", "Ataxia Hereditaria"],
+            key="filtro_ask_pat"
+        )
+    with c_ask_clear:
+        st.write("")
+        if st.button("🗑️ Limpiar chat", use_container_width=True):
+            st.session_state["mensajes_ask"] = []
+            st.rerun()
+
+    if "mensajes_ask" not in st.session_state:
+        st.session_state["mensajes_ask"] = [
+            {
+                "role": "assistant",
+                "content": (
+                    "Hola. Soy el módulo de consulta rápida de **LOGO-Pilot**. Puedes preguntarme sobre criterios de evaluación "
+                    "(ej. *¿Cuándo derivar a FEES/VFSS en Ataxia de Friedreich?*), eficacia de técnicas (*¿Qué dice la evidencia sobre LSVT o EMST en Parkinson?*) "
+                    "o contraindicaciones clínicas."
+                )
+            }
+        ]
+
+    for msg in st.session_state["mensajes_ask"]:
+        with st.chat_message(msg["role"]):
+            st.markdown(formatear_texto_copilot(msg["content"]), unsafe_allow_html=True)
+
+    pregunta_clinica = st.chat_input("Escribe tu pregunta clínica en lenguaje natural...")
+
+    if pregunta_clinica:
+        pregunta_segura = anonimizar_texto_clinico(pregunta_clinica)
+        st.session_state["mensajes_ask"].append({"role": "user", "content": pregunta_segura})
+        with st.chat_message("user"):
+            st.markdown(formatear_texto_copilot(pregunta_segura), unsafe_allow_html=True)
+
+        with st.chat_message("assistant"):
+            with st.spinner("Consultando guías clínicas y revisiones sistemáticas..."):
+                indice = inicializar_indice()
+                query_rag = pregunta_segura if "Todas" in filtro_pat_ask else f"{filtro_pat_ask}: {pregunta_segura}"
+                nodos_ask = indice.as_retriever(similarity_top_k=7).retrieve(query_rag)
+                ctx_capa1 = "\n\n".join([
+                    f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}"
+                    for n in nodos_ask
+                ])
+
+                # Recuperar también bloques relevantes de Capa 2 (RS/ECA)
+                registros_rs = cargar_capa_rs()
+                palabras_q = [w for w in normalizar_nombre(pregunta_segura).split() if len(w) > 3]
+                rs_relevantes = []
+                for r in registros_rs:
+                    if "Todas" not in filtro_pat_ask and r.get("patologia", "").lower() != filtro_pat_ask.lower():
+                        continue
+                    texto_r = normalizar_nombre(f"{r.get('intervencion_evaluada', '')} {r.get('dominio_clinico', '')} {r.get('contenido_chunk', '')}")
+                    score = sum(1 for w in palabras_q if w in texto_r)
+                    if score > 0:
+                        rs_relevantes.append((score, r))
+                rs_relevantes.sort(key=lambda x: x[0], reverse=True)
+                ctx_capa2 = "\n\n".join([
+                    f"[{r['rs_id']} | {r.get('nivel_evidencia', '')}] {r.get('contenido_chunk', '')}"
+                    for _, r in rs_relevantes[:4]
+                ]) or "Sin registros específicos adicionales en Capa 2."
+
+                prompt_ask = (
+                    "Eres Ask LOGO-Pilot, un asistente clínico experto en Logopedia Neurológica. "
+                    "Responde a la pregunta del logopeda basándote ESTRICTAMENTE en la evidencia proporcionada abajo.\n\n"
+                    f"=== CAPA 1: GUÍAS Y PROTOCOLOS ===\n{ctx_capa1}\n\n"
+                    f"=== CAPA 2: REVISIONES SISTEMÁTICAS Y ENSAYOS ===\n{ctx_capa2}\n\n"
+                    f"PREGUNTA DEL CLÍNICO:\n{pregunta_segura}\n\n"
+                    "REGLAS OBLIGATORIAS:\n"
+                    "1. Cita SIEMPRE la fuente exacta entre corchetes tras cada afirmación clínica (ej. [CLM-M-00138], [ATX-007], [COCHRANE-2014-RESUMEN]).\n"
+                    "2. Respeta los cortafuegos de seguridad: desaconseja NMES en Ataxia de Friedreich, restringe tDCS a ensayos clínicos y nunca prescribas espesantes IDDSI sin evaluación instrumental previa (FEES/VFSS).\n"
+                    "3. Si el corpus no contiene evidencia suficiente para responder algún aspecto, decláralo explícitamente sin inventar datos.\n"
+                    "4. Estructura la respuesta de forma clara, directa y útil para la toma de decisiones en consulta."
+                )
+
+                llm_ask = LlamaOpenAI(model="gpt-4o", temperature=0.1)
+                respuesta_ask = llm_ask.complete(prompt_ask).text
+
+                st.markdown(formatear_texto_copilot(respuesta_ask), unsafe_allow_html=True)
+                st.session_state["mensajes_ask"].append({"role": "assistant", "content": respuesta_ask})
 
 # ==============================================================================
 # VISTA 2: EXTRACTOR Y AUDITOR DE EVIDENCIA CIENTÍFICA (C2)
