@@ -1516,11 +1516,13 @@ if vista_activa == "🩺 Consulta Clínica":
                 }, ensure_ascii=False, indent=2)
 
             # Ensamblaje automático de Nota SOAP validada (sin llamadas extra a API)
+            notas_limpias = anonimizar_texto_clinico(notas)
             bloque_s = (
                 f"Paciente con {reporte.diagnostico.patologia_neuro_base.value} ({reporte.diagnostico.codigo_cie11}), "
                 f"remitido/evaluado por afectación en dominio de {reporte.diagnostico.trastorno_logopedico.value}. "
                 f"Datos clínicos de entrada: {notas_limpias[:320].strip()}{'...' if len(notas_limpias) > 320 else ''}"
             )
+
             bloque_o = (
                 f"Diagnóstico CIE-11: {reporte.diagnostico.codigo_cie11} | "
                 f"Prueba instrumental previa (FEES/VFSS): {'Sí' if instrumental else 'No consta'}.\n"
