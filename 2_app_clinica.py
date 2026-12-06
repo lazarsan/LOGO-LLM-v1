@@ -1811,7 +1811,7 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
         )
         enviar_pregunta = c_q2.form_submit_button("Enviar ➤", type="primary", use_container_width=True)
 
-        if enviar_pregunta and pregunta_clinica.strip():
+    if enviar_pregunta and pregunta_clinica.strip():
         pregunta_segura = anonimizar_texto_clinico(pregunta_clinica)
         st.session_state["mensajes_ask"].append({"role": "user", "content": pregunta_segura})
 
