@@ -1763,12 +1763,21 @@ if vista_activa == "🩺 Consulta Clínica":
 # ==============================================================================
 # VISTA 1B: ASK LOGO-PILOT (PREGUNTAS CLÍNICAS EN LENGUAJE NATURAL CON CITA-RAG)
 # ==============================================================================
-elif vista_activa == "💬 Pregunta a LOGO-Pilot":
-    st.markdown("#### 💬 Pregunta a LOGO-Pilot · Consulta Clínica Basada en Evidencia")
-    st.caption(
-        "Formula cualquier pregunta clínica sobre logopedia neurológica (DCA, Parkinson o Ataxias Hereditarias). "
-        "Todas las respuestas se generan exclusivamente a partir del corpus auditado y respetan los cortafuegos GRADE/ESO."
-    )
+    # 1. Saludo inicial (siempre arriba)
+    primer_msg = st.session_state["mensajes_ask"][0]
+    with st.chat_message(primer_msg["role"]):
+        st.markdown(formatear_texto_copilot(primer_msg["content"]), unsafe_allow_html=True)
+
+    # 2. Campo de escritura limpio, una sola vez debajo del saludo
+    st.markdown("**✍️ Escribe tu consulta clínica:**")
+    with st.form("form_pregunta_clinica", clear_on_submit=True, border=False):
+        c_q1, c_q2 = st.columns([0.84, 0.16])
+        pregunta_clinica = c_q1.text_input(
+            "Consulta clínica",
+            placeholder="Ej. ¿Cuándo está indicada la videofluoroscopia en Ataxia de Friedreich?",
+            label_visibility="collapsed"
+        )
+        enviar_pregunta = c_q2.form_submit_button("Enviar ➤", type="primary", use_container_width=True)
 
     c_ask_filt, c_ask_clear = st.columns([0.82, 0.18])
     with c_ask_filt:
