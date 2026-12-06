@@ -1811,61 +1811,68 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
         )
         enviar_pregunta = c_q2.form_submit_button("Enviar ➤", type="primary", use_container_width=True)
 
-    if enviar_pregunta and pregunta_clinica.strip():
+        if enviar_pregunta and pregunta_clinica.strip():
         pregunta_segura = anonimizar_texto_clinico(pregunta_clinica)
         st.session_state["mensajes_ask"].append({"role": "user", "content": pregunta_segura})
 
-    if pregunta_clinica:
-        pregunta_segura = anonimizar_texto_clinico(pregunta_clinica)
-        st.session_state["mensajes_ask"].append({"role": "user", "content": pregunta_segura})
-        with st.chat_message("user"):
-            st.markdown(formatear_texto_copilot(pregunta_segura), unsafe_allow_html=True)
+        with st.spinner("Consultando guías clínicas..."):
+            indice = inicializar_indice()
+            query_rag = pregunta_segura if "Todas" in filtro_pat_ask else f"{filtro_pat_ask}: {pregunta_segura}"
+            nodos_ask = indice.as_retriever(similarity_top_k=7).retrieve(query_rag)
+            ctx_capa1 = "\n\n".join([
+                f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}"
+                for n in nodos_ask
+            ])
 
-        with st.chat_message("assistant"):
-            with st.spinner("Consultando guías clínicas..."):
-                indice = inicializar_indice()
-                query_rag = pregunta_segura if "Todas" in filtro_pat_ask else f"{filtro_pat_ask}: {pregunta_segura}"
-                nodos_ask = indice.as_retriever(similarity_top_k=7).retrieve(query_rag)
-                ctx_capa1 = "\n\n".join([
-                    f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}"
-                    for n in nodos_ask
-                ])
+            registros_rs = cargar_capa_rs()
+            palabras_q = [w for w in normalizar_nombre(pregunta_segura).split() if len(w) > 3]
+            rs_relevantes = []
+            for r in registros_rs:
+                if "Todas" not in filtro_pat_ask and r.get("patologia", "").lower() != filtro_pat_ask.lower():
+                    continue
+                texto_r = normalizar_nombre(f"{r.get('intervencion_evaluada', '')} {r.get('dominio_clinico', '')} {r.get('contenido_chunk', '')}")
+                score = sum(1 for w in palabras_q if w in texto_r)
+                if score > 0:
+                    rs_relevantes.append((score, r))
+            rs_relevantes.sort(key=lambda x: x[0], reverse=True)
+            ctx_capa2 = "\n\n".join([
+                f"[{r['rs_id']} | {r.get('nivel_evidencia', '')}] {r.get('contenido_chunk', '')}"
+                for _, r in rs_relevantes[:4]
+            ]) or "Sin registros específicos adicionales en Capa 2."
 
-                # Recuperar también bloques relevantes de Capa 2 (RS/ECA)
-                registros_rs = cargar_capa_rs()
-                palabras_q = [w for w in normalizar_nombre(pregunta_segura).split() if len(w) > 3]
-                rs_relevantes = []
-                for r in registros_rs:
-                    if "Todas" not in filtro_pat_ask and r.get("patologia", "").lower() != filtro_pat_ask.lower():
-                        continue
-                    texto_r = normalizar_nombre(f"{r.get('intervencion_evaluada', '')} {r.get('dominio_clinico', '')} {r.get('contenido_chunk', '')}")
-                    score = sum(1 for w in palabras_q if w in texto_r)
-                    if score > 0:
-                        rs_relevantes.append((score, r))
-                rs_relevantes.sort(key=lambda x: x[0], reverse=True)
-                ctx_capa2 = "\n\n".join([
-                    f"[{r['rs_id']} | {r.get('nivel_evidencia', '')}] {r.get('contenido_chunk', '')}"
-                    for _, r in rs_relevantes[:4]
-                ]) or "Sin registros específicos adicionales en Capa 2."
+            # Añadimos contexto breve de los últimos 2 turnos para mantener el hilo si hace repreguntas
+            historial_previo = "\n".join([
+                f"{m['role'].upper()}: {m['content']}"
+                for m in st.session_state["mensajes_ask"][1:-1][-4:]
+            ])
 
-                prompt_ask = (
-                    "Eres Ask LOGO-Pilot, un asistente clínico experto en Logopedia Neurológica. "
-                    "Responde a la pregunta del logopeda basándote ESTRICTAMENTE en la evidencia proporcionada abajo.\n\n"
-                    f"=== CAPA 1: GUÍAS Y PROTOCOLOS ===\n{ctx_capa1}\n\n"
-                    f"=== CAPA 2: REVISIONES SISTEMÁTICAS Y ENSAYOS ===\n{ctx_capa2}\n\n"
-                    f"PREGUNTA DEL CLÍNICO:\n{pregunta_segura}\n\n"
-                    "REGLAS OBLIGATORIAS:\n"
-                    "1. Cita SIEMPRE la fuente exacta entre corchetes tras cada afirmación clínica (ej. [CLM-M-00138], [ATX-007], [COCHRANE-2014-RESUMEN]).\n"
-                    "2. Respeta los cortafuegos de seguridad: desaconseja NMES en Ataxia de Friedreich, restringe tDCS a ensayos clínicos y nunca prescribas espesantes IDDSI sin evaluación instrumental previa (FEES/VFSS).\n"
-                    "3. Si el corpus no contiene evidencia suficiente para responder algún aspecto, decláralo explícitamente sin inventar datos.\n"
-                    "4. Estructura la respuesta de forma clara, directa y útil para la toma de decisiones en consulta."
-                )
+            prompt_ask = (
+                "Eres el módulo Pregunta a LOGO-Pilot, un asistente clínico experto en Logopedia Neurológica. "
+                "Responde a la pregunta del logopeda basándote ESTRICTAMENTE en la evidencia proporcionada abajo.\n\n"
+                f"=== CAPA 1: GUÍAS Y PROTOCOLOS ===\n{ctx_capa1}\n\n"
+                f"=== CAPA 2: REVISIONES SISTEMÁTICAS Y ENSAYOS ===\n{ctx_capa2}\n\n"
+                f"CONTEXTO PREVIO DE LA CONVERSACIÓN:\n{historial_previo or 'Primera pregunta'}\n\n"
+                f"PREGUNTA ACTUAL DEL CLÍNICO:\n{pregunta_segura}\n\n"
+                "REGLAS OBLIGATORIAS:\n"
+                "1. Cita SIEMPRE la fuente exacta entre corchetes tras cada afirmación clínica (ej. [CLM-M-00138], [ATX-007], [COCHRANE-2014-RESUMEN]).\n"
+                "2. Respeta los cortafuegos de seguridad: desaconseja NMES en Ataxia de Friedreich, restringe tDCS a ensayos clínicos y nunca prescribas espesantes IDDSI sin evaluación instrumental previa (FEES/VFSS).\n"
+                "3. Si el corpus no contiene evidencia suficiente para responder algún aspecto, decláralo explícitamente sin inventar datos.\n"
+                "4. Estructura la respuesta de forma clara, directa y útil para la toma de decisiones en consulta."
+            )
 
-                llm_ask = LlamaOpenAI(model="gpt-4o", temperature=0.1)
-                respuesta_ask = llm_ask.complete(prompt_ask).text
+            llm_ask = LlamaOpenAI(model="gpt-4o", temperature=0.1)
+            respuesta_ask = llm_ask.complete(prompt_ask).text
+            st.session_state["mensajes_ask"].append({"role": "assistant", "content": respuesta_ask})
+            st.rerun()
 
-                st.markdown(formatear_texto_copilot(respuesta_ask), unsafe_allow_html=True)
-                st.session_state["mensajes_ask"].append({"role": "assistant", "content": respuesta_ask})
+    # Renderizado persistente de TODO el historial debajo del formulario (pares más recientes primero)
+    historial_usuario_asistente = st.session_state["mensajes_ask"][1:]
+    pares = [historial_usuario_asistente[i:i+2] for i in range(0, len(historial_usuario_asistente), 2)]
+    for par in reversed(pares):
+        for msg in par:
+            with st.chat_message(msg["role"]):
+                st.markdown(formatear_texto_copilot(msg["content"]), unsafe_allow_html=True)
+        st.divider()
 
 # ==============================================================================
 # VISTA 2: EXTRACTOR Y AUDITOR DE EVIDENCIA CIENTÍFICA (C2)
