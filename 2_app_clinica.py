@@ -1822,7 +1822,7 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
             st.markdown(formatear_texto_copilot(pregunta_segura), unsafe_allow_html=True)
 
         with st.chat_message("assistant"):
-            with st.spinner("Consultando guías clínicas y revisiones sistemáticas..."):
+            with st.spinner("Consultando guías clínicas..."):
                 indice = inicializar_indice()
                 query_rag = pregunta_segura if "Todas" in filtro_pat_ask else f"{filtro_pat_ask}: {pregunta_segura}"
                 nodos_ask = indice.as_retriever(similarity_top_k=7).retrieve(query_rag)
