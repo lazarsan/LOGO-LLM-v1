@@ -1440,39 +1440,41 @@ if vista_activa == "🩺 Consulta Clínica":
                     "type": "collection",
                     "entry": entries
                 }, ensure_ascii=False, indent=2)
-                # Ensamblaje automático de Nota SOAP validada (sin llamadas extra a API)
-                bloque_s = (
-                    f"Paciente con {reporte.diagnostico.patologia_neuro_base.value} ({reporte.diagnostico.codigo_cie11}), "
-                    f"remitido/evaluado por afectación en dominio de {reporte.diagnostico.trastorno_logopedico.value}. "
-                    f"Datos clínicos de entrada: {notas_limpias[:320].strip()}{'...' if len(notas_limpias) > 320 else ''}"
+
+            # Ensamblaje automático de Nota SOAP validada (sin llamadas extra a API)
+            bloque_s = (
+                f"Paciente con {reporte.diagnostico.patologia_neuro_base.value} ({reporte.diagnostico.codigo_cie11}), "
+                f"remitido/evaluado por afectación en dominio de {reporte.diagnostico.trastorno_logopedico.value}. "
+                f"Datos clínicos de entrada: {notas_limpias[:320].strip()}{'...' if len(notas_limpias) > 320 else ''}"
             )
-                bloque_o = (
-                    f"Diagnóstico CIE-11: {reporte.diagnostico.codigo_cie11} | "
-                    f"Prueba instrumental previa (FEES/VFSS): {'Sí' if instrumental else 'No consta'}.\n"
-                    f"Correlato fisiopatológico: {reporte.diagnostico.analisis_fisiopatologico[:450].strip()}..."
+            bloque_o = (
+                f"Diagnóstico CIE-11: {reporte.diagnostico.codigo_cie11} | "
+                f"Prueba instrumental previa (FEES/VFSS): {'Sí' if instrumental else 'No consta'}.\n"
+                f"Correlato fisiopatológico: {reporte.diagnostico.analisis_fisiopatologico[:450].strip()}..."
             )
-                alertas_soap = "; ".join(reporte.evaluacion.signos_alerta_seguridad) or "Sin banderas rojas críticas."
-                bloque_a = (
-                    f"{reporte.intervencion.respuesta_dilema_clinico}\n"
-                    f"Alertas de seguridad activas: {alertas_soap}"
+            alertas_soap = "; ".join(reporte.evaluacion.signos_alerta_seguridad) or "Sin banderas rojas críticas."
+            bloque_a = (
+                f"{reporte.intervencion.respuesta_dilema_clinico}\n"
+                f"Alertas de seguridad activas: {alertas_soap}"
             )
             esc_soap = ", ".join(escalas_aprobadas) if escalas_aprobadas else "Ninguna escala adicional marcada"
             int_soap = "\n  * ".join(int_aprobadas) if int_aprobadas else "Ninguna intervención marcada"
             iddsi_soap = reporte.intervencion.adaptacion_dietetica_iddsi or "No prescrita (bloqueada por seguridad sin FEES/VFSS previo)"
             bloque_p = (
-                    f"- Evaluación / Pruebas validadas: {esc_soap}.\n"
-                    f"- Intervenciones validadas:\n  * {int_soap}\n"
-                    f"- Pauta IDDSI: {iddsi_soap}.\n"
-                    f"- Supervisión Humana (Art. 14 EU AI Act): Override Rate {tasa_override}% | Nota: {nota_supervisor.strip() or 'Validado sin observaciones.'}"
+                f"- Evaluación / Pruebas validadas: {esc_soap}.\n"
+                f"- Intervenciones validadas:\n  * {int_soap}\n"
+                f"- Pauta IDDSI: {iddsi_soap}.\n"
+                f"- Supervisión Humana (Art. 14 EU AI Act): Override Rate {tasa_override}% | Nota: {nota_supervisor.strip() or 'Validado sin observaciones.'}"
             )
+
             nota_soap_txt = (
-                    f"NOTA CLÍNICA EVOLUTIVA (FORMATO SOAP) — LOGO-PILOT\n"
-                    f"Fecha UTC: {registro_evento['timestamp_utc'][:19]}Z | CIE-11: {reporte.diagnostico.codigo_cie11}\n"
-                    f"{'-'*60}\n"
-                    f"S (SUBJETIVO / ANAMNESIS):\n{bloque_s}\n\n"
-                    f"O (OBJETIVO / EXPLORACIÓN):\n{bloque_o}\n\n"
-                    f"A (ANÁLISIS / VALORACIÓN CLÍNICA):\n{bloque_a}\n\n"
-                    f"P (PLAN VALIDADO POR EL LOGOPEDA):\n{bloque_p}\n"
+                f"NOTA CLÍNICA EVOLUTIVA (FORMATO SOAP) — LOGO-PILOT\n"
+                f"Fecha UTC: {registro_evento['timestamp_utc'][:19]}Z | CIE-11: {reporte.diagnostico.codigo_cie11}\n"
+                f"{'-'*60}\n"
+                f"S (SUBJETIVO / ANAMNESIS):\n{bloque_s}\n\n"
+                f"O (OBJETIVO / EXPLORACIÓN):\n{bloque_o}\n\n"
+                f"A (ANÁLISIS / VALORACIÓN CLÍNICA):\n{bloque_a}\n\n"
+                f"P (PLAN VALIDADO POR EL LOGOPEDA):\n{bloque_p}\n"
             )
 
             with st.expander("📋 Vista previa y copia rápida de Nota SOAP (Para Historia Clínica Electrónica)", expanded=False):
