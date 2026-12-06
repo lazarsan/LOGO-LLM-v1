@@ -1451,7 +1451,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     f"Prueba instrumental previa (FEES/VFSS): {'Sí' if instrumental else 'No consta'}.\n"
                     f"Correlato fisiopatológico: {reporte.diagnostico.analisis_fisiopatologico[:450].strip()}..."
             )
-            alertas_soap = "; ".join(reporte.evaluacion.signos_alerta_seguridad) or "Sin banderas rojas críticas."
+                alertas_soap = "; ".join(reporte.evaluacion.signos_alerta_seguridad) or "Sin banderas rojas críticas."
                 bloque_a = (
                     f"{reporte.intervencion.respuesta_dilema_clinico}\n"
                     f"Alertas de seguridad activas: {alertas_soap}"
