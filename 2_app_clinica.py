@@ -826,9 +826,11 @@ def buscar_evidencia_externa(patologia: str, trastorno: str) -> dict:
     return {"datos_api": texto_recuperado, "enlaces": enlaces}
 
 
+from concurrent.futures import ThreadPoolExecutor
+
 @st.cache_data(ttl=86400, show_spinner=False)
 def verificar_actualizaciones_evidencia() -> list:
-    """Consulta PubMed cada 24h en busca de nuevas Guías, RS o ECA (2026-2027) no presentes en mapa_fuentes.json."""
+    """Consulta en paralelo PubMed, Europe PMC y ClinicalTrials.gov v2 cada 24h en busca de nueva evidencia (2026-2027)."""
     titulos_existentes = ""
     if os.path.exists("mapa_fuentes.json"):
         try:
@@ -837,41 +839,112 @@ def verificar_actualizaciones_evidencia() -> list:
         except Exception:
             pass
 
-    query = (
-        '("dysphagia"[Title/Abstract] OR "dysarthria"[Title/Abstract] OR "aphasia"[Title/Abstract] OR "apraxia of speech"[Title/Abstract]) '
-        'AND ("stroke"[Title/Abstract] OR "Parkinson"[Title/Abstract] OR "ataxia"[Title/Abstract]) '
-        'AND ("Systematic Review"[Publication Type] OR "Randomized Controlled Trial"[Publication Type] OR "Guideline"[Publication Type]) '
-        'AND ("2026"[Date - Publication] : "2027"[Date - Publication])'
-    )
-    query_enc = urllib.parse.quote_plus(query)
     headers = {"User-Agent": "LOGO-Pilot-CDSS/1.0"}
-    novedades = []
 
-    try:
-        url_search = f"https://nih.gov{query_enc}&retmode=json&retmax=8&sort=pub_date"
-        ids = json.loads(urllib.request.urlopen(urllib.request.Request(url_search, headers=headers), timeout=6).read().decode()).get("esearchresult", {}).get("idlist", [])
-        if ids:
-            url_sum = f"https://nih.gov{','.join(ids)}&retmode=json"
-            resumenes = json.loads(urllib.request.urlopen(urllib.request.Request(url_sum, headers=headers), timeout=6).read().decode()).get("result", {})
-            for pmid in ids:
-                item = resumenes.get(pmid, {})
-                titulo = item.get("title", "").strip().rstrip(".")
-                if titulo and normalizar_nombre(titulo)[:45] not in titulos_existentes:
-                    autores = item.get("sortfirstauthor", "Autor n/d")
-                    revista = item.get("source", "")
-                    fecha = item.get("pubdate", "2026")
-                    pubtypes = ", ".join(item.get("pubtype", []))
-                    novedades.append({
-                        "pmid": pmid,
-                        "titulo": titulo,
-                        "autor": autores,
-                        "revista": revista,
-                        "fecha": fecha,
-                        "tipo": pubtypes,
-                        "url": f"https://nih.gov{pmid}/"
+    def consultar_pubmed() -> list:
+        res = []
+        try:
+            q = (
+                '("dysphagia"[Title/Abstract] OR "dysarthria"[Title/Abstract] OR "aphasia"[Title/Abstract] OR "apraxia of speech"[Title/Abstract]) '
+                'AND ("stroke"[Title/Abstract] OR "Parkinson"[Title/Abstract] OR "ataxia"[Title/Abstract]) '
+                'AND ("Systematic Review"[Publication Type] OR "Randomized Controlled Trial"[Publication Type] OR "Guideline"[Publication Type]) '
+                'AND ("2026"[Date - Publication] : "2027"[Date - Publication])'
+            )
+            url_s = f"https://nih.gov{urllib.parse.quote_plus(q)}&retmode=json&retmax=5&sort=pub_date"
+            ids = json.loads(urllib.request.urlopen(urllib.request.Request(url_s, headers=headers), timeout=6).read().decode()).get("esearchresult", {}).get("idlist", [])
+            if ids:
+                url_r = f"https://nih.gov{','.join(ids)}&retmode=json"
+                data = json.loads(urllib.request.urlopen(urllib.request.Request(url_r, headers=headers), timeout=6).read().decode()).get("result", {})
+                for pmid in ids:
+                    it = data.get(pmid, {})
+                    tit = it.get("title", "").strip().rstrip(".")
+                    if tit:
+                        res.append({
+                            "fuente": "PubMed",
+                            "titulo": tit,
+                            "autor": it.get("sortfirstauthor", "Autor n/d"),
+                            "revista": it.get("source", ""),
+                            "fecha": it.get("pubdate", "2026"),
+                            "tipo": ", ".join(it.get("pubtype", [])) or "Artículo",
+                            "url": f"https://nih.gov{pmid}/"
+                        })
+        except Exception:
+            pass
+        return res
+
+    def consultar_europe_pmc() -> list:
+        res = []
+        try:
+            q = '(TITLE_ABS:"dysphagia" OR TITLE_ABS:"dysarthria" OR TITLE_ABS:"aphasia") AND (TITLE_ABS:"Parkinson" OR TITLE_ABS:"ataxia" OR TITLE_ABS:"stroke") AND (FIRST_PDATE:[2026-01-01 TO 2027-12-31])'
+            url_epmc = f"https://ebi.ac.uk{urllib.parse.quote_plus(q)}&format=json&pageSize=5&sort=P_PDATE_D%20desc"
+            data = json.loads(urllib.request.urlopen(urllib.request.Request(url_epmc, headers=headers), timeout=6).read().decode())
+            for it in data.get("resultList", {}).get("result", []):
+                tit = str(it.get("title", "")).strip().rstrip(".")
+                pmid = it.get("pmid", "")
+                pmcid = it.get("pmcid", "")
+                doi = it.get("doi", "")
+                url_doc = f"https://europepmc.org{pmid}" if pmid else (f"https://doi.org{doi}" if doi else "https://europepmc.org")
+                etq_oa = " · Acceso Abierto" if it.get("isOpenAccess") == "Y" or pmcid else ""
+                if tit:
+                    res.append({
+                        "fuente": "Europe PMC",
+                        "titulo": tit,
+                        "autor": str(it.get("authorString", "Autor n/d")).split(",")[0],
+                        "revista": it.get("journalTitle", ""),
+                        "fecha": str(it.get("firstPublicationDate", "2026")),
+                        "tipo": f"Literatura Europea{etq_oa}",
+                        "url": url_doc
                     })
-    except Exception:
-        return []
+        except Exception:
+            pass
+        return res
+
+    def consultar_clinical_trials() -> list:
+        res = []
+        try:
+            q = "dysphagia OR dysarthria OR aphasia"
+            cond = "Parkinson OR ataxia OR stroke"
+            url_ct = (
+                f"https://clinicaltrials.gov?"
+                f"query.intr={urllib.parse.quote_plus(q)}&query.cond={urllib.parse.quote_plus(cond)}"
+                f"&filter.overallStatus=COMPLETED,ACTIVE_NOT_RECRUITING,RECRUITING&sort=LastUpdatePostDate:desc&pageSize=4"
+            )
+            data = json.loads(urllib.request.urlopen(urllib.request.Request(url_ct, headers=headers), timeout=6).read().decode())
+            for est in data.get("studies", []):
+                prot = est.get("protocolSection", {})
+                nct = prot.get("identificationModule", {}).get("nctId", "")
+                tit = prot.get("identificationModule", {}).get("briefTitle", "").strip()
+                estado = prot.get("statusModule", {}).get("overallStatus", "")
+                fecha_upd = prot.get("statusModule", {}).get("lastUpdatePostDateStruct", {}).get("date", "2026")
+                if tit and nct:
+                    res.append({
+                        "fuente": "ClinicalTrials.gov",
+                        "titulo": f"[{nct}] {tit}",
+                        "autor": "Registro Ensayo Clínico",
+                        "revista": f"Estado: {estado}",
+                        "fecha": fecha_upd,
+                        "tipo": "Ensayo Clínico (ECA)",
+                        "url": f"https://clinicaltrials.gov{nct}"
+                    })
+        except Exception:
+            pass
+        return res
+
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        fut_pm = executor.submit(consultar_pubmed)
+        fut_epmc = executor.submit(consultar_europe_pmc)
+        fut_ct = executor.submit(consultar_clinical_trials)
+        combinados = fut_pm.result() + fut_epmc.result() + fut_ct.result()
+
+    # Filtrar duplicados entre fuentes y artículos ya presentes en mapa_fuentes.json
+    novedades = []
+    vistos = set()
+    for item in combinados:
+        clave = normalizar_nombre(item["titulo"])[:45]
+        if clave and clave not in titulos_existentes and clave not in vistos:
+            vistos.add(clave)
+            novedades.append(item)
+
     return novedades
 
 # ==============================================================================
@@ -917,16 +990,16 @@ with c_nav1:
 with c_nav2:
     if novedades_evidencia:
         with st.popover(f"🔔 {len(novedades_evidencia)} Nuevas Evidencias", use_container_width=True):
-            st.markdown("**Actualizaciones detectadas en PubMed (2026–2027)**")
-            st.caption("Nuevas Guías, RS o ECA no indexados aún en el corpus local:")
+            st.markdown("**Vigilante Científico Multi-Fuente (2026–2027)**")
+            st.caption("Nuevas Guías, RS y Ensayos Clínicos no indexados aún en el corpus local:")
             for nov in novedades_evidencia:
                 st.markdown(
-                    f"- **{nov['titulo']}** ({nov['autor']}, *{nov['revista']}*, {nov['fecha']}) "
-                    f"· `{nov['tipo']}` · [Ver en PubMed]({nov['url']})"
+                    f"- **`[{nov['fuente']}]`** **{nov['titulo']}** ({nov['autor']}, *{nov['revista']}*, {nov['fecha']}) "
+                    f"· `{nov['tipo']}` · [Abrir fuente]({nov['url']})"
                 )
-            st.info("💡 Puedes descargar el PDF desde PubMed e incorporarlo auditado en la pestaña **🧬 Evidencia Científica**.")
+            st.info("💡 Descarga el PDF desde el enlace e incorpóralo auditado en la pestaña **🧬 Evidencia Científica**.")
     else:
-        st.caption("✅ Corpus al día")
+        st.caption("✅ RAG Actualizado")
 with c_nav3:
     mostrar_inspector = st.toggle("Inspector CitaRAG", value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
 
