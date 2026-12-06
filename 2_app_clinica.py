@@ -1788,7 +1788,7 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
             {
                 "role": "assistant",
                 "content": (
-                    "Hola. Soy el módulo **Pregunta a LOGO-Pilot**. Puedes consultarme sobre criterios de evaluación "
+                    "Soy el módulo **Pregunta a LOGO-Pilot**. Puedes consultarme sobre criterios de evaluación "
                     "(ej. *¿Cuándo derivar a FEES/VFSS en Ataxia de Friedreich?*), eficacia de técnicas (*¿Qué dice la evidencia sobre LSVT o EMST en Parkinson?*) "
                     "o contraindicaciones clínicas."
                 )
