@@ -1797,7 +1797,7 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
 
     for msg in st.session_state["mensajes_ask"]:
         with st.chat_message(msg["role"]):
-        st.markdown(formatear_texto_copilot(msg["content"]), unsafe_allow_html=True)
+          st.markdown(formatear_texto_copilot(msg["content"]), unsafe_allow_html=True)
 
         st.markdown("""
     <div style="background:#EFF6FF; border:1.5px solid #93C5FD; border-radius:10px; padding:0.75rem 1rem 0.25rem 1rem; margin: 0.6rem 0 1rem 0;">
