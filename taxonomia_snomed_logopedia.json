@@ -1,9 +1,10 @@
 {
   "metadata": {
-    "version": "2.0",
+    "version": "2.1",
     "sistema": "SNOMED CT (http://snomed.info)",
     "idioma_preferente": "es",
-    "nota_regulatoria": "Mapeo terminológico de referencia para prototipo CDSS LOGO-Pilot. Verificar contra la Edición Nacional para España del Ministerio de Sanidad antes de despliegue hospitalario en producción."
+    "fecha_verificacion": "2026-12-13",
+    "nota_regulatoria": "Mapeo terminológico verificado para prototipo CDSS LOGO-Pilot y HL7 FHIR R4. Confirmar vigencia contra la Edición Nacional para España del Ministerio de Sanidad (SNS) antes de despliegue hospitalario."
   },
   "patologias_neurologicas": {
     "Daño Cerebral Adquirido": {
@@ -16,6 +17,16 @@
           "sctid": "230690007",
           "termino_es": "Accidente cerebrovascular",
           "fsn": "Cerebrovascular accident (disorder)"
+        },
+        "Infarto cerebral (ictus isquémico)": {
+          "sctid": "432504007",
+          "termino_es": "Infarto cerebral",
+          "fsn": "Cerebral infarction (disorder)"
+        },
+        "Hemorragia intracerebral": {
+          "sctid": "274100004",
+          "termino_es": "Hemorragia intracerebral",
+          "fsn": "Intracerebral hemorrhage (disorder)"
         },
         "Traumatismo craneoencefálico (TCE)": {
           "sctid": "127295002",
@@ -34,6 +45,11 @@
           "sctid": "425390006",
           "termino_es": "Demencia asociada a la enfermedad de Parkinson",
           "fsn": "Dementia associated with Parkinson's disease (disorder)"
+        },
+        "Parkinsonismo atípico (Diagnóstico diferencial)": {
+          "sctid": "722964001",
+          "termino_es": "Parkinsonismo atípico",
+          "fsn": "Atypical parkinsonism (disorder)"
         }
       }
     },
@@ -52,6 +68,26 @@
           "sctid": "129609000",
           "termino_es": "Ataxia espinocerebelosa",
           "fsn": "Spinocerebellar ataxia (disorder)"
+        },
+        "Ataxia espinocerebelosa tipo 1 (SCA1)": {
+          "sctid": "715748006",
+          "termino_es": "Ataxia espinocerebelosa tipo 1",
+          "fsn": "Spinocerebellar ataxia type 1 (disorder)"
+        },
+        "Ataxia espinocerebelosa tipo 2 (SCA2)": {
+          "sctid": "715751004",
+          "termino_es": "Ataxia espinocerebelosa tipo 2",
+          "fsn": "Spinocerebellar ataxia type 2 (disorder)"
+        },
+        "Ataxia espinocerebelosa tipo 3 (SCA3 / Machado-Joseph)": {
+          "sctid": "91952008",
+          "termino_es": "Enfermedad de Machado-Joseph (SCA3)",
+          "fsn": "Machado-Joseph disease (disorder)"
+        },
+        "Ataxia espinocerebelosa tipo 6 (SCA6)": {
+          "sctid": "715752006",
+          "termino_es": "Ataxia espinocerebelosa tipo 6",
+          "fsn": "Spinocerebellar ataxia type 6 (disorder)"
         }
       }
     }
@@ -59,30 +95,65 @@
   "trastornos_logopedicos": {
     "Disfagia Neurogénica": {
       "sctid": "40739000",
-      "termino_es": "Disfagia neurogénica",
-      "fsn": "Neurogenic dysphagia (disorder)",
-      "hallazgos_asociados": {
-        "Aspiración en vía aérea / silente": {
-          "sctid": "413585005",
-          "termino_es": "Aspiración en tracto respiratorio",
-          "fsn": "Aspiration into respiratory tract (disorder)"
+      "termino_es": "Disfagia (asociada a trastorno neurológico)",
+      "fsn": "Dysphagia (disorder)",
+      "fenotipos_especificos": {
+        "Disfagia orofaríngea": {
+          "sctid": "71457002",
+          "termino_es": "Disfagia orofaríngea",
+          "fsn": "Oropharyngeal dysphagia (disorder)"
+        },
+        "Disfagia de fase oral": {
+          "sctid": "429975007",
+          "termino_es": "Disfagia de fase oral",
+          "fsn": "Oral phase dysphagia (disorder)"
+        },
+        "Sialorrea / hipersecreción salival": {
+          "sctid": "53827007",
+          "termino_es": "Sialorrea / hipersecreción salival",
+          "fsn": "Excessive salivation (disorder)"
         }
       }
     },
     "Disartria": {
       "sctid": "8011004",
       "termino_es": "Disartria",
-      "fsn": "Dysarthria (disorder)",
+      "fsn": "Dysarthria (finding)",
       "fenotipos_especificos": {
         "Disartria atáxica / cerebelosa": {
-          "sctid": "76628002",
-          "termino_es": "Disartria atáxica",
-          "fsn": "Ataxic dysarthria (disorder)"
+          "sctid": "229687004",
+          "termino_es": "Disartria cerebelosa / atáxica",
+          "fsn": "Cerebellar dysarthria (finding)"
+        },
+        "Disartria hipocinética": {
+          "sctid": "229688009",
+          "termino_es": "Disartria hipocinética",
+          "fsn": "Hypokinetic dysarthria (finding)"
         },
         "Disfonía parkinsoniana hipocinética": {
           "sctid": "51100001",
           "termino_es": "Disfonía parkinsoniana hipocinética",
           "fsn": "Hypokinetic parkinsonian dysphonia (disorder)"
+        },
+        "Hipofonía": {
+          "sctid": "34527004",
+          "termino_es": "Hipofonía",
+          "fsn": "Hypophonia (finding)"
+        },
+        "Disartria espástica": {
+          "sctid": "229684006",
+          "termino_es": "Disartria espástica",
+          "fsn": "Spastic dysarthria (finding)"
+        },
+        "Disartria flácida": {
+          "sctid": "229685007",
+          "termino_es": "Disartria flácida",
+          "fsn": "Flaccid dysarthria (finding)"
+        },
+        "Disartria mixta": {
+          "sctid": "229686008",
+          "termino_es": "Disartria mixta",
+          "fsn": "Mixed dysarthria (finding)"
         },
         "Trastorno de la fluidez por enfermedad de Parkinson": {
           "sctid": "15755701000119105",
@@ -94,12 +165,12 @@
     "Afasia": {
       "sctid": "87486003",
       "termino_es": "Afasia",
-      "fsn": "Aphasia (disorder)"
+      "fsn": "Aphasia (finding)"
     },
     "Dispraxia / Apraxia del Habla / Orofacial": {
-      "sctid": "708248009",
+      "sctid": "74227009",
       "termino_es": "Apraxia del habla",
-      "fsn": "Apraxia of speech (disorder)"
+      "fsn": "Apraxia of speech (finding)"
     }
   },
   "procedimientos_logopedicos": {
