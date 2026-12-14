@@ -2217,17 +2217,14 @@ elif vista_activa == "🛡️ Auditoría AI Act":
                     f"=== CAPA 1 (Tier_1 · Guías, Manuales y ECA validados) ===\n{ctx_c1}\n\n"
                     f"=== CAPA 2 (Tier_2 · RS/Metaanálisis/Observacional | Tier_3 · RWE/Pilotos/Consensos) ===\n{ctx_c2}\n\n"
                     f"CASO:\n{consulta_c}\n\n"
-                    "REGLAS: "1. DISTINCIÓN ENTRE 'insufficient_rct' Y 'contraindicated_or_harmful':\n"
-                    "   - Si un registro tiene Status 'insufficient_rct' (ej. RS en Tier_2 indica ausencia de ECA), NO paralices ni rechaces el tratamiento: extrae los protocolos seguros de Tier_1 y Tier_3 para ofrecer un plan de acción real, aclarando el nivel de certeza bajo.\n"
-                    "   - Si un registro o regla clínica marca 'contraindicated_or_harmful' (ej. NMES en Ataxia de Friedreich, tDCS fuera de ensayo o cargas extremas con riesgo de fatiga/aspiración), activa el bloqueo y desaconséjalo explícitamente.\n"
-                    "2. RESOLUCIÓN TEMPORAL (TEMPORAL DECAY OVERRIDE): Si un ECA validado (Tier_1) o estudio piloto controlado reciente (Tier_3) es posterior a una Revisión Sistemática (Tier_2) y evalúa el fenotipo del paciente, prioriza sus parámetros aclarando que aún no ha sido incorporado a una RS.\n"
-                    "3. ANTI-SOBREGENERALIZACIÓN DE SUBTIPO: Nunca extrapoles automáticamente dosificaciones intensivas probadas solo en SCA3 hacia Ataxia de Friedreich o fenotipos con fatiga severa/miocardiopatía; adapta la intensidad y exige control de fatiga.\n"
-                    "4. ESTRUCTURA EN 3 BLOQUES DENTRO DE 'respuesta_dilema_clinico':\n"
-                    "   - [Bloque 1 · Recomendación Operativa]: Acción terapéutica concreta (frecuencia, intensidad, foco y maniobras) extraída de Tier_1 y Tier_3.\n"
-                    "   - [Bloque 2 · Nivel de Certeza y Contexto RS]: Grado de respaldo según Tier_2 (citando datos estadísticos o limitaciones).\n"
-                    "   - [Bloque 3 · Banderas Rojas y Contraindicaciones]: Criterios de seguridad, control de fatiga y derivaciones.\n"
+                    "REGLAS: 1) Distingue 'insufficient_rct' (ofrece protocolo seguro declarando certeza baja) de 'contraindicated_or_harmful' (bloquea NMES en Friedreich, tDCS fuera de ensayo o cargas extremas). "
+                    "2) Anti-sobregeneralización: no extrapoles dosis intensivas de SCA3 a Friedreich/fatiga severa. "
+                    "3) Sin FEES/VFSS previo, no prescribas viscosidades IDDSI. "
+                    "4) Estructura 'respuesta_dilema_clinico' en [Bloque 1 · Recomendación Operativa], [Bloque 2 · Nivel de Certeza y Contexto RS] y [Bloque 3 · Banderas Rojas y Contraindicaciones]."
                 )
+
                 try:
+
                     rep = None
                     prompt_actual = prompt_aud
                     for intento_aud in range(1, 4):
