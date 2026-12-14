@@ -90,7 +90,7 @@ def construir_informe_pdf(
     seccion("5. SÍNTESIS DE DECISIÓN CLÍNICA", reporte.intervencion.respuesta_dilema_clinico)
 
     txt_esc = "\n".join([f"- {x}" for x in escalas_aprobadas]) or "- Ninguna escala seleccionada."
-    seccion("6. EVALUACIÓN Y PRUEBAS VALIDADAS POR EL LOGOPEDA", txt_esc)
+    seccion("6. EVALUACIÓN Y PRUEBAS SOLICITADAS / VALIDADAS POR EL LOGOPEDA")
 
     txt_int = "\n".join([f"- {x}" for x in int_aprobadas]) or "- Ninguna intervención seleccionada."
     iddsi_final = reporte.intervencion.adaptacion_dietetica_iddsi or "No prescrita (pendiente de evaluación instrumental FEES/VFSS)."
@@ -1281,14 +1281,23 @@ if vista_activa == "🩺 Consulta Clínica":
                 c_ev_i.popover("ℹ️").caption("Marca únicamente las escalas o derivaciones que consideres indicadas para el paciente.")
 
                 notas_norm = normalizar_nombre(notas)
+                frases_notas = re.split(r'[.;\n]+', notas_norm)
+                patrones_pendiente = [
+                    "sin ", "no consta", "no realizad", "no se ha", "no se realiz",
+                    "pendiente", "ausencia", "falta ", "valorar ", "indicar ", "solicitar ", "?"
+                ]
+
                 for esc in reporte.evaluacion.escalas_sugeridas:
                     parte_base = esc.split("(")[0].split(":")[0]
                     sigla_prueba = normalizar_nombre(parte_base).strip()
-                    ya_realizada = (
-                        len(sigla_prueba) >= 3
-                        and sigla_prueba in notas_norm
-                        and "seguimiento" not in normalizar_nombre(esc)
-                    )
+
+                    ya_realizada = False
+                    if len(sigla_prueba) >= 3 and "seguimiento" not in normalizar_nombre(esc):
+                        patron_sigla = r'\b' + re.escape(sigla_prueba) + r'\b'
+                        for frase in frases_notas:
+                            if re.search(patron_sigla, frase) and not any(p in frase for p in patrones_pendiente):
+                                ya_realizada = True
+                                break
 
                     c_chk, c_lbl = st.columns([0.07, 0.93])
                     with c_chk:
