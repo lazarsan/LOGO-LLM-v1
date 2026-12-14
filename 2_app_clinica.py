@@ -975,7 +975,11 @@ apply_copilot_theme()
 
 archivos_img = glob.glob("**/*.png", recursive=True) + glob.glob("**/*.jpg", recursive=True) + glob.glob("**/*.jpeg", recursive=True)
 img_b64 = base64.b64encode(open(archivos_img[0], "rb").read()).decode() if archivos_img else ""
-logo_html = f'<img src="data:image/png;base64,{img_b64}" style="height:44px; margin-right:14px; border-radius:8px;">' if img_b64 else '<span style="font-size:1.75rem; margin-right:12px;">🧭</span>'
+logo_html = (
+    f'<img src="data:image/png;base64,{img_b64}" '
+    f'style="height:44px; margin-right:14px; border-radius:8px; background:transparent; mix-blend-mode:multiply;">'
+    if img_b64 else '<span style="font-size:1.75rem; margin-right:12px;">🧭</span>'
+)
 
 st.markdown(f"""
 <div class="top-navbar" style="padding: 0.85rem 1.4rem;">
