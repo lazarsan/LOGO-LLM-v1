@@ -977,7 +977,7 @@ archivos_img = glob.glob("**/*.png", recursive=True) + glob.glob("**/*.jpg", rec
 img_b64 = base64.b64encode(open(archivos_img[0], "rb").read()).decode() if archivos_img else ""
 logo_html = (
     f'<img src="data:image/png;base64,{img_b64}" '
-    f'style="height:44px; margin-right:14px; border-radius:8px; background:transparent; mix-blend-mode:multiply;">'
+    f'style="height:44px; margin-right:14px; border-radius:8px; background:transparent; mix-blend-mode:multiply; filter: brightness(1.08) contrast(1.12);"
     if img_b64 else '<span style="font-size:1.75rem; margin-right:12px;">🧭</span>'
 )
 
