@@ -633,7 +633,11 @@ class ChunkEvidenciaCientifica(BaseModel):
     prioridad_recuperacion: Literal["alta", "media"]
     dominio_clinico: Literal["Evaluación", "Disartria", "Disfagia Neurogénica", "Afasia", "Dispraxia", "General"]
     subtipo_ataxia: str = Field(default="hereditaria_inespecifica")
-    evidence_tier: Literal["Tier_1_SR", "Tier_2_Trial"] = Field(default="Tier_1_SR")
+    evidence_tier: Literal["Tier_1", "Tier_2", "Tier_3"] = Field(
+        default="Tier_2",
+        description="Tier_1: Guías, manuales y ECA validados; Tier_2: Literatura observacional, RS, metaanálisis y síntesis metodológicas; Tier_3: Práctica clínica, RWE, pilotos controlados y consensos expertos."
+    )
+
     evidence_status: Literal["insufficient_rct", "contraindicated_or_harmful", "supported"] = Field(default="insufficient_rct")
     phenotypes: List[str] = Field(default_factory=list)
     intervention_intent: List[str] = Field(default_factory=list)
@@ -727,7 +731,23 @@ def recuperar_evidencia_rs(patologia: str, trastorno: str, notas_clinicas: str =
     bloqueos_seguridad = []
 
     for r in seleccionados:
-        tier = r.get("evidence_tier") or ("Tier_1_SR" if "revision" in str(r.get("tipo_documento", "")).lower() else "Tier_2_Trial")
+        mapa_tiers_legacy = {
+            "Tier_1_SR": "Tier_2",
+            "Tier_2_Trial": "Tier_1",
+            "Tier_3_Protocol": "Tier_3",
+        }
+        tier_raw = r.get("evidence_tier")
+        if tier_raw:
+            tier = mapa_tiers_legacy.get(tier_raw, tier_raw)
+        else:
+            tipo_doc_low = str(r.get("tipo_documento", "")).lower()
+            if "guía" in tipo_doc_low or "manual" in tipo_doc_low or "aleatorizado" in tipo_doc_low:
+                tier = "Tier_1"
+            elif "piloto" in tipo_doc_low or "consenso" in tipo_doc_low or "rwe" in tipo_doc_low:
+                tier = "Tier_3"
+            else:
+                tier = "Tier_2"
+
         status = r.get("evidence_status", "insufficient_rct")
         subtipo_est = normalizar_nombre(str(r.get("subtipo_ataxia", "hereditaria_inespecifica")))
         fenotipos = ", ".join(r.get("phenotypes", [])) or r.get("dominio_clinico", "")
@@ -1922,8 +1942,10 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
             prompt_ask = (
                 "Eres el módulo Pregunta a LOGO-Pilot, un asistente clínico experto en Logopedia Neurológica. "
                 "Responde a la pregunta del logopeda basándote ESTRICTAMENTE en la evidencia proporcionada abajo.\n\n"
-                f"=== CAPA 1: GUÍAS Y PROTOCOLOS ===\n{ctx_capa1}\n\n"
-                f"=== CAPA 2: REVISIONES SISTEMÁTICAS Y ENSAYOS ===\n{ctx_capa2}\n\n"
+                "=== CAPA 1: GUÍAS DE PRÁCTICA CLÍNICA, MANUALES Y ECA VALIDADOS (Tier_1) ===\n"
+                f"{contexto}\n\n"
+                "=== CAPA 2: RS, METAANÁLISIS, LITERATURA OBSERVACIONAL (Tier_2) Y RWE / PILOTOS / CONSENSOS (Tier_3) ===\n"
+                f"{contexto_rs}\n\n"
                 f"CONTEXTO PREVIO DE LA CONVERSACIÓN:\n{historial_previo or 'Primera pregunta'}\n\n"
                 f"PREGUNTA ACTUAL DEL CLÍNICO:\n{pregunta_segura}\n\n"
                 "REGLAS OBLIGATORIAS:\n"
@@ -2014,7 +2036,7 @@ elif vista_activa == "🧬 Evidencia Científica":
                     "2. 'tabla_estudio_primario' (prioridad 'media'): Si es una Revisión Sistemática, convierte cada estudio incluido en un bloque independiente; si es un Ensayo Clínico o Artículo Primario, extrae sus brazos o subgrupos principales.\n"
                     "3. 'discusion_practica_clinica' (prioridad 'media'): Fragmenta las implicaciones clínicas y de seguridad por dominio.\n\n"
                     "REGLAS DE EXTRACCIÓN Y ETIQUETADO EJECUTABLE:\n"
-                    "- Clasifica 'evidence_tier' como 'Tier_1_SR' (Revisión Sistemática) o 'Tier_2_Trial' (Ensayo Clínico / Piloto).\n"
+                    "- Clasifica 'evidence_tier' como 'Tier_1' (Guías de práctica clínica, manuales clínicos y ECA validados), 'Tier_2' (Literatura observacional, RS, metaanálisis y síntesis metodológicas) o 'Tier_3' (Práctica clínica, RWE, estudios piloto controlados, consensos y matrices expertas).\n"
                     "- Clasifica 'evidence_status' como 'insufficient_rct' (sin ECA concluyentes pero plausible/seguro), 'contraindicated_or_harmful' (provoca fatiga extrema o riesgo de aspiración) o 'supported' (respaldo favorable).\n"
                     "- Especifica 'subtipo_ataxia' (friedreich, sca3, sca2, sca6, sca_general o hereditaria_inespecifica), 'phenotypes' e 'intervention_intent'.\n"
                     "- Extrae intervenciones/comparadores, desenlaces primarios/secundarios, instrumentos y tiempos de medición, variables continuas, variables categóricas, hallazgos cualitativos y riesgo de sesgo (Cochrane RoB 2, ROBINS-I, JBI o GRADE).\n\n"
@@ -2192,14 +2214,18 @@ elif vista_activa == "🛡️ Auditoría AI Act":
 
                 prompt_aud = (
                     "Eres un CDSS experto en Logopedia Neurológica. Genera el reporte estructurado aplicando estrictamente:\n"
-                    f"=== CAPA 1 (Tier_3_Protocol) ===\n{ctx_c1}\n\n"
-                    f"=== CAPA 2 (Tier_1_SR / Tier_2_Trial) ===\n{ctx_c2}\n\n"
+                    f"=== CAPA 1 (Tier_1 · Guías, Manuales y ECA validados) ===\n{ctx_c1}\n\n"
+                    f"=== CAPA 2 (Tier_2 · RS/Metaanálisis/Observacional | Tier_3 · RWE/Pilotos/Consensos) ===\n{ctx_c2}\n\n"
                     f"CASO:\n{consulta_c}\n\n"
-                    "REGLAS: 1) Distingue 'insufficient_rct' (ofrece protocolo seguro declarando certeza baja) de 'contraindicated_or_harmful' (bloquea NMES en Friedreich, tDCS fuera de ensayo o cargas extremas). "
-                    "2) Anti-sobregeneralización: no extrapoles dosis intensivas de SCA3 a Friedreich/fatiga severa. "
-                    "3) Sin FEES/VFSS previo, no prescribas viscosidades IDDSI. "
-                    "4) Estructura 'respuesta_dilema_clinico' en [Bloque 1 · Recomendación Operativa], [Bloque 2 · Nivel de Certeza y Contexto RS] y [Bloque 3 · Banderas Rojas y Contraindicaciones]."
-                )
+                    "REGLAS: "1. DISTINCIÓN ENTRE 'insufficient_rct' Y 'contraindicated_or_harmful':\n"
+                    "   - Si un registro tiene Status 'insufficient_rct' (ej. RS en Tier_2 indica ausencia de ECA), NO paralices ni rechaces el tratamiento: extrae los protocolos seguros de Tier_1 y Tier_3 para ofrecer un plan de acción real, aclarando el nivel de certeza bajo.\n"
+                    "   - Si un registro o regla clínica marca 'contraindicated_or_harmful' (ej. NMES en Ataxia de Friedreich, tDCS fuera de ensayo o cargas extremas con riesgo de fatiga/aspiración), activa el bloqueo y desaconséjalo explícitamente.\n"
+                    "2. RESOLUCIÓN TEMPORAL (TEMPORAL DECAY OVERRIDE): Si un ECA validado (Tier_1) o estudio piloto controlado reciente (Tier_3) es posterior a una Revisión Sistemática (Tier_2) y evalúa el fenotipo del paciente, prioriza sus parámetros aclarando que aún no ha sido incorporado a una RS.\n"
+                    "3. ANTI-SOBREGENERALIZACIÓN DE SUBTIPO: Nunca extrapoles automáticamente dosificaciones intensivas probadas solo en SCA3 hacia Ataxia de Friedreich o fenotipos con fatiga severa/miocardiopatía; adapta la intensidad y exige control de fatiga.\n"
+                    "4. ESTRUCTURA EN 3 BLOQUES DENTRO DE 'respuesta_dilema_clinico':\n"
+                    "   - [Bloque 1 · Recomendación Operativa]: Acción terapéutica concreta (frecuencia, intensidad, foco y maniobras) extraída de Tier_1 y Tier_3.\n"
+                    "   - [Bloque 2 · Nivel de Certeza y Contexto RS]: Grado de respaldo según Tier_2 (citando datos estadísticos o limitaciones).\n"
+                    "   - [Bloque 3 · Banderas Rojas y Contraindicaciones]: Criterios de seguridad, control de fatiga y derivaciones.\n"
 
                 try:
                     rep = None
