@@ -2226,7 +2226,7 @@ elif vista_activa == "🛡️ Auditoría AI Act":
                     "   - [Bloque 1 · Recomendación Operativa]: Acción terapéutica concreta (frecuencia, intensidad, foco y maniobras) extraída de Tier_1 y Tier_3.\n"
                     "   - [Bloque 2 · Nivel de Certeza y Contexto RS]: Grado de respaldo según Tier_2 (citando datos estadísticos o limitaciones).\n"
                     "   - [Bloque 3 · Banderas Rojas y Contraindicaciones]: Criterios de seguridad, control de fatiga y derivaciones.\n"
-
+                )
                 try:
                     rep = None
                     prompt_actual = prompt_aud
