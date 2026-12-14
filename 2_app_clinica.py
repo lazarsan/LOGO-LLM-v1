@@ -90,7 +90,7 @@ def construir_informe_pdf(
     seccion("5. SÍNTESIS DE DECISIÓN CLÍNICA", reporte.intervencion.respuesta_dilema_clinico)
 
     txt_esc = "\n".join([f"- {x}" for x in escalas_aprobadas]) or "- Ninguna escala seleccionada."
-        seccion("6. EVALUACIÓN Y PRUEBAS SOLICITADAS / VALIDADAS POR EL LOGOPEDA", txt_esc)
+    seccion("6. EVALUACIÓN Y PRUEBAS SOLICITADAS / VALIDADAS POR EL LOGOPEDA", txt_esc)
 
     txt_int = "\n".join([f"- {x}" for x in int_aprobadas]) or "- Ninguna intervención seleccionada."
     iddsi_final = reporte.intervencion.adaptacion_dietetica_iddsi or "No prescrita (pendiente de evaluación instrumental FEES/VFSS)."
