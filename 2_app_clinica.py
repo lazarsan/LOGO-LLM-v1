@@ -1097,7 +1097,7 @@ for idx, c in enumerate(lista_raw, start=26):
         "criterio_experto": c.get("criterio_experto") or c.get("respuesta_esperada", ""),
     })
 
-            seleccion = st.selectbox(
+seleccion = st.selectbox(
                 "Caso clínico:",
                 list(casos_dict.keys()),
                 on_change=limpiar_estado_anterior
