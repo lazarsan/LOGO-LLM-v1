@@ -1056,7 +1056,7 @@ if vista_activa == "🩺 Consulta Clínica":
         texto_auto = ""
         caso_activo = None
 
-    if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
+        if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
             casos_dict = {"-- Selecciona un caso --": None}
             for archivo_maestro in [
                 "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
@@ -1105,9 +1105,6 @@ if vista_activa == "🩺 Consulta Clínica":
             if archivo_informe:
                 texto_auto = anonimizar_texto_clinico(extraer_texto_archivo(archivo_informe))
                 st.success("Informe cargado y seudonimizado localmente.")
-
-        else:
-            texto_auto = renderizar_ficha_real()
 
         else:
             texto_auto = renderizar_ficha_real()
@@ -1939,7 +1936,7 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
             indice = inicializar_indice()
             query_rag = pregunta_segura if "Todas" in filtro_pat_ask else f"{filtro_pat_ask}: {pregunta_segura}"
             nodos_ask = indice.as_retriever(similarity_top_k=7).retrieve(query_rag)
-            {ctx_capa1} = "\n\n".join([
+            ctx_capa1 = "\n\n".join([
                 f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}"
                 for n in nodos_ask
             ])
@@ -1955,7 +1952,7 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
                 if score > 0:
                     rs_relevantes.append((score, r))
             rs_relevantes.sort(key=lambda x: x[0], reverse=True)
-            {ctx_capa2} = "\n\n".join([
+            ctx_capa2 = "\n\n".join([
                 f"[{r['rs_id']} | {r.get('nivel_evidencia', '')}] {r.get('contenido_chunk', '')}"
                 for _, r in rs_relevantes[:4]
             ]) or "Sin registros específicos adicionales en Capa 2."
@@ -1970,9 +1967,9 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
                 "Eres el módulo Pregunta a LOGO-Pilot, un asistente clínico experto en Logopedia Neurológica. "
                 "Responde a la pregunta del logopeda basándote ESTRICTAMENTE en la evidencia proporcionada abajo.\n\n"
                 "=== CAPA 1: GUÍAS DE PRÁCTICA CLÍNICA, MANUALES Y ECA VALIDADOS (Tier_1) ===\n"
-                f"{contexto}\n\n"
+                f"{ctx_capa1}\n\n"
                 "=== CAPA 2: RS, METAANÁLISIS, LITERATURA OBSERVACIONAL (Tier_2) Y RWE / PILOTOS / CONSENSOS (Tier_3) ===\n"
-                f"{contexto_rs}\n\n"
+                f"{ctx_capa2}\n\n"
                 f"CONTEXTO PREVIO DE LA CONVERSACIÓN:\n{historial_previo or 'Primera pregunta'}\n\n"
                 f"PREGUNTA ACTUAL DEL CLÍNICO:\n{pregunta_segura}\n\n"
                 "REGLAS OBLIGATORIAS:\n"
@@ -2152,7 +2149,7 @@ elif vista_activa == "🛡️ Auditoría AI Act":
         "la regla anti-sobregeneralización entre subtipos y la transparencia de incertidumbre (Art. 14)."
     )
 
-        casos_auditoria = []
+    casos_auditoria = []
     for archivo_maestro in [
         "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
         "casos_desafio_ataxia_rs_26_31.json"
