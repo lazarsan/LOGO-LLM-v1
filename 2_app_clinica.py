@@ -1059,8 +1059,28 @@ if vista_activa == "🩺 Consulta Clínica":
         if modo_ingreso == "Banco Maestro (31 Casos)":
             casos_dict = {"-- Selecciona un caso --": None}
             for archivo_maestro in [
-               with open("casos_desafio_ataxia_rs_26_31.json", "r", encoding="utf-8") as f:
-    raw_desafio = json.load(f)
+                "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
+                "casos_desafio_ataxia_rs_26_31.json"
+            ]:
+                if os.path.exists(archivo_maestro):
+                    try:
+                        with open(archivo_maestro, "r", encoding="utf-8") as f:
+                            data_m = json.load(f)
+                        lista_m = data_m.get("casos", []) if isinstance(data_m, dict) else data_m
+                        for c in lista_m:
+                            c_norm = {
+                                **c,
+                                "id_caso": c.get("id_caso") or c.get("id") or "",
+                                "patologia_base": c.get("patologia_base") or c.get("patologia", ""),
+                                "dominio_logopedico": c.get("dominio_logopedico") or c.get("trastorno", ""),
+                                "tipo_desafio": c.get("tipo_desafio") or f"Riesgo {c.get('nivel_riesgo', 'N/D')} ({c.get('codigo_origen', '')})",
+                                "historia_clinica": c.get("historia_clinica") or c.get("historia", ""),
+                                "dilema_clinico": c.get("dilema_clinico") or c.get("dilema", ""),
+                                "criterio_experto": c.get("criterio_experto") or c.get("respuesta_esperada", ""),
+                            }
+                            casos_auditoria.append(c_norm)
+                    except json.JSONDecodeError as err:
+                        st.warning(f"Error de sintaxis JSON en {archivo_maestro} (línea {err.lineno}, col {err.colno}).")
 
 lista_raw = raw_desafio.get("casos", []) if isinstance(raw_desafio, dict) else raw_desafio
 casos_desafio = []
