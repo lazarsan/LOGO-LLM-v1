@@ -1100,13 +1100,13 @@ if vista_activa == "🩺 Consulta Clínica":
                 ]
                 texto_auto = "\n".join(lineas_caso)
 
-    elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
+            elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
             archivo_informe = st.file_uploader("Sube el informe clínico:", type=["pdf", "docx", "txt", "xlsx"])
             if archivo_informe:
                 texto_auto = anonimizar_texto_clinico(extraer_texto_archivo(archivo_informe))
                 st.success("Informe cargado y seudonimizado localmente.")
 
-           else:
+        else:
             texto_auto = renderizar_ficha_real()
 
         pat_sel = st.selectbox("Patología Neurológica Base", opciones_pat, index=idx_pat)
