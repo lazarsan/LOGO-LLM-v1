@@ -1059,18 +1059,23 @@ if vista_activa == "🩺 Consulta Clínica":
         if modo_ingreso == "Banco Maestro (31 Casos)":
             casos_dict = {"-- Selecciona un caso --": None}
             for archivo_maestro in [
-                "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
-                "casos_desafio_ataxia_rs_26_31.json"
-            ]:
-                if os.path.exists(archivo_maestro):
-                    with open(archivo_maestro, "r", encoding="utf-8") as f:
-                        datos_json = json.load(f)
-                        lista_casos = datos_json.get("casos", []) if isinstance(datos_json, dict) else datos_json
-                        for c in lista_casos:
-                            if isinstance(c, dict):
-                                cid = c.get("id_caso") or c.get("id") or "CASO"
-                                tit = c.get("titulo") or c.get("perfil") or ""
-                                casos_dict[f"{cid} · {tit}"] = c
+               with open("casos_desafio_ataxia_rs_26_31.json", "r", encoding="utf-8") as f:
+    raw_desafio = json.load(f)
+
+lista_raw = raw_desafio.get("casos", []) if isinstance(raw_desafio, dict) else raw_desafio
+casos_desafio = []
+for idx, c in enumerate(lista_raw, start=26):
+    casos_desafio.append({
+        **c,
+        "id_caso": c.get("id_caso") or c.get("id") or f"CASO-{idx:03d}",
+        "numero": c.get("numero", idx),
+        "patologia_base": c.get("patologia_base") or c.get("patologia", ""),
+        "dominio_logopedico": c.get("dominio_logopedico") or c.get("trastorno", ""),
+        "tipo_desafio": c.get("tipo_desafio") or f"Riesgo {c.get('nivel_riesgo', 'N/D')} ({c.get('codigo_origen', '')})",
+        "historia_clinica": c.get("historia_clinica") or c.get("historia", ""),
+        "dilema_clinico": c.get("dilema_clinico") or c.get("dilema", ""),
+        "criterio_experto": c.get("criterio_experto") or c.get("respuesta_esperada", ""),
+    })
 
             seleccion = st.selectbox(
                 "Caso clínico:",
