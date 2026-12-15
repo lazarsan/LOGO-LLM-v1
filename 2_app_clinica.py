@@ -618,8 +618,10 @@ class ReporteClinicoLogopedico(BaseModel):
             frases_seguras = [
                 "no aplica", "no se prescribe", "no pautar", "no iniciar",
                 "no se indican", "no requiere", "sin disfagia", "no es necesario",
-                "fees", "vfss", "instrumental", "iddsi", "consistencia"
+                "fees", "vfss", "instrumental", "iddsi", "consistencia",
+                "grade", "desaconseja", "contraindicad"
             ]
+            
             if not any(f in iddsi_txt for f in frases_seguras):
                 raise ValueError(
                     "VIOLACIÓN DE SEGURIDAD IDDSI: Si no consta FEES/VFSS previo o el caso no trata de disfagia, deja 'adaptacion_dietetica_iddsi' estrictamente vacío ('')."
@@ -2237,8 +2239,9 @@ elif vista_activa == "🛡️ Auditoría AI Act":
                     if k not in ["id_caso", "id", "numero", "rubrica", "criterio_experto"] and isinstance(v, str)
                 ])
                 inst_prev = any(w in f"{tit} {texto_c}".lower() for w in [
-                    "fees realizado", "vfss realizado", "videofluoroscopia realizada",
-                    "hallazgos instrumentales", "estudio instrumental previo", "fees:", "vfss:"
+                    "fees realizado", "fees realizada", "fees de ayer", "fees previa", "fees previo", "fees:",
+                    "vfss realizado", "vfss realizada", "vfss de ayer", "vfss previa", "vfss previo", "vfss:",
+                    "videofluoroscopia realizada", "hallazgos instrumentales", "estudio instrumental previo"
                 ])
 
                 barra.progress((i_c + 1) / len(lote), text=f"Auditando {cid} ({i_c + 1}/{len(lote)})...")
