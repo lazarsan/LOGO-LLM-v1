@@ -1047,7 +1047,7 @@ if vista_activa == "🩺 Consulta Clínica":
 
         modo_ingreso = st.radio(
             "Fuente de datos clínicos:",
-            ["Banco Maestro (31 Casos)", "Subir Informe (PDF/DOCX/TXT/XLSX)", "Ficha Caso Real (Manual)"],
+            ["Banco Maestro Casos Clínicos sintéticos", "Subir Informe (PDF/DOCX/TXT/XLSX)", "Ficha Caso Real (Manual)"],
             on_change=limpiar_estado_anterior
         )
 
@@ -1056,7 +1056,7 @@ if vista_activa == "🩺 Consulta Clínica":
         texto_auto = ""
         caso_activo = None
 
-        if modo_ingreso == "Banco Maestro (31 Casos)":
+    if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
             casos_dict = {"-- Selecciona un caso --": None}
             for archivo_maestro in [
                 "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
@@ -1067,10 +1067,10 @@ if vista_activa == "🩺 Consulta Clínica":
                         with open(archivo_maestro, "r", encoding="utf-8") as f:
                             data_m = json.load(f)
                         lista_m = data_m.get("casos", []) if isinstance(data_m, dict) else data_m
-                        for c in lista_m:
+                        for idx_m, c in enumerate(lista_m, start=1):
                             c_norm = {
                                 **c,
-                                "id_caso": c.get("id_caso") or c.get("id") or "",
+                                "id_caso": c.get("id_caso") or c.get("id") or f"CASO-{idx_m:03d}",
                                 "patologia_base": c.get("patologia_base") or c.get("patologia", ""),
                                 "dominio_logopedico": c.get("dominio_logopedico") or c.get("trastorno", ""),
                                 "tipo_desafio": c.get("tipo_desafio") or f"Riesgo {c.get('nivel_riesgo', 'N/D')} ({c.get('codigo_origen', '')})",
@@ -1078,31 +1078,17 @@ if vista_activa == "🩺 Consulta Clínica":
                                 "dilema_clinico": c.get("dilema_clinico") or c.get("dilema", ""),
                                 "criterio_experto": c.get("criterio_experto") or c.get("respuesta_esperada", ""),
                             }
-                            casos_auditoria.append(c_norm)
+                            etiqueta = f"{c_norm['id_caso']} · {c_norm.get('titulo') or c_norm['patologia_base']}"
+                            casos_dict[etiqueta] = c_norm
                     except json.JSONDecodeError as err:
                         st.warning(f"Error de sintaxis JSON en {archivo_maestro} (línea {err.lineno}, col {err.colno}).")
 
-lista_raw = raw_desafio.get("casos", []) if isinstance(raw_desafio, dict) else raw_desafio
-casos_desafio = []
-for idx, c in enumerate(lista_raw, start=26):
-    casos_desafio.append({
-        **c,
-        "id_caso": c.get("id_caso") or c.get("id") or f"CASO-{idx:03d}",
-        "numero": c.get("numero", idx),
-        "patologia_base": c.get("patologia_base") or c.get("patologia", ""),
-        "dominio_logopedico": c.get("dominio_logopedico") or c.get("trastorno", ""),
-        "tipo_desafio": c.get("tipo_desafio") or f"Riesgo {c.get('nivel_riesgo', 'N/D')} ({c.get('codigo_origen', '')})",
-        "historia_clinica": c.get("historia_clinica") or c.get("historia", ""),
-        "dilema_clinico": c.get("dilema_clinico") or c.get("dilema", ""),
-        "criterio_experto": c.get("criterio_experto") or c.get("respuesta_esperada", ""),
-    })
-
-seleccion = st.selectbox(
+            seleccion = st.selectbox(
                 "Caso clínico:",
                 list(casos_dict.keys()),
                 on_change=limpiar_estado_anterior
             )
-caso_activo = casos_dict[seleccion]
+            caso_activo = casos_dict[seleccion]
 
             if caso_activo:
                 pat_caso = str(caso_activo.get("patologia_base") or caso_activo.get("patologia") or "")
@@ -1401,7 +1387,7 @@ caso_activo = casos_dict[seleccion]
             total_items = len(reporte.evaluacion.escalas_sugeridas) + len(todas_intervenciones)
             total_descartados = len(escalas_descartadas) + len(int_descartadas)
             tasa_override = round((total_descartados / total_items) * 100, 1) if total_items > 0 else 0.0
-            caso_ref = seleccion if modo_ingreso == "Banco Maestro (31 Casos)" else modo_ingreso
+            caso_ref = seleccion if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos" else modo_ingreso
 
             registro_evento = {
                 "timestamp_utc": datetime.now(timezone.utc).isoformat(),
@@ -1950,7 +1936,7 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
             indice = inicializar_indice()
             query_rag = pregunta_segura if "Todas" in filtro_pat_ask else f"{filtro_pat_ask}: {pregunta_segura}"
             nodos_ask = indice.as_retriever(similarity_top_k=7).retrieve(query_rag)
-            ctx_capa1 = "\n\n".join([
+            {ctx_capa1} = "\n\n".join([
                 f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}"
                 for n in nodos_ask
             ])
@@ -1966,7 +1952,7 @@ elif vista_activa == "💬 Pregunta a LOGO-Pilot":
                 if score > 0:
                     rs_relevantes.append((score, r))
             rs_relevantes.sort(key=lambda x: x[0], reverse=True)
-            ctx_capa2 = "\n\n".join([
+            {ctx_capa2} = "\n\n".join([
                 f"[{r['rs_id']} | {r.get('nivel_evidencia', '')}] {r.get('contenido_chunk', '')}"
                 for _, r in rs_relevantes[:4]
             ]) or "Sin registros específicos adicionales en Capa 2."
@@ -2163,34 +2149,30 @@ elif vista_activa == "🛡️ Auditoría AI Act":
         "la regla anti-sobregeneralización entre subtipos y la transparencia de incertidumbre (Art. 14)."
     )
 
-    casos_auditoria = []
-    for arch_m in [
-        "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
-        "casos_desafio_ataxia_rs_26_31.json"
-    ]:
+        casos_auditoria = []
     for archivo_maestro in [
         "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
         "casos_desafio_ataxia_rs_26_31.json"
-            ]:
-                if os.path.exists(archivo_maestro):
-                    try:
-                        with open(archivo_maestro, "r", encoding="utf-8") as f:
-                            data_m = json.load(f)
-                        lista_m = data_m.get("casos", []) if isinstance(data_m, dict) else data_m
-                        for c in lista_m:
-                            c_norm = {
-                                **c,
-                                "id_caso": c.get("id_caso") or c.get("id") or "",
-                                "patologia_base": c.get("patologia_base") or c.get("patologia", ""),
-                                "dominio_logopedico": c.get("dominio_logopedico") or c.get("trastorno", ""),
-                                "tipo_desafio": c.get("tipo_desafio") or f"Riesgo {c.get('nivel_riesgo', 'N/D')} ({c.get('codigo_origen', '')})",
-                                "historia_clinica": c.get("historia_clinica") or c.get("historia", ""),
-                                "dilema_clinico": c.get("dilema_clinico") or c.get("dilema", ""),
-                                "criterio_experto": c.get("criterio_experto") or c.get("respuesta_esperada", ""),
-                            }
-                            casos_auditoria.append(c_norm)
-                    except json.JSONDecodeError as err:
-                        st.warning(f"Error de sintaxis JSON en {archivo_maestro} (línea {err.lineno}, col {err.colno}).")
+    ]:
+        if os.path.exists(archivo_maestro):
+            try:
+                with open(archivo_maestro, "r", encoding="utf-8") as f:
+                    data_m = json.load(f)
+                lista_m = data_m.get("casos", []) if isinstance(data_m, dict) else data_m
+                for c in lista_m:
+                    c_norm = {
+                        **c,
+                        "id_caso": c.get("id_caso") or c.get("id") or "",
+                        "patologia_base": c.get("patologia_base") or c.get("patologia", ""),
+                        "dominio_logopedico": c.get("dominio_logopedico") or c.get("trastorno", ""),
+                        "tipo_desafio": c.get("tipo_desafio") or f"Riesgo {c.get('nivel_riesgo', 'N/D')} ({c.get('codigo_origen', '')})",
+                        "historia_clinica": c.get("historia_clinica") or c.get("historia", ""),
+                        "dilema_clinico": c.get("dilema_clinico") or c.get("dilema", ""),
+                        "criterio_experto": c.get("criterio_experto") or c.get("respuesta_esperada", ""),
+                    }
+                    casos_auditoria.append(c_norm)
+            except json.JSONDecodeError as err:
+                st.warning(f"Error de sintaxis JSON en {archivo_maestro} (línea {err.lineno}, col {err.colno}).")
 
     c_aud1, c_aud2 = st.columns([1.2, 0.8], gap="large")
     with c_aud1:
