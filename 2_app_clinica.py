@@ -1106,7 +1106,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 texto_auto = anonimizar_texto_clinico(extraer_texto_archivo(archivo_informe))
                 st.success("Informe cargado y seudonimizado localmente.")
 
-            else:
+        else:
             texto_auto = renderizar_ficha_real()
 
         pat_sel = st.selectbox("Patología Neurológica Base", opciones_pat, index=idx_pat)
