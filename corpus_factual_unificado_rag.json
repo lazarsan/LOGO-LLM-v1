@@ -5012,5 +5012,14 @@
     "dato_factual_objetivo": "El abordaje de la disfagia en enfermedad de Parkinson comprende ejercicios de musculatura orofacial y laríngea, pudiendo resultar útiles el biofeedback visual, la estimulación termotáctil del istmo de las fauces y el programa LSVT (grado de recomendación C).",
     "alerta_seguridad": "Adaptar técnicas sensitivo-motoras a los hallazgos instrumentales del paciente.",
     "localizador_pdf": "Cap. 13, p. 323"
+  },
+  {
+    "claim_id": "CLM-M-00558",
+    "doc_id": "DOC-0091",
+    "patologia": "Enfermedad de Parkinson",
+    "dominio_clinico": "Disartria",
+    "dato_factual_objetivo": "Ante empeoramiento de la voz, tensión laríngea o pérdida de inteligibilidad tras un ajuste de estimulación cerebral profunda subtalámica (DBS/ECP), la evaluación logopédica debe documentar de forma paralela el estado motor ON/OFF, el horario de la medicación dopaminérgica y la fecha del cambio de programación, registrando muestras acústicas comparables antes de atribuir el cambio a progresión o a efecto terapéutico.",
+    "alerta_seguridad": "Fuera del ámbito logopédico modificar parámetros del neuroestimulador (DBS/ECP) o la pauta dopaminérgica; derivar de forma coordinada a la unidad de neurología / trastornos del movimiento.",
+    "localizador_pdf": "SEN 2024 · Seguimiento multidisciplinar EP"
   }
 ]
