@@ -1,16 +1,13 @@
 {
-  "metadata": {
-    "version": "2.1",
-    "sistema": "SNOMED CT (http://snomed.info)",
-    "idioma_preferente": "es",
-    "fecha_verificacion": "2026-12-13",
-    "nota_regulatoria": "Mapeo terminológico verificado para prototipo CDSS LOGO-Pilot y HL7 FHIR R4. Confirmar vigencia contra la Edición Nacional para España del Ministerio de Sanidad (SNS) antes de despliegue hospitalario."
-  },
+  "version": "2.1",
+  "fecha_compilacion": "2026-12-13",
+  "system": "http://snomed.info",
+  "estado_edicion": "Correspondencias documentadas en referencias web/codelists; verificar vigencia en la edición nacional SNS vigente.",
   "patologias_neurologicas": {
-    "Daño Cerebral Adquirido": {
-      "sctid": "127295002",
-      "termino_es": "Lesión cerebral adquirida / traumática",
-      "fsn": "Traumatic brain injury (disorder)",
+       "Daño Cerebral Adquirido": {
+      "sctid": null,
+      "termino_es": "Daño cerebral adquirido (término paraguas; codificar por subtipo)",
+      "fsn": null,
       "cie11_ref": "8B11 / 8B20 / NA07",
       "subtipos": {
         "Ictus / Accidente cerebrovascular": {
@@ -28,6 +25,16 @@
           "termino_es": "Hemorragia intracerebral",
           "fsn": "Intracerebral hemorrhage (disorder)"
         },
+        "Secuelas de infarto cerebral": {
+          "sctid": "195243003",
+          "termino_es": "Secuelas de infarto cerebral",
+          "fsn": "Sequelae of cerebral infarction (disorder)"
+        },
+        "Secuelas de hemorragia intracerebral": {
+          "sctid": "195241001",
+          "termino_es": "Secuelas de hemorragia intracerebral",
+          "fsn": "Sequelae of intracerebral hemorrhage (disorder)"
+        },
         "Traumatismo craneoencefálico (TCE)": {
           "sctid": "127295002",
           "termino_es": "Traumatismo craneoencefálico",
@@ -35,169 +42,272 @@
         }
       }
     },
+
     "Enfermedad de Parkinson": {
       "sctid": "49049000",
+      "termino_en": "Parkinson's disease",
       "termino_es": "Enfermedad de Parkinson",
-      "fsn": "Parkinson's disease (disorder)",
-      "cie11_ref": "8A00.0",
+      "nota": "Distinguir síndrome parkinsoniano (32798002) y parkinsonismo atípico (722964001) de EP confirmada.",
       "subtipos": {
+        "Parkinsonismo (síndrome)": {
+          "sctid": "32798002",
+          "termino_en": "Parkinsonism",
+          "termino_es": "Parkinsonismo (síndrome)",
+          "clase": "Disorder"
+        },
+        "Enfermedad de Parkinson esporádica": {
+          "sctid": "724761004",
+          "termino_en": "Sporadic Parkinson disease",
+          "termino_es": "Enfermedad de Parkinson esporádica",
+          "clase": "Disorder"
+        },
+        "Enfermedad de Parkinson juvenil": {
+          "sctid": "230291001",
+          "termino_en": "Juvenile Parkinson's disease",
+          "termino_es": "Enfermedad de Parkinson juvenil",
+          "clase": "Disorder"
+        },
+        "Enfermedad de Parkinson de inicio joven": {
+          "sctid": "715345007",
+          "termino_en": "Young onset Parkinson disease",
+          "termino_es": "Enfermedad de Parkinson de inicio joven",
+          "clase": "Disorder"
+        },
+        "Enfermedad de Parkinson familiar AD, inicio tardío": {
+          "sctid": "716662004",
+          "termino_en": "Autosomal dominant late onset Parkinson disease",
+          "termino_es": "Enfermedad de Parkinson familiar AD, inicio tardío",
+          "clase": "Disorder"
+        },
+        "Enfermedad de Parkinson familiar AR": {
+          "sctid": "1156822001",
+          "termino_en": "Autosomal recessive familial Parkinson disease",
+          "termino_es": "Enfermedad de Parkinson familiar AR",
+          "clase": "Disorder"
+        },
+        "Parkinsonismo atípico (diagnóstico diferencial)": {
+          "sctid": "722964001",
+          "termino_en": "Atypical Parkinsonism",
+          "termino_es": "Parkinsonismo atípico",
+          "clase": "Disorder"
+        },
         "Demencia asociada a enfermedad de Parkinson": {
           "sctid": "425390006",
-          "termino_es": "Demencia asociada a la enfermedad de Parkinson",
-          "fsn": "Dementia associated with Parkinson's disease (disorder)"
-        },
-        "Parkinsonismo atípico (Diagnóstico diferencial)": {
-          "sctid": "722964001",
-          "termino_es": "Parkinsonismo atípico",
-          "fsn": "Atypical parkinsonism (disorder)"
+          "termino_en": "Dementia associated with Parkinson's Disease",
+          "termino_es": "Demencia asociada a enfermedad de Parkinson",
+          "clase": "Disorder"
         }
       }
     },
     "Ataxia Hereditaria": {
       "sctid": "763597000",
+      "termino_en": "Hereditary ataxia",
       "termino_es": "Ataxia hereditaria",
-      "fsn": "Hereditary ataxia (disorder)",
-      "cie11_ref": "8A03.10",
+      "nota": "No utilizar 73211009 (diabetes mellitus) ni confundir con el hallazgo inespecífico Ataxia (20262006).",
       "subtipos": {
         "Ataxia de Friedreich (FRDA / LOFA)": {
           "sctid": "10394003",
+          "termino_en": "Friedreich ataxia",
           "termino_es": "Ataxia de Friedreich",
-          "fsn": "Friedreich ataxia (disorder)"
+          "clase": "Disorder"
         },
-        "Ataxia espinocerebelosa (SCA1 / SCA2 / SCA3 / SCA6)": {
+        "Ataxia espinocerebelosa (familia SCA)": {
           "sctid": "129609000",
+          "termino_en": "Spinocerebellar ataxia",
           "termino_es": "Ataxia espinocerebelosa",
-          "fsn": "Spinocerebellar ataxia (disorder)"
+          "clase": "Disorder"
         },
         "Ataxia espinocerebelosa tipo 1 (SCA1)": {
           "sctid": "715748006",
-          "termino_es": "Ataxia espinocerebelosa tipo 1",
-          "fsn": "Spinocerebellar ataxia type 1 (disorder)"
+          "termino_en": "Spinocerebellar ataxia type 1",
+          "termino_es": "Ataxia espinocerebelosa tipo 1 (SCA1)",
+          "clase": "Disorder"
         },
         "Ataxia espinocerebelosa tipo 2 (SCA2)": {
           "sctid": "715751004",
-          "termino_es": "Ataxia espinocerebelosa tipo 2",
-          "fsn": "Spinocerebellar ataxia type 2 (disorder)"
+          "termino_en": "Spinocerebellar ataxia type 2",
+          "termino_es": "Ataxia espinocerebelosa tipo 2 (SCA2)",
+          "clase": "Disorder"
         },
         "Ataxia espinocerebelosa tipo 3 (SCA3 / Machado-Joseph)": {
           "sctid": "91952008",
-          "termino_es": "Enfermedad de Machado-Joseph (SCA3)",
-          "fsn": "Machado-Joseph disease (disorder)"
+          "termino_en": "Machado-Joseph disease",
+          "termino_es": "Ataxia espinocerebelosa tipo 3 (SCA3 / Machado-Joseph)",
+          "clase": "Disorder"
         },
         "Ataxia espinocerebelosa tipo 6 (SCA6)": {
           "sctid": "715752006",
-          "termino_es": "Ataxia espinocerebelosa tipo 6",
-          "fsn": "Spinocerebellar ataxia type 6 (disorder)"
+          "termino_en": "Spinocerebellar ataxia type 6",
+          "termino_es": "Ataxia espinocerebelosa tipo 6 (SCA6)",
+          "clase": "Disorder"
+        },
+          "Ataxia espinocerebelosa tipo 7 (SCA7)": {
+          "sctid": "715726000",
+          "termino_en": "Spinocerebellar ataxia type 7",
+          "termino_es": "Ataxia espinocerebelosa tipo 7 (SCA7)",
+          "clase": "Disorder"
+        },
+        "Ataxia cerebelosa": {
+          "sctid": "85102008",
+          "termino_en": "Cerebellar ataxia",
+          "termino_es": "Ataxia cerebelosa",
+          "clase": "Disorder"
+        },
+        "Ataxia (hallazgo de incoordinación)": {
+          "sctid": "20262006",
+          "termino_en": "Ataxia",
+          "termino_es": "Ataxia (hallazgo de incoordinación)",
+          "clase": "Finding"
         }
       }
     }
   },
   "trastornos_logopedicos": {
-    "Disfagia Neurogénica": {
-      "sctid": "40739000",
-      "termino_es": "Disfagia (asociada a trastorno neurológico)",
-      "fsn": "Dysphagia (disorder)",
-      "fenotipos_especificos": {
-        "Disfagia orofaríngea": {
-          "sctid": "71457002",
-          "termino_es": "Disfagia orofaríngea",
-          "fsn": "Oropharyngeal dysphagia (disorder)"
-        },
-        "Disfagia de fase oral": {
-          "sctid": "429975007",
-          "termino_es": "Disfagia de fase oral",
-          "fsn": "Oral phase dysphagia (disorder)"
-        },
-        "Sialorrea / hipersecreción salival": {
-          "sctid": "53827007",
-          "termino_es": "Sialorrea / hipersecreción salival",
-          "fsn": "Excessive salivation (disorder)"
-        }
-      }
-    },
     "Disartria": {
       "sctid": "8011004",
+      "termino_en": "Dysarthria",
       "termino_es": "Disartria",
-      "fsn": "Dysarthria (finding)",
+      "clase": "Finding",
       "fenotipos_especificos": {
-        "Disartria atáxica / cerebelosa": {
-          "sctid": "229687004",
-          "termino_es": "Disartria cerebelosa / atáxica",
-          "fsn": "Cerebellar dysarthria (finding)"
-        },
-        "Disartria hipocinética": {
-          "sctid": "229688009",
-          "termino_es": "Disartria hipocinética",
-          "fsn": "Hypokinetic dysarthria (finding)"
-        },
-        "Disfonía parkinsoniana hipocinética": {
-          "sctid": "51100001",
-          "termino_es": "Disfonía parkinsoniana hipocinética",
-          "fsn": "Hypokinetic parkinsonian dysphonia (disorder)"
-        },
-        "Hipofonía": {
-          "sctid": "34527004",
-          "termino_es": "Hipofonía",
-          "fsn": "Hypophonia (finding)"
-        },
         "Disartria espástica": {
           "sctid": "229684006",
+          "termino_en": "Spastic dysarthria",
           "termino_es": "Disartria espástica",
-          "fsn": "Spastic dysarthria (finding)"
+          "clase": "Finding"
         },
         "Disartria flácida": {
           "sctid": "229685007",
+          "termino_en": "Flaccid dysarthria",
           "termino_es": "Disartria flácida",
-          "fsn": "Flaccid dysarthria (finding)"
+          "clase": "Finding"
+        },
+        "Disartria atáxica / cerebelosa": {
+          "sctid": "229687004",
+          "termino_en": "Cerebellar dysarthria",
+          "termino_es": "Disartria atáxica",
+          "clase": "Finding"
+        },
+        "Disartria hipocinética": {
+          "sctid": "229688009",
+          "termino_en": "Hypokinetic dysarthria",
+          "termino_es": "Disartria hipocinética",
+          "clase": "Finding"
+        },
+        "Disartria hipercinética": {
+          "sctid": "1255963003",
+          "termino_en": "Hyperkinetic dysarthria",
+          "termino_es": "Disartria hipercinética",
+          "clase": "Finding"
         },
         "Disartria mixta": {
           "sctid": "229686008",
+          "termino_en": "Mixed dysarthria",
           "termino_es": "Disartria mixta",
-          "fsn": "Mixed dysarthria (finding)"
+          "clase": "Finding"
+        },
+        "Disfonía parkinsoniana hipocinética": {
+          "sctid": "51100001",
+          "termino_en": "Hypokinetic parkinsonian dysphonia",
+          "termino_es": "Disfonía parkinsoniana hipocinética",
+          "clase": "Disorder"
+        },
+        "Hipofonía": {
+          "sctid": "34527004",
+          "termino_en": "Hypophonia",
+          "termino_es": "Hipofonía",
+          "clase": "Finding"
         },
         "Trastorno de la fluidez por enfermedad de Parkinson": {
           "sctid": "15755701000119105",
-          "termino_es": "Trastorno de la fluidez debido a enfermedad de Parkinson",
-          "fsn": "Fluency disorder due to Parkinson disease (disorder)"
+          "termino_en": "Fluency disorder due to Parkinson disease",
+          "termino_es": "Trastorno de fluidez debido a Parkinson",
+          "clase": "Disorder"
         }
       }
     },
-    "Afasia": {
-      "sctid": "87486003",
-      "termino_es": "Afasia",
-      "fsn": "Aphasia (finding)"
+    "Disfagia Neurogénica": {
+      "sctid": "40739000",
+      "termino_en": "Dysphagia",
+      "termino_es": "Disfagia",
+      "clase": "Disorder",
+      "fenotipos_especificos": {
+        "Disfagia orofaríngea": {
+          "sctid": "71457002",
+          "termino_en": "Oropharyngeal dysphagia",
+          "termino_es": "Disfagia orofaríngea",
+          "clase": "Disorder"
+        },
+        "Disfagia de fase oral": {
+          "sctid": "429975007",
+          "termino_en": "Oral phase dysphagia",
+          "termino_es": "Disfagia de fase oral",
+          "clase": "Disorder"
+        },
+        "Disfagia esofágica": {
+          "sctid": "40890009",
+          "termino_en": "Esophageal dysphagia",
+          "termino_es": "Disfagia esofágica",
+          "clase": "Disorder"
+        },
+        "Dificultad deglutoria": {
+          "sctid": "288939007",
+          "termino_en": "Difficulty swallowing",
+          "termino_es": "Dificultad deglutoria",
+          "clase": "Finding"
+        },
+        "Sialorrea / hipersecreción salival": {
+          "sctid": "53827007",
+          "termino_en": "Excessive salivation",
+          "termino_es": "Sialorrea / hipersecreción salival",
+          "clase": "Disorder"
+        }
+      }
     },
-    "Dispraxia / Apraxia del Habla / Orofacial": {
+        "Afasia": {
+      "sctid": "87486003",
+      "termino_en": "Aphasia",
+      "termino_es": "Afasia",
+      "clase": "Finding",
+      "fenotipos_especificos": {}
+    },
+      "Dispraxia / Apraxia del Habla / Orofacial": {
       "sctid": "74227009",
+      "termino_en": "Apraxia of speech",
       "termino_es": "Apraxia del habla",
-      "fsn": "Apraxia of speech (finding)"
+      "clase": "Finding",
+      "fenotipos_especificos": {}
     }
   },
   "procedimientos_logopedicos": {
     "evaluacion_funcional": {
       "sctid": "225368008",
       "termino_es": "Evaluación logopédica funcional",
-      "fsn": "Speech and language therapy assessment (procedure)"
+      "clase": "Procedure"
     },
     "vfss": {
       "sctid": "409052002",
+      "termino_en": "Videofluoroscopic swallowing study (VFSS)",
       "termino_es": "Estudio videofluoroscópico de la deglución (VFSS)",
-      "fsn": "Videofluoroscopic swallowing study (procedure)"
+      "clase": "Procedure"
     },
     "fees": {
       "sctid": "444831000124102",
+      "termino_en": "Fiberoptic endoscopic evaluation of swallowing (FEES)",
       "termino_es": "Evaluación endoscópica de la deglución por fibra óptica (FEES)",
-      "fsn": "Fiberoptic endoscopic evaluation of swallowing (procedure)"
+      "clase": "Procedure"
     },
     "terapia_deglucion": {
       "sctid": "229065009",
+      "termino_en": "Swallowing therapy (regime/therapy)"
       "termino_es": "Terapia de rehabilitación y compensación de la deglución",
-      "fsn": "Swallowing therapy (regime/therapy)"
+      "clase": "Procedure"
     },
-    "terapia_habla_lenguaje": {
+    "terapia_habla_voz_lenguaje": {
       "sctid": "311555007",
+      "termino_en": "Speech and language therapy (regime/therapy)"
       "termino_es": "Terapia del habla, voz y lenguaje",
-      "fsn": "Speech and language therapy (regime/therapy)"
+      "clase": "Procedure"
     }
   }
 }
+
