@@ -359,6 +359,8 @@ DICCIONARIO_ACRONIMOS = {
     "PBF": "Protocolos de Praxias Bucofaciales y Verbales",
 
     # --- Neuromodulación, Fuerza y Escalas Neurológicas ---
+    "DBS": "Estimulación Cerebral Profunda (Deep Brain Stimulation): neuroestimulación implantada (p. ej. núcleo subtalámico en Parkinson); el ajuste de parámetros corresponde exclusivamente a neurología",
+    "ECP": "Estimulación Cerebral Profunda (equivalente en español de DBS): neuroestimulación implantada cuyo ajuste de parámetros corresponde exclusivamente a neurología",
     "NMES": "Estimulación Eléctrica Neuromuscular (Neuromuscular Electrical Stimulation)",
     "EMST": "Entrenamiento de la Fuerza Muscular Espiratoria (Expiratory Muscle Strength Training)",
     "MEP": "Presión Espiratoria Máxima (Maximal Expiratory Pressure)",
@@ -1167,8 +1169,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "8. NO REDUNDANCIA EN PRUEBAS YA REALIZADAS (REVISIÓN DE HISTORIAL):\n"
             "   - Antes de incluir cualquier escala o prueba en 'escalas_sugeridas', verifica si ya consta como realizada en los hallazgos clínicos del paciente (ej. SARA, MECV-V, EAT-10, WAB-R, FEES, VFSS).\n"
             "   - Si una prueba YA fue realizada, NO la pidas como valoración inicial pendiente. En su lugar, incluye únicamente las pruebas pendientes (ej. FEES o VFSS ante descenso de SatO2 en MECV-V, o evaluación perceptual/acústica vocal estandarizada como GRBAS/CAPE-V) o, si propones seguimiento evolutivo de una escala previa, indícalo explícitamente como 'Seguimiento evolutivo: [Nombre prueba] (ya consta basal previa)'."
-            "   - No cites siglas de entidades editoras o guías (como 'FEP', Federación Española de Párkinson) como si fueran pruebas o escalas diagnósticas. Siempre que el caso corresponda a 'Disartria' (incluidos cambios del habla tras DBS/ECP) y no conste ya realizado en el historial, incluye obligatoriamente en 'escalas_sugeridas': 'PEVH Disartria (Toledo & Tobar, 2015/2021; baremos chilenos orientativos)' junto con la escala específica que corresponda (ej. FDA-2, ROMP, GRBAS, CAPE-V o VHI).\n"
-            "9. PRIVACIDAD Y ANONIMIZACIÓN ESTRICTA (RGPD):\n"
+            "   - No cites siglas de entidades editoras o guías (como 'FEP', Federación Española de Párkinson) como si fueran pruebas o escalas diagnósticas. Siempre que el caso corresponda a 'Disartria' (incluidos cambios del habla tras DBS/ECP), incluye obligatoriamente en 'escalas_sugeridas' TANTO 'PEVH Disartria (Toledo & Tobar, 2015/2021; baremos chilenos orientativos)' COMO 'FDA-2 (Frenchay Dysarthria Assessment-2)' (salvo que alguna ya conste realizada en el historial, en cuyo caso indícala como seguimiento evolutivo), además de las escalas vocales o específicas pertinentes (ROMP, GRBAS, CAPE-V o VHI).\n"
             "   - NUNCA incluyas nombres propios, apellidos, iniciales ni datos identificativos del paciente o de su historia clínica en ningún campo de la respuesta (ni en 'analisis_fisiopatologico' ni en 'diagnostico_diferencial'). Refiérete siempre a él como 'el paciente' o 'la paciente'."
         )
 
