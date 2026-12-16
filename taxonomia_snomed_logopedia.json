@@ -296,15 +296,15 @@
       "termino_es": "Evaluación endoscópica de la deglución por fibra óptica (FEES)",
       "clase": "Procedure"
     },
-    "terapia_deglucion": {
+       "terapia_deglucion": {
       "sctid": "229065009",
-      "termino_en": "Swallowing therapy (regime/therapy)"
+      "termino_en": "Swallowing therapy (regime/therapy)",
       "termino_es": "Terapia de rehabilitación y compensación de la deglución",
       "clase": "Procedure"
     },
     "terapia_habla_voz_lenguaje": {
       "sctid": "311555007",
-      "termino_en": "Speech and language therapy (regime/therapy)"
+      "termino_en": "Speech and language therapy (regime/therapy)",
       "termino_es": "Terapia del habla, voz y lenguaje",
       "clase": "Procedure"
     }
