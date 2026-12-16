@@ -346,6 +346,7 @@ DICCIONARIO_ACRONIMOS = {
     "FDA-2": "Frenchay Dysarthria Assessment-2 (Escala de Evaluación de la Disartria de Frenchay)",
     "GRBAS": "Escala perceptual de calidad vocal y disfonía: G (Grado global), R (Rugosidad), B (Soplosidad), A (Astenia/debilidad) y S (Tensión/esfuerzo)",
     "PED": "Protocolo de Evaluación de la Disartria",
+    "PEVH": "PEVH Disartria — Formato abreviado revisado (Toledo & Tobar, 2015, 2021; Universidad de Chile): evaluación orofacial, respiración/fonación/resonancia, prosodia, inteligibilidad, velocidad, diadococinesias /PA-TA-KA/ y síntesis de disartria (baremos de referencia chilenos)",
     "ROMP": "Radboud Oral Motor Inventory for Parkinson's Disease (Escala de Motricidad Oral de Radboud)",
     "Radboud": "Escala de Motricidad Oral de Radboud (valoración de habla, deglución y sialorrea en Parkinson)",
     "CAPE-V": "Consensus Auditory-Perceptual Evaluation of Voice (evaluación perceptiva de la voz)",
@@ -1166,6 +1167,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "8. NO REDUNDANCIA EN PRUEBAS YA REALIZADAS (REVISIÓN DE HISTORIAL):\n"
             "   - Antes de incluir cualquier escala o prueba en 'escalas_sugeridas', verifica si ya consta como realizada en los hallazgos clínicos del paciente (ej. SARA, MECV-V, EAT-10, WAB-R, FEES, VFSS).\n"
             "   - Si una prueba YA fue realizada, NO la pidas como valoración inicial pendiente. En su lugar, incluye únicamente las pruebas pendientes (ej. FEES o VFSS ante descenso de SatO2 en MECV-V, o evaluación perceptual/acústica vocal estandarizada como GRBAS/CAPE-V) o, si propones seguimiento evolutivo de una escala previa, indícalo explícitamente como 'Seguimiento evolutivo: [Nombre prueba] (ya consta basal previa)'."
+            "   - No cites siglas de entidades editoras o guías (como 'FEP', Federación Española de Párkinson) como si fueran pruebas o escalas diagnósticas; para valoración clínica del habla y la disartria emplea denominaciones reales (ej. PEVH - Protocolo de Evaluación del Habla, FDA-2, PED, ROMP, GRBAS, CAPE-V o VHI).\n"
             "9. PRIVACIDAD Y ANONIMIZACIÓN ESTRICTA (RGPD):\n"
             "   - NUNCA incluyas nombres propios, apellidos, iniciales ni datos identificativos del paciente o de su historia clínica en ningún campo de la respuesta (ni en 'analisis_fisiopatologico' ni en 'diagnostico_diferencial'). Refiérete siempre a él como 'el paciente' o 'la paciente'."
         )
