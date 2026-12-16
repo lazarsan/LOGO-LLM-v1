@@ -5021,5 +5021,14 @@
     "dato_factual_objetivo": "Ante empeoramiento de la voz, tensión laríngea o pérdida de inteligibilidad tras un ajuste de estimulación cerebral profunda subtalámica (DBS/ECP), la evaluación logopédica debe documentar de forma paralela el estado motor ON/OFF, el horario de la medicación dopaminérgica y la fecha del cambio de programación, registrando muestras acústicas comparables antes de atribuir el cambio a progresión o a efecto terapéutico.",
     "alerta_seguridad": "Fuera del ámbito logopédico modificar parámetros del neuroestimulador (DBS/ECP) o la pauta dopaminérgica; derivar de forma coordinada a la unidad de neurología / trastornos del movimiento.",
     "localizador_pdf": "SEN 2024 · Seguimiento multidisciplinar EP"
+  },
+    {
+    "claim_id": "CLM-M-00559",
+    "doc_id": "DOC-0140",
+    "patologia": "Enfermedad de Parkinson",
+    "dominio_clinico": "Disartria",
+    "dato_factual_objetivo": "PEVH Disartria (formato abreviado revisado, Toledo y Tobar, 2015/2021, Universidad de Chile) permite sistematizar la exploración clínica de la disartria en cinco bloques: evaluación orofacial, integración de respiración-fonación-resonancia (tiempo máximo de espiración con /s/, tiempo máximo de fonación con /a/, resonancia, intensidad, calidad y tono), prosodia, articulación y parámetros funcionales (inteligibilidad, velocidad lectora, habla automática, diadococinesias /PA-TA-KA/, naturalidad y comprensibilidad) y síntesis de tipo y severidad.",
+    "alerta_seguridad": "Los valores normativos cuantitativos incluidos en el protocolo corresponden a población chilena (Toledo et al., 2011); fuera de ese contexto deben interpretarse como referencia orientativa.",
+    "localizador_pdf": "PEVH Disartria v. 2021 · pp. 1–2"
   }
 ]
