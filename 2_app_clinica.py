@@ -972,6 +972,72 @@ def verificar_actualizaciones_evidencia() -> list:
 
     return novedades
 
+@st.cache_data(show_spinner=False)
+def cargar_fenotipos_ataxia() -> dict:
+    """Carga el mapa fenotípico SNOMED CT de 125 variantes de ataxia."""
+    if os.path.exists("fenotipos_ataxia_snomed.json"):
+        try:
+            with open("fenotipos_ataxia_snomed.json", "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"macrofenotipos": {}, "variantes": []}
+
+def detectar_fenotipo_ataxia(texto_clinico: str) -> list[dict]:
+    """Detecta variantes o siglas clínicas (CANVAS, ARSACS, FXTAS, AOA1/2/4, MSA-C, FRDA, SPG7, DRPLA, etc.) y devuelve sus macro-fenotipos."""
+    datos = cargar_fenotipos_ataxia()
+    macro = datos.get("macrofenotipos", {})
+    variantes = datos.get("variantes", [])
+    if not macro or not texto_clinico:
+        return []
+
+    t_norm = normalizar_nombre(texto_clinico)
+    detectados = {}
+
+    # 1. Alias clínicos y siglas frecuentes en informes españoles e ingleses
+    alias_siglas = [
+        (r"\b(friedreich|frda|lofa)\b", "FEN-04", "Ataxia de Friedreich (FRDA)"),
+        (r"\bcanvas\b", "FEN-04", "Síndrome CANVAS (neuropatía + arreflexia vestibular)"),
+        (r"\bfxtas\b", "FEN-04", "Síndrome temblor-ataxia asociado a X frágil (FXTAS)"),
+        (r"\b(aoa1|aoa2|aoa4|apraxia oculomotora)\b", "FEN-04", "Ataxia con apraxia oculomotora (AOA)"),
+        (r"\b(drpla|dentatorubropallidoluysian)\b", "FEN-04", "Atrofia dentatorrubro-pálido-luisiana (DRPLA)"),
+        (r"\b(arsacs|charlevoix)\b", "FEN-03", "Ataxia espástica autosómica recesiva de Charlevoix-Saguenay (ARSACS)"),
+        (r"\b(spg7|paraparesia espastica tipo 7)\b", "FEN-03", "Paraparesia espástica tipo 7 (SPG7)"),
+        (r"\b(msa-c|msa c|atrofia multisistemica cerebelosa)\b", "FEN-05", "Atrofia multisistémica variante cerebelosa (MSA-C)"),
+        (r"\b(miller fisher|fisher)\b", "FEN-05", "Síndrome de Miller Fisher (inmunomediada)"),
+        (r"\b(loca|inicio tardio)\b", "FEN-02", "Ataxia cerebelosa de inicio tardío (LOCA)"),
+        (r"\b(ataxia episodica|episodic ataxia)\b", "FEN-02", "Ataxia episódica"),
+        (r"\b(paralisis cerebral ataxica|ataxic cerebral palsy|vanishing white matter|leucodistrofia)\b", "FEN-06", "Cuadro congénito / leucodistrófico del neurodesarrollo"),
+    ]
+    for patron, fen_id, etiqueta_var in alias_siglas:
+        if fen_id in macro and re.search(patron, t_norm):
+            detectados.setdefault(fen_id, []).append(etiqueta_var)
+
+    # 2. Coincidencia directa contra los 125 términos SNOMED CT (sin el sufijo (disorder)/(finding))
+    for v in variantes:
+        fen_id = v.get("macrofenotipo_id", "")
+        if fen_id not in macro:
+            continue
+        term_base = re.sub(r"\s*\((disorder|finding)\)\s*$", "", v.get("termino_snomed_en", ""), flags=re.IGNORECASE).strip()
+        term_norm = normalizar_nombre(term_base)
+        # Evitar falsos positivos con términos demasiado genéricos de 2 palabras como "cerebellar ataxia" o "hereditary ataxia"
+        if len(term_norm) >= 16 and term_norm not in {"cerebellar ataxia", "hereditary ataxia", "spinocerebellar ataxia", "acquired ataxia"}:
+            if term_norm in t_norm:
+                detectados.setdefault(fen_id, []).append(term_base)
+
+    resultado = []
+    for fen_id, coincidencias in detectados.items():
+        info = macro[fen_id]
+        resultado.append({
+            "fen_id": fen_id,
+            "nombre": info.get("nombre", fen_id),
+            "ambito": info.get("ambito_logo_pilot", ""),
+            "perfil": info.get("perfil_logopedico", ""),
+            "alerta": info.get("alerta_seguridad_y_caa", ""),
+            "coincidencias": list(dict.fromkeys(coincidencias)),
+        })
+    return resultado
+
 # ==============================================================================
 # 4. CONFIGURACIÓN DE PÁGINA Y CABECERA COPILOT STUDIO
 # ==============================================================================
@@ -1131,12 +1197,27 @@ if vista_activa == "🩺 Consulta Clínica":
 
     if analizar and notas:
         notas_limpias = anonimizar_texto_clinico(notas)
+        f"{bloque_fenotipo_prompt}"
+        f"=== CASO DEL PACIENTE ===\nPatología: {pat_sel} | Dominio: {trast_sel} | Instrumental Previo (FEES/VFSS): {'Sí' if instrumental else 'No'}\nNotas clínicas:\n{notas_seguras}\n\n"
         consulta_completa = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
         consulta_embedding = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias[:12000]}"
         nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta_embedding)
         contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
         contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias[:12000])
 
+        fenotipos_ataxia_det = detectar_fenotipo_ataxia(f"{pat_sel} {notas_seguras}")
+        bloque_fenotipo_prompt = ""
+        if fenotipos_ataxia_det:
+            lineas_fen = [
+                f"- [{f['fen_id']} · {f['nombre']}] Detectado por: {', '.join(f['coincidencias'])} | "
+                f"Ámbito: {f['ambito']} | Cortafuego obligatorio: {f['alerta']}"
+                for f in fenotipos_ataxia_det
+            ]
+            bloque_fenotipo_prompt = (
+                "=== ESTRATIFICACIÓN FENOTÍPICA SNOMED CT DETECTADA ===\n"
+                + "\n".join(lineas_fen) + "\n\n"
+            )
+        
         prompt = (
             "Eres un Sistema de Soporte a la Decisión Clínica (CDSS) experto en Logopedia Neurológica. "
             "Redacta un informe técnico riguroso basándote ESTRICTAMENTE en dos capas jerárquicas de conocimiento:\n\n"
