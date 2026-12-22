@@ -1213,12 +1213,13 @@ if vista_activa == "🩺 Consulta Clínica":
                 f"Ámbito: {f['ambito']} | Cortafuego obligatorio: {f['alerta']}"
                 for f in fenotipos_ataxia_det
             ]
-            bloque_fenotipo_prompt = (
+        bloque_fenotipo_prompt = (
                 "=== ESTRATIFICACIÓN FENOTÍPICA SNOMED CT DETECTADA ===\n"
                 + "\n".join(lineas_fen) + "\n\n"
             )
-        
+
         prompt = (
+
             "Eres un Sistema de Soporte a la Decisión Clínica (CDSS) experto en Logopedia Neurológica. "
             "Redacta un informe técnico riguroso basándote ESTRICTAMENTE en dos capas jerárquicas de conocimiento:\n\n"
             "=== CAPA 1: PROTOCOLOS Y GUÍAS CLÍNICAS (Tier_3_Protocol · CÓMO HACER / PRÁCTICA SEGURA) ===\n"
