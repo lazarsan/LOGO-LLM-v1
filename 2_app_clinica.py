@@ -1288,13 +1288,14 @@ if vista_activa == "🩺 Consulta Clínica":
                 "- **8A03.10:** Ataxias hereditarias (Ataxia de Friedreich).\n"
                 "- **8B11 / 8B20:** DCA vascular (Ictus).\n"
                 "- **NA07:** DCA traumático (TCE)."
+            )
             for f_atx in st.session_state.get("fenotipos_ataxia_det", []):
                 coinc_txt = ", ".join(f_atx["coincidencias"])
                 if f_atx["fen_id"] in ("FEN-04", "FEN-05", "FEN-06"):
                     st.warning(f"**🧬 Alerta Fenotípica SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})** — *{coinc_txt}*\n\n{f_atx['alerta']}")
                 else:
                     st.info(f"**🧬 Perfil Fenotípico SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})** — *{coinc_txt}*\n\n{f_atx['alerta']}")   
-            )
+            
             pop_cie.markdown("[Navegador OMS CIE-11](https://who.int)")
 
             st.markdown(f"""
