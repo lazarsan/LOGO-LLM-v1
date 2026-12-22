@@ -1197,15 +1197,13 @@ if vista_activa == "🩺 Consulta Clínica":
 
     if analizar and notas:
         notas_limpias = anonimizar_texto_clinico(notas)
-        f"{bloque_fenotipo_prompt}"
-        f"=== CASO DEL PACIENTE ===\nPatología: {pat_sel} | Dominio: {trast_sel} | Instrumental Previo (FEES/VFSS): {'Sí' if instrumental else 'No'}\nNotas clínicas:\n{notas_seguras}\n\n"
         consulta_completa = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
         consulta_embedding = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias[:12000]}"
         nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta_embedding)
         contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
         contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias[:12000])
 
-        fenotipos_ataxia_det = detectar_fenotipo_ataxia(f"{pat_sel} {notas_seguras}")
+        fenotipos_ataxia_det = detectar_fenotipo_ataxia(f"{pat_sel} {notas_limpias}")
         bloque_fenotipo_prompt = ""
         if fenotipos_ataxia_det:
             lineas_fen = [
@@ -1213,12 +1211,12 @@ if vista_activa == "🩺 Consulta Clínica":
                 f"Ámbito: {f['ambito']} | Cortafuego obligatorio: {f['alerta']}"
                 for f in fenotipos_ataxia_det
             ]
-        bloque_fenotipo_prompt = (
+            bloque_fenotipo_prompt = (
                 "=== ESTRATIFICACIÓN FENOTÍPICA SNOMED CT DETECTADA ===\n"
                 + "\n".join(lineas_fen) + "\n\n"
             )
 
-        prompt = (
+        prompt = ( 
 
             "Eres un Sistema de Soporte a la Decisión Clínica (CDSS) experto en Logopedia Neurológica. "
             "Redacta un informe técnico riguroso basándote ESTRICTAMENTE en dos capas jerárquicas de conocimiento:\n\n"
@@ -1226,6 +1224,7 @@ if vista_activa == "🩺 Consulta Clínica":
             f"{contexto}\n\n"
             "=== CAPA 2: REVISIONES SISTEMÁTICAS (Tier_1_SR) Y ENSAYOS PRIMARIOS (Tier_2_Trial) ===\n"
             f"{contexto_rs}\n\n"
+            f"{bloque_fenotipo_prompt}"
             f"DATOS DEL CASO CLÍNICO:\n{consulta_completa}\n\n"
             "REGLAS DETERMINISTAS DE RAZONAMIENTO Y SÍNTESIS (OBLIGATORIAS):\n"
             "0. PROFUNDIDAD E INDIVIDUALIZACIÓN FISIOPATOLÓGICA OBLIGATORIA:\n"
