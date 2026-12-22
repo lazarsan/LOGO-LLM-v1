@@ -1261,8 +1261,7 @@ if vista_activa == "🩺 Consulta Clínica":
             <div class="copilot-loader-text">Analizando...</div>
         </div>
         """, unsafe_allow_html=True)
-
-               try:
+        try:
             for intento in range(1, 4):
                 try:
                     llm_activo = LlamaOpenAI(model="gpt-4o", temperature=0.1 if intento == 1 else 0.0)
