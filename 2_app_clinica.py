@@ -704,6 +704,14 @@ def detectar_subtipo_consulta(texto: str) -> str:
         return "sca6"
     return "hereditaria_inespecifica"
 
+def evaluar_semaforo(sesgo: str, certeza: str) -> tuple[str, str, str]:
+    s = (sesgo or "").lower()
+    c = (certeza or "").lower()
+    if "alto" in s or "muy baja" in c:
+        return "🔴", "Alto riesgo de sesgo / Certeza muy baja", "#FEE2E2"
+    if "bajo" in s and ("alta" in c or "moderada" in c):
+        return "🟢", "Bajo riesgo de sesgo / Certeza moderada-alta", "#DCFCE7"
+    return "🟡", "Precaución / Evidencia intermedia (Algunas preocupaciones / Piloto)", "#FEF3C7"
 
 def recuperar_evidencia_rs(patologia: str, trastorno: str, notas_clinicas: str = "") -> str:
     registros_rs = cargar_capa_rs()
