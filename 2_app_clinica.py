@@ -1813,7 +1813,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     on_click=registrar_validacion_humana,
                     type="primary",
                     use_container_width=True,
-                    help="Informe clínico en formato SOAP generado bajo supervisión humana obligatoria (Art. 14 Reglamento UE 2024/1689)
+                    help="Informe clínico en formato SOAP generado bajo supervisión humana obligatoria (Art. 14 Reglamento UE 2024/1689)."
                 )
             with c_act2:
                 st.download_button(
@@ -1822,7 +1822,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     file_name="informe_LOGO_Pilot_validado.txt",
                     on_click=registrar_validacion_humana,
                     use_container_width=True,
-                    help="Nota evolutiva en texto plano estructurada en formato SOAP (Subjetivo, Objetivo, Análisis y Plan)
+                    help="Nota evolutiva en texto plano estructurada en formato SOAP (Subjetivo, Objetivo, Análisis y Plan)."
                 )
             with c_act3:
                 with st.popover("🏥 FHIR R4", use_container_width=True):
@@ -1834,7 +1834,7 @@ if vista_activa == "🩺 Consulta Clínica":
                         file_name=f"LOGO_Pilot_FHIR_R4_{reporte.diagnostico.codigo_cie11.split()[0]}.json",
                         mime="application/json",
                         use_container_width=True,
-                        help="Bundle interoperable HL7 FHIR R4 (JSON) codificado en CIE-11 y SNOMED CT para historia clínica electrónica
+                        help="Bundle interoperable HL7 FHIR R4 (JSON) codificado en CIE-11 y SNOMED CT para historia clínica electrónica."
                     )
                     with st.expander("Previsualizar recursos FHIR"):
                         bundle_dict = json.loads(construir_bundle_fhir_r4())
