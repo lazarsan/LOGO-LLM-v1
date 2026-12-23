@@ -489,7 +489,7 @@ def evaluar_semaforo(riesgo_sesgo: str, nivel_evidencia: str) -> tuple[str, str,
         return "🔴", "Alerta metodológica (Alto riesgo / Certeza muy baja)", "#FEE2E2"
     if any(k in texto for k in ["bajo riesgo", "low risk", "alta", "moderada", "jbi alto", "solido", "sólido"]):
         return "🟢", "Solidez metodológica (Bajo riesgo / Certeza moderada-alta)", "#DCFCE7"
-    return "🔵", "Precaución / Evidencia intermedia (Algunas preocupaciones / Piloto)", "#DBEAFE"
+        return "🟡", "Precaución / Evidencia intermedia (Algunas preocupaciones / Piloto)", "#FEF3C7"
     
 # ==============================================================================
 # 2. ESQUEMAS PYDANTIC Y CORTAFUEGOS CLÍNICOS
@@ -1793,6 +1793,16 @@ if vista_activa == "🩺 Consulta Clínica":
                 ruta_logo=ruta_logo_actual
             )
 
+            c_exp_tit, c_exp_info = st.columns([0.88, 0.12])
+            c_exp_tit.markdown("##### Exportación y Validación Clínica")
+            pop_exp = c_exp_info.popover("ℹ️")
+            pop_exp.markdown("**Estándares Clínicos y Regulatorios de Exportación**")
+            pop_exp.markdown(
+                "- **Art. 14 (EU AI Act · Reglamento UE 2024/1689):** Garantiza la supervisión humana efectiva (*Human-in-the-Loop*). El sistema funciona únicamente como apoyo documental; el logopeda revisa, valida o descarta cada recomendación antes de firmar o exportar.\n"
+                "- **Formato SOAP:** Estructura estandarizada de nota clínica evolutiva dividida en **S** (*Subjetivo*: síntomas y motivo de consulta), **O** (*Objetivo*: hallazgos exploratorios e instrumentales), **A** (*Análisis*: valoración fisiopatológica y diagnóstico diferencial) y **P** (*Plan*: objetivos, intervención y seguimiento).\n"
+                "- **HL7 FHIR R4 (Bundle JSON):** Estándar internacional de interoperabilidad sanitaria que estructura el informe en recursos clínicos (`Patient`, `Condition`, `Procedure`, `ClinicalImpression`) codificados en **CIE-11** y **SNOMED CT** (`http://snomed.info`) para su integración en historia clínica electrónica."
+            )
+
             c_act1, c_act2, c_act3 = st.columns([0.42, 0.30, 0.28])
             with c_act1:
                 st.download_button(
@@ -1803,6 +1813,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     on_click=registrar_validacion_humana,
                     type="primary",
                     use_container_width=True
+                    help="Informe clínico en formato SOAP generado bajo supervisión humana obligatoria (Art. 14 Reglamento UE 2024/1689)
                 )
             with c_act2:
                 st.download_button(
@@ -1811,6 +1822,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     file_name="informe_LOGO_Pilot_validado.txt",
                     on_click=registrar_validacion_humana,
                     use_container_width=True
+                    help="Nota evolutiva en texto plano estructurada en formato SOAP (Subjetivo, Objetivo, Análisis y Plan)
                 )
             with c_act3:
                 with st.popover("🏥 FHIR R4", use_container_width=True):
@@ -1822,6 +1834,7 @@ if vista_activa == "🩺 Consulta Clínica":
                         file_name=f"LOGO_Pilot_FHIR_R4_{reporte.diagnostico.codigo_cie11.split()[0]}.json",
                         mime="application/json",
                         use_container_width=True
+                        help="Bundle interoperable HL7 FHIR R4 (JSON) codificado en CIE-11 y SNOMED CT para historia clínica electrónica
                     )
                     with st.expander("Previsualizar recursos FHIR"):
                         bundle_dict = json.loads(construir_bundle_fhir_r4())
@@ -1844,7 +1857,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 pop_rag.markdown("**Trazabilidad Documental CitaRAG**")
                 pop_rag.caption(
                     "• 🟢 Bajo riesgo / Certeza moderada-alta\n"
-                    "• 🔵 Precaución / Piloto\n"
+                    "• 🟡 Precaución / Piloto\n"
                     "• 🔴 Alto riesgo / Certeza muy baja"
                 )
 
