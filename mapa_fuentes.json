@@ -476,5 +476,17 @@
     "archivo_pdf": "MacDonald_2017_Model_Cognitive_Communication_Competence.pdf",
     "tier": "Tier_3",
     "patologias": ["Daño Cerebral Adquirido"]
+  },
+    "DOC-0153": {
+    "titulo": "PEVH Disartria: Protocolo de Evaluación del Habla — Formato abreviado revisado (v. 2021)",
+    "autores": "Toledo Rodríguez, L., & Tobar Fredes, R.",
+    "anio": 2021,
+    "revista_o_entidad": "Departamento de Fonoaudiología, Facultad de Medicina, Universidad de Chile",
+    "doi": "",
+    "url": "",
+    "archivo_pdf": "PEVH_Disartria_Toledo_Tobar_2021.pdf",
+    "tier": "Tier_1",
+    "patologias": ["Daño Cerebral Adquirido", "Enfermedad de Parkinson", "Ataxia Hereditaria"]
   }
+
 }
