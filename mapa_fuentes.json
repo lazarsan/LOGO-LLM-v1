@@ -333,5 +333,82 @@
   "DOC-0138": {"titulo": "Feasibility and Acceptability of Lee Silverman Voice Treatment in Progressive Ataxias (Lowit et al., 2020)", "doi": "10.1007/s12311-020-01153-3", "archivo_pdf": "Feasibility and Acceptability of Lee Silverman Voice Treatment in Progressive Ataxias.pdf"
   },
   "DOC-0139": {"titulo": "Current concepts in the treatment of hereditary ataxias (Braga-Neto et al., 2016)", "doi": "10.1590/0004-282X20160038", "archivo_pdf": "Current concepts in the treatment of hereditary ataxias.pdf"
+  },
+  "DOC-0140": {
+    "titulo": "Rehabilitation for chronic neurological disorders including acquired brain injury (NICE guideline NG252)",
+    "autores": "National Institute for Health and Care Excellence (NICE)",
+    "anio": 2025,
+    "revista_o_entidad": "National Institute for Health and Care Excellence (NICE)",
+    "doi": "",
+    "url": "https://nice.org.uk",
+    "archivo_pdf": "NG252_NICE_2025.pdf",
+    "tier": "Tier_1",
+    "patologias": ["Daño Cerebral Adquirido", "Enfermedad de Parkinson", "Ataxia Hereditaria"]
+  },
+  "DOC-0141": {
+    "titulo": "American Speech-Language-Hearing Association Clinical Practice Guideline: Cognitive Rehabilitation for the Management of Cognitive Dysfunction Associated With Acquired Brain Injury",
+    "autores": "Brown, J., Kaelin, D., Mattingly, E., Mello, C., Miller, E. S., Mitchell, G., Picon, L. M., Waldron-Perine, B., Wolf, T. J., Frymark, T., & Bowen, R.",
+    "anio": 2022,
+    "revista_o_entidad": "American Journal of Speech-Language Pathology, 31, 2455-2526",
+    "doi": "10.1044/2022_AJSLP-21-00361",
+    "url": "https://doi.org",
+    "archivo_pdf": "ASHA_2022_Cognitive_Rehabilitation_ABI.pdf",
+    "tier": "Tier_1",
+    "patologias": ["Daño Cerebral Adquirido"]
+  },
+  "DOC-0142": {
+    "titulo": "Practice Standards and Guidelines for Acquired Cognitive Communication Disorders",
+    "autores": "College of Audiologists and Speech-Language Pathologists of Ontario (CASLPO)",
+    "anio": 2015,
+    "revista_o_entidad": "College of Audiologists and Speech-Language Pathologists of Ontario (CASLPO)",
+    "doi": "",
+    "url": "https://caslpo.com",
+    "archivo_pdf": "CASLPO_2015_ACCD.pdf",
+    "tier": "Tier_1",
+    "patologias": ["Daño Cerebral Adquirido"]
+  },
+  "DOC-0143": {
+    "titulo": "ERABI Clinical Guidebook: 2. Cognition and Cognitive-Communication Following Acquired Brain Injury",
+    "autores": "Faltynek, P., Marshall, S., Bayley, M., Ferri, C., Welch-West, P., & Teasell, R.",
+    "anio": 2020,
+    "revista_o_entidad": "Evidence-Based Review of Moderate to Severe Acquired Brain Injury (ERABI), Ontario Neurotrauma Foundation",
+    "doi": "",
+    "url": "https://erabi.ca",
+    "archivo_pdf": "ERABI_Module2_Cognition_ABI.pdf",
+    "tier": "Tier_2",
+    "patologias": ["Daño Cerebral Adquirido"]
+  },
+  "DOC-0144": {
+    "titulo": "A scoping review of interventions for adults with dysarthria following traumatic brain injury",
+    "autores": "Gandhi, P., Tobin, S., Vongphakdi, M., Copley, A., & Watter, K.",
+    "anio": 2020,
+    "revista_o_entidad": "Brain Injury, 34(4), 466-479",
+    "doi": "10.1080/02699052.2020.1725844",
+    "url": "https://doi.org",
+    "archivo_pdf": "Gandhi_2020_Scoping_Dysarthria_TBI.pdf",
+    "tier": "Tier_2",
+    "patologias": ["Daño Cerebral Adquirido"]
+  },
+  "DOC-0145": {
+    "titulo": "Be Clear: A New Intensive Speech Treatment for Adults With Nonprogressive Dysarthria",
+    "autores": "Park, S., Theodoros, D., Finch, E., & Cardell, E.",
+    "anio": 2016,
+    "revista_o_entidad": "American Journal of Speech-Language Pathology, 25, 97-110",
+    "doi": "10.1044/2015_AJSLP-14-0113",
+    "url": "https://doi.org",
+    "archivo_pdf": "Park_2016_Be_Clear_Nonprogressive_Dysarthria.pdf",
+    "tier": "Tier_3",
+    "patologias": ["Daño Cerebral Adquirido"]
+  },
+  "DOC-0146": {
+    "titulo": "Feasibility of a Telerehabilitation Adaptation of the Be Clear Speech Treatment Program for Non-Progressive Dysarthria",
+    "autores": "Whelan, B.-M., Theodoros, D., Cahill, L., Vaezipour, A., Vogel, A. P., Finch, E., Farrell, A., & Cardell, E.",
+    "anio": 2022,
+    "revista_o_entidad": "Brain Sciences, 12(2), 197",
+    "doi": "10.3390/brainsci12020197",
+    "url": "https://doi.org",
+    "archivo_pdf": "Whelan_2022_Tele_Be_Clear_Dysarthria.pdf",
+    "tier": "Tier_3",
+    "patologias": ["Daño Cerebral Adquirido"]
   }
 }
