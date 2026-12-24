@@ -391,6 +391,26 @@ DICCIONARIO_ACRONIMOS = {
     "Disartria atáxica": "Trastorno motor del habla por incoordinación cerebelosa (habla escandida, irregularidad articulatoria y prosódica)",
     "SNOMED-CT": "Systematized Nomenclature of Medicine – Clinical Terms (estándar internacional de terminología clínica)",
     "SCTID": "Identificador numérico único de concepto clínico en SNOMED CT"
+
+    # --- Neuromodulación, Ataxias Tratables y Trastorno Cognitivo-Comunicativo (INCOG 2.0 / RCSLT 2026) ---
+    "ctDCS": "Estimulación Transcraneal por Corriente Directa Cerebelosa (anódica): certeza GRADE Moderada a corto plazo en Ataxia de Friedreich (5 sesiones; durabilidad incierta), sin recomendación rutinaria en ictus/DCA",
+    "AVED": "Ataxia con Deficiencia Aislada de Vitamina E (mutación TTPA): ataxia hereditaria tratable mediante suplementación médica con vitamina E en dosis altas",
+    "CTX": "Xantomatosis Cerebrotendinosa (mutación CYP27A1): ataxia neurometabólica tratable con ácido quenodesoxicólico (CDCA)",
+    "INCOG": "International Cognitive (INCOG 2.0, 2023): guías clínicas internacionales de rehabilitación cognitiva y cognitivo-comunicativa tras TCE moderado-grave",
+    "CCEAS-MAP": "Cognitive-Communication Evidence Application Map (v1.2): mapa de recomendaciones clínicas basadas en evidencia para adultos con DCA",
+    "PTA": "Amnesia Postraumática (Post-Traumatic Amnesia): fase aguda de desorientación y amnesia anterógrada tras TCE; contraindicadas las baterías cognitivas extensas hasta su resolución",
+    "GOAT": "Galveston Orientation and Amnesia Test: escala clínica para monitorizar la resolución de la amnesia postraumática (PTA)",
+    "O-Log": "Orientation Log: instrumento breve de seguimiento diario de la orientación en amnesia postraumática (PTA)",
+    "GMT": "Goal Management Training: entrenamiento estructurado en estrategias metacognitivas y autorregulación ejecutiva (recomendación Grado A INCOG 2.0)",
+    "GPDR": "Goal-Plan-Do-Review: marco metacognitivo de planificación, ejecución y autoevaluación en contextos funcionales reales",
+    "FAVRES": "Functional Assessment of Verbal Reasoning and Executive Strategies: prueba funcional ecológica de razonamiento verbal y funciones ejecutivas tras DCA",
+    "TASIT": "The Awareness of Social Inference Test: evaluación mediante videoviñetas de percepción emocional, teoría de la mente e inferencia social",
+    "LCQ": "La Trobe Communication Questionnaire: cuestionario de 30 ítems (autoinforme e informante) sobre competencia comunicativa cotidiana y pragmática",
+    "MPC": "Measure of Participation in Conversation (Escalas de Kagan adaptadas): valoración clínica de la participación conversacional de la persona con DCA",
+    "MSC": "Measure of Support in Conversation (Escalas de Kagan adaptadas): valoración del apoyo proporcionado por el interlocutor habitual",
+    "QOLIBRI": "Quality of Life after Brain Injury: cuestionario específico de 37 ítems sobre calidad de vida tras daño cerebral adquirido",
+    "EDAR": "Eating and Drinking with Acknowledged Risk: alimentación oral con riesgo asumido tras valoración instrumental y decisión compartida",
+    "Be Clear": "Protocolo intensivo de habla clara (16 sesiones de 1 h en 4 semanas) con sobrearticulación y foco atencional externo para disartria crónica no progresiva",
 }
 
 def enriquecer_acronimos(texto_html: str) -> str:
