@@ -992,7 +992,7 @@ def cargar_fenotipos_ataxia() -> dict:
     return {"macrofenotipos": {}, "variantes": []}
 
 def detectar_fenotipo_ataxia(texto_clinico: str) -> list[dict]:
-    """Detecta variantes o siglas clínicas (CANVAS, ARSACS, FXTAS, AOA1/2/4, MSA-C, FRDA, SPG7, DRPLA, etc.) y devuelve sus macro-fenotipos."""
+    """Detecta variantes o siglas clínicas y garantiza estratificación en todo caso de Ataxia Hereditaria."""
     datos = cargar_fenotipos_ataxia()
     macro = datos.get("macrofenotipos", {})
     variantes = datos.get("variantes", [])
@@ -1002,9 +1002,9 @@ def detectar_fenotipo_ataxia(texto_clinico: str) -> list[dict]:
     t_norm = normalizar_nombre(texto_clinico)
     detectados = {}
 
-    # 1. Alias clínicos y siglas frecuentes en informes españoles e ingleses
     alias_siglas = [
         (r"\b(friedreich|frda|lofa)\b", "FEN-04", "Ataxia de Friedreich (FRDA)"),
+        (r"\b(sca7|distrofia retiniana|retinopatia)\b", "FEN-04", "Ataxia espinocerebelosa con afectación retiniana (SCA7)"),
         (r"\bcanvas\b", "FEN-04", "Síndrome CANVAS (neuropatía + arreflexia vestibular)"),
         (r"\bfxtas\b", "FEN-04", "Síndrome temblor-ataxia asociado a X frágil (FXTAS)"),
         (r"\b(aoa1|aoa2|aoa4|apraxia oculomotora)\b", "FEN-04", "Ataxia con apraxia oculomotora (AOA)"),
@@ -1013,6 +1013,7 @@ def detectar_fenotipo_ataxia(texto_clinico: str) -> list[dict]:
         (r"\b(spg7|paraparesia espastica tipo 7)\b", "FEN-03", "Paraparesia espástica tipo 7 (SPG7)"),
         (r"\b(msa-c|msa c|atrofia multisistemica cerebelosa)\b", "FEN-05", "Atrofia multisistémica variante cerebelosa (MSA-C)"),
         (r"\b(miller fisher|fisher)\b", "FEN-05", "Síndrome de Miller Fisher (inmunomediada)"),
+        (r"\b(sca1|sca2|sca3|machado|sca6|sca27b|espinocerebelosa)\b", "FEN-02", "Ataxia espinocerebelosa hereditaria (SCA)"),
         (r"\b(loca|inicio tardio)\b", "FEN-02", "Ataxia cerebelosa de inicio tardío (LOCA)"),
         (r"\b(ataxia episodica|episodic ataxia)\b", "FEN-02", "Ataxia episódica"),
         (r"\b(paralisis cerebral ataxica|ataxic cerebral palsy|vanishing white matter|leucodistrofia)\b", "FEN-06", "Cuadro congénito / leucodistrófico del neurodesarrollo"),
@@ -1021,17 +1022,19 @@ def detectar_fenotipo_ataxia(texto_clinico: str) -> list[dict]:
         if fen_id in macro and re.search(patron, t_norm):
             detectados.setdefault(fen_id, []).append(etiqueta_var)
 
-    # 2. Coincidencia directa contra los 125 términos SNOMED CT (sin el sufijo (disorder)/(finding))
     for v in variantes:
         fen_id = v.get("macrofenotipo_id", "")
         if fen_id not in macro:
             continue
         term_base = re.sub(r"\s*\((disorder|finding)\)\s*$", "", v.get("termino_snomed_en", ""), flags=re.IGNORECASE).strip()
         term_norm = normalizar_nombre(term_base)
-        # Evitar falsos positivos con términos demasiado genéricos de 2 palabras como "cerebellar ataxia" o "hereditary ataxia"
         if len(term_norm) >= 16 and term_norm not in {"cerebellar ataxia", "hereditary ataxia", "spinocerebellar ataxia", "acquired ataxia"}:
             if term_norm in t_norm:
                 detectados.setdefault(fen_id, []).append(term_base)
+
+    # Respaldo garantizado para cualquier caso de Ataxia Hereditaria sin subtipo más específico
+    if not detectados and "ataxia hereditaria" in t_norm and "FEN-02" in macro:
+        detectados["FEN-02"] = ["Ataxia hereditaria / cerebelosa (tronco general)"]
 
     resultado = []
     for fen_id, coincidencias in detectados.items():
