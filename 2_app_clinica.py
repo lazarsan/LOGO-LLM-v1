@@ -390,7 +390,7 @@ DICCIONARIO_ACRONIMOS = {
     "Disartria hipocinética": "Trastorno motor del habla por rigidez y bradicinesia (hipofonía, voz soplada, monotonalidad y taquilalia)",
     "Disartria atáxica": "Trastorno motor del habla por incoordinación cerebelosa (habla escandida, irregularidad articulatoria y prosódica)",
     "SNOMED-CT": "Systematized Nomenclature of Medicine – Clinical Terms (estándar internacional de terminología clínica)",
-    "SCTID": "Identificador numérico único de concepto clínico en SNOMED CT"
+    "SCTID": "Identificador numérico único de concepto clínico en SNOMED CT",
 
     # --- Neuromodulación, Ataxias Tratables y Trastorno Cognitivo-Comunicativo (INCOG 2.0 / RCSLT 2026) ---
     "ctDCS": "Estimulación Transcraneal por Corriente Directa Cerebelosa (anódica): certeza GRADE Moderada a corto plazo en Ataxia de Friedreich (5 sesiones; durabilidad incierta), sin recomendación rutinaria en ictus/DCA",
