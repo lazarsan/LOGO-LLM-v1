@@ -5030,5 +5030,149 @@
     "dato_factual_objetivo": "PEVH Disartria (formato abreviado revisado, Toledo y Tobar, 2015/2021, Universidad de Chile) permite sistematizar la exploración clínica de la disartria en cinco bloques: evaluación orofacial, integración de respiración-fonación-resonancia (tiempo máximo de espiración con /s/, tiempo máximo de fonación con /a/, resonancia, intensidad, calidad y tono), prosodia, articulación y parámetros funcionales (inteligibilidad, velocidad lectora, habla automática, diadococinesias /PA-TA-KA/, naturalidad y comprensibilidad) y síntesis de tipo y severidad.",
     "alerta_seguridad": "Los valores normativos cuantitativos incluidos en el protocolo corresponden a población chilena (Toledo et al., 2011); fuera de ese contexto deben interpretarse como referencia orientativa.",
     "localizador_pdf": "PEVH Disartria v. 2021 · pp. 1–2"
+  },
+    {
+    "claim_id": "CLM-M-00560",
+    "doc_id": "DOC-0140",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Disartria",
+    "dato_factual_objetivo": "La guía NICE NG252 (2025, secc. 1.19.1-1.19.8) establece cribado logopédico ante sospecha de alteración del habla, lenguaje o comunicación, evaluación urgente cuando el déficit impacta gravemente en la vida diaria, valoración de sistemas aumentativos y alternativos de comunicación (CAA), entrenamiento comunicativo a familiares/cuidadores y derivación temprana a bancos de voz (voice banking) en personas con pérdida vocal progresiva o riesgo de perderla.",
+    "alerta_seguridad": "No excluir de la evaluación ni de la rehabilitación a pacientes con dificultades comunicativas o cognitivas; aplicar ajustes razonables y considerar la fatiga mediante estrategias de conservación de energía (pacing).",
+    "localizador_pdf": "NICE NG252 (2025) · Secc. 1.14 y 1.19, pp. 44-45, 57-58"
+  },
+  {
+    "claim_id": "CLM-M-00561",
+    "doc_id": "DOC-0140",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Disfagia Neurogénica",
+    "dato_factual_objetivo": "En disfagia asociada a trastornos neurológicos crónicos y DCA (NICE NG252, secc. 1.20.1-1.20.13), el logopeda debe valorar higiene oral, manejo de sialorrea, postura de ingesta, maniobras de seguridad (deglución supraglótica y deglución con esfuerzo), ejercicios rehabilitadores (Shaker, Masako, entrenamiento muscular espiratorio EMST) y revisión periódica de dietas o líquidos modificados.",
+    "alerta_seguridad": "La nutrición enteral (sonda/PEG) solo debe instaurarse como último recurso cuando la ingesta oral sea insegura o insuficiente y con consentimiento o planificación anticipada; revisar regularmente las restricciones dietéticas para evitar dietas restrictivas permanentes innecesarias.",
+    "localizador_pdf": "NICE NG252 (2025) · Secc. 1.20, pp. 59-61"
+  },
+  {
+    "claim_id": "CLM-M-00562",
+    "doc_id": "DOC-0140",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Afasia",
+    "dato_factual_objetivo": "Conforme a NICE NG252 (secc. 1.18.7 y recomendaciones de investigación, pp. 55 y 87), ante sospecha de trastorno cognitivo-comunicativo se debe coordinar la rehabilitación cognitiva junto con la intervención logopédica combinando pruebas estandarizadas y evaluación funcional ecológica; la estimulación transcraneal por corriente directa (tDCS) y la estimulación magnética transcraneal (TMS) carecen de evidencia suficiente para recomendarse fuera de investigación.",
+    "alerta_seguridad": "No pautar tDCS ni TMS como tratamiento clínico rutinario; restringir su uso a ensayos clínicos o protocolos de investigación aprobados.",
+    "localizador_pdf": "NICE NG252 (2025) · Secc. 1.18, pp. 55, 87, 123"
+  },
+  {
+    "claim_id": "CLM-M-00563",
+    "doc_id": "DOC-0141",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Afasia",
+    "dato_factual_objetivo": "La guía de práctica clínica GRADE de ASHA (Brown et al., 2022) recomienda rehabilitación cognitivo-comunicativa dirigida por el logopeda y centrada en la persona para adultos con DCA, combinando enfoques restauradores (entrenamiento jerárquico) y compensatorios (instrucción de estrategias metacognitivas y ayudas externas), con énfasis en tareas contextualizadas en el entorno real donde el paciente vive, trabaja o estudia.",
+    "alerta_seguridad": "Evitar programas informáticos o juegos cerebrales autoadministrados sin supervisión ni estructuración clínica del logopeda, ya que pueden asociarse a ausencia de transferencia o efectos adversos conductuales.",
+    "localizador_pdf": "ASHA CPG Cognitive Rehab ABI (2022) · Tabla 1, pp. 2456, 2478-2479"
+  },
+  {
+    "claim_id": "CLM-M-00564",
+    "doc_id": "DOC-0142",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Afasia",
+    "dato_factual_objetivo": "Los estándares de práctica de CASLPO (2015, Estándares H.3-H.11) exigen evaluar los trastornos cognitivo-comunicativos adquiridos en todos los niveles de la CIF (deficiencia, actividad, participación y factores contextuales), muestreando distintos interlocutores, horarios y entornos reales, e integrando entrenamiento al interlocutor habitual y aprendizaje sin errores.",
+    "alerta_seguridad": "Diferir las pruebas estandarizadas extensas cuando el dolor, la fatiga severa o la descompensación emocional comprometan la validez de la exploración; el autorreporte de normalidad no descarta déficit por frecuente anosognosia.",
+    "localizador_pdf": "CASLPO ACCD Practice Standards (2015) · Secc. H.2-H.10, pp. 18-26"
+  },
+  {
+    "claim_id": "CLM-M-00565",
+    "doc_id": "DOC-0143",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Afasia",
+    "dato_factual_objetivo": "Según la síntesis ERABI y las recomendaciones INCOG (Faltynek et al., 2020), durante la amnesia postraumática (PTA, monitorizada con GOAT u O-Log) la intervención debe limitarse a reorientación diaria, entorno estructurado sin distracciones y educación familiar; tras resolver la PTA, son intervenciones de primera línea el Goal Management Training (GMT), las ayudas externas electrónicas con recordatorios y el entrenamiento conjunto con el interlocutor (ej. TBI Express).",
+    "alerta_seguridad": "La escala MoCA tiene alta carga lingüística y no es adecuada en pacientes con afasia significativa; ningún fármaco cuenta con respaldo consistente para disfunción ejecutiva post-TCE y toda prescripción (metilfenidato, donepezilo, rivastigmina) compete exclusivamente al médico.",
+    "localizador_pdf": "ERABI Clinical Guidebook Cap. 2 (2020) · pp. 10, 13-14, 18, 25, 28, 38"
+  },
+  {
+    "claim_id": "CLM-M-00566",
+    "doc_id": "DOC-0144",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Disartria",
+    "dato_factual_objetivo": "En adultos con disartria tras traumatismo craneoencefálico (TCE), la revisión de alcance de Gandhi et al. (2020, 17 estudios) muestra predominio de disartrias mixtas (>30 %, especialmente espástico-atáxica y espástico-flácida) e incompetencia velofaríngea; las intervenciones conductuales (LSVT, control externo de velocidad con metrónomo/tablero), instrumentales (biorretroalimentación EMG, EPG, CPAP), protésicas (prótesis de elevación palatina PLP) y de CAA (suplemento alfabético) mejoran la inteligibilidad y reducen la hipernasalidad.",
+    "alerta_seguridad": "El 65 % de los pacientes con TCE moderado-grave presentan déficits cognitivos (memoria, velocidad de procesamiento y atención) que exigen adaptar la complejidad de las tareas, usar claves multimodales y simplificar el manejo de prótesis palatinas.",
+    "localizador_pdf": "Gandhi et al. (2020) · Brain Injury 34(4), pp. 467-469, 475-477"
+  },
+  {
+    "claim_id": "CLM-M-00567",
+    "doc_id": "DOC-0145",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Disartria",
+    "dato_factual_objetivo": "El programa intensivo Be Clear (Park et al., 2016; adaptación de telerehabilitación Whelan et al., 2022) para disartria crónica no progresiva (ictus o TCE, >=6 meses) aplica habla clara (sobrearticulación, incremento de volumen y reducción de velocidad) bajo principios de aprendizaje motor (foco atencional externo en la señal acústica y feedback de conocimiento de resultados claro/no claro) en 1 sesión pre-práctica de 60 min más 16 sesiones de 60 min (4 días/semana, 4 semanas) y 15 min/día de práctica domiciliaria.",
+    "alerta_seguridad": "En pacientes con velocidad de habla basal muy lenta, reducir a la mitad el número de frases funcionales y peticiones de servicio en la primera mitad de la sesión; en modalidad telemática verificar ancho de banda (>=350 kbps), grabación/reproducción de audio y apoyo de cuidador si existe déficit ejecutivo o digital.",
+    "localizador_pdf": "Park et al. (2016) AJSLP 25, pp. 102-103, 108 · Whelan et al. (2022) Brain Sci. 12, 197, pp. 7-9"
+  },
+  {
+    "claim_id": "CLM-M-00568",
+    "doc_id": "DOC-0147",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Afasia",
+    "dato_factual_objetivo": "Las guías INCOG 2.0 (Togher et al., 2023) establecen con evidencia Grado A el entrenamiento del interlocutor (Communication Partner Training: TBI Express, TBI ConneCT), el entrenamiento en estrategias metacognitivas y autoconciencia, la práctica contextualizada en entornos reales medida con Goal Attainment Scaling (GAS), la terapia grupal de comunicación social (GIST, INSIGHT) y la evaluación e intervención en cognición social (percepción emocional, teoría de la mente y empatía, ej. T-ScEmo).",
+    "alerta_seguridad": "No recomendar programas informatizados descontextualizados de cognición social ni ejercicios aislados de entrenamiento cerebral por ausencia de generalización a la vida cotidiana; realizar cribado rutinario de visión (54-74 % de alteraciones visuoperceptivas en DCA) y audición antes de evaluar.",
+    "localizador_pdf": "INCOG 2.0 Part IV (2023) · Tabla 2 y Algoritmo Fig. 1, pp. 69-76"
+  },
+  {
+    "claim_id": "CLM-M-00569",
+    "doc_id": "DOC-0147",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Afasia",
+    "dato_factual_objetivo": "Conforme a INCOG 2.0 (Recomendaciones #6 y #8), las personas con discapacidad comunicativa grave tras TCE deben ser evaluadas de forma continua para Sistemas Aumentativos y Alternativos de Comunicación (CAA de baja o alta tecnología) con formación paralela a sus interlocutores habituales, y la telerehabilitación es una modalidad eficaz, viable y aceptable (Grado B) equivalente a la presencial para el entrenamiento del interlocutor.",
+    "alerta_seguridad": "Seleccionar el sistema de CAA considerando potencial motor del habla, alfabetización, acceso físico, sedestación, agudeza visual y capacidad visuoperceptiva; actualizar el entrenamiento del entorno conforme cambian las necesidades.",
+    "localizador_pdf": "INCOG 2.0 Part IV (2023) · pp. 74-75"
+  },
+  {
+    "claim_id": "CLM-M-00570",
+    "doc_id": "DOC-0148",
+    "patologia": "Enfermedad de Parkinson",
+    "dominio_clinico": "Afasia",
+    "dato_factual_objetivo": "La guía de Trastornos Cognitivo-Comunicativos del RCSLT (2026) documenta que en la Enfermedad de Parkinson hasta el 60 % de los pacientes refieren lentitud para generar contenido conversacional, el 57 % dificultad para incorporarse a conversaciones, el 50 % pérdida del hilo temático y el 42 % dificultad para recordar lo dicho por el interlocutor (Swales et al., 2021; Schalling et al., 2017).",
+    "alerta_seguridad": "En enfermedades neurodegenerativas progresivas como el Parkinson, priorizar el cribado de alteraciones cognitivo-comunicativas y el entrenamiento de familiares y cuidadores en estrategias de apoyo conversacional.",
+    "localizador_pdf": "RCSLT Cognitive Communication Disorders Guidance (2026) · pp. 14, 52-53"
+  },
+  {
+    "claim_id": "CLM-M-00571",
+    "doc_id": "DOC-0148",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Afasia",
+    "dato_factual_objetivo": "Para evaluar trastornos cognitivo-comunicativos en adultos tras DCA, el RCSLT (2026) recomienda combinar análisis del discurso (protocolo TBIBank) y pruebas funcionales como FAVRES, Protocolo Montreal de Evaluación de la Comunicación (MEC) y TASIT con medidas de participación y calidad de vida (LCQ, Escalas de Kagan adaptadas MPC/MSC, CPIB, SPRS-2, QOLIBRI) y escalas de autoconciencia (AQ, PCRS, SADI).",
+    "alerta_seguridad": "En pacientes con daño prefrontal puede darse la 'paradoja del lóbulo frontal' (buen rendimiento en entrevista estructurada pero fracaso ejecutivo en la vida real); contrastar siempre con observación ecológica e informes de allegados antes de valorar capacidad de decisión.",
+    "localizador_pdf": "RCSLT CCD Guidance (2026) · pp. 27, 30-33"
+  },
+  {
+    "claim_id": "CLM-M-00572",
+    "doc_id": "DOC-0149",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Disfagia Neurogénica",
+    "dato_factual_objetivo": "La guía de Daño Cerebral Adquirido del RCSLT (2026) señala que la severidad médica inicial (Glasgow Coma Scale: leve 13-15, moderado 9-12, grave <=8) no siempre predice el impacto funcional a largo plazo, y establece que la rehabilitación de la deglución (EDS) tras DCA debe integrar evaluación instrumental (FEES/VFSS), manejo de traqueostomía/decannulación, higiene oral, ajustes posturales y revisión periódica ante cambios evolutivos.",
+    "alerta_seguridad": "Cuando se plantee alimentación oral con riesgo asumido (EDAR) o decisiones sobre nutrición alternativa en DCA grave, coordinar evaluación multidisciplinar de capacidad de toma de decisiones y preferencias del paciente.",
+    "localizador_pdf": "RCSLT Brain Injury Guidance (2026) · pp. 5-6, 40, 44-45"
+  },
+  {
+    "claim_id": "CLM-M-00573",
+    "doc_id": "DOC-0150",
+    "patologia": "Daño Cerebral Adquirido",
+    "dominio_clinico": "Afasia",
+    "dato_factual_objetivo": "El mapa clínico CCEAS-MAP v1.2 (MacDonald & Shumway, 2023) establece que tras un TCE leve o conmoción (mTBI) no deben realizarse baterías cognitivas exhaustivas durante los primeros 30 días (fuerte evidencia en contra), situando el inicio óptimo de la intervención logopédica contextualizada entre los 15 y 90 días cuando persisten síntomas posconmocionales (PCS).",
+    "alerta_seguridad": "Evitar prolongar la terapia sin mejoría funcional objetivable y desaconsejar la orientación sistemática a la realidad en estados confusionales o amnesia postraumática (PTA), priorizando apoyos externos y comunicación breve.",
+    "localizador_pdf": "CCEAS-MAP v1.2 (2023) · Secc. 5.22 y Secc. 6.6-6.30, pp. 18-22"
+  },
+  {
+    "claim_id": "CLM-M-00574",
+    "doc_id": "DOC-0151",
+    "patologia": "Ataxia Hereditaria",
+    "dominio_clinico": "General",
+    "dato_factual_objetivo": "La revisión sistemática con evaluación GRADE de Guimarães et al. (2027) identifica 40 ataxias genéticas tratables (85 % neurometabólicas), confirmando certeza GRADE Moderada a corto plazo en Ataxia de Friedreich para omaveloxolona (150 mg/día; mFARS -2,40 puntos a 48 semanas, p = 0,014) y estimulación transcraneal por corriente directa cerebelosa anódica (ctDCS 3,3 mA, 20 min/día, 5 días; SARA -1,5 puntos, p = 0,0002), y en Niemann-Pick tipo C para N-acetil-L-leucina.",
+    "alerta_seguridad": "La evidencia moderada de ctDCS en Friedreich procede de un protocolo corto de 5 sesiones (Naeije et al., 2023) cuya durabilidad a largo plazo es incierta; restringir su aplicación a unidades especializadas o investigación y derivar a neurogenética ante deterioro rápido tras infecciones, trauma o ayuno para descartar ataxias metabólicas tratables.",
+    "localizador_pdf": "Guimarães et al. (2027) · The Cerebellum 26:2, Tabla 1 y pp. 16-20"
+  },
+  {
+    "claim_id": "CLM-M-00575",
+    "doc_id": "DOC-0151",
+    "patologia": "Ataxia Hereditaria",
+    "dominio_clinico": "General",
+    "dato_factual_objetivo": "Conforme a la síntesis GRADE de Guimarães et al. (2027), en Ataxia Espinocerebelosa tipo 3 (SCA3) el troriluzole cuenta con evidencia de certeza Baja (el ensayo fase 3 no alcanzó el objetivo primario global en f-SARA, mostrando solo beneficio exploratorio post-hoc en SCACOMS, p = 0,003), mientras que en Ataxia Episódica tipo 2 (EA2) la 4-aminopiridina, fampridina y acetazolamida muestran certeza Baja y en SCA27B (FGF14) la 4-aminopiridina presenta evidencia observacional de certeza Muy Baja.",
+    "alerta_seguridad": "Toda prescripción farmacológica (omaveloxolona, 4-aminopiridina, acetazolamida, vitamina E en AVED, ácido quenodesoxicólico en CTX o CoQ10) compete exclusivamente al neurólogo; el logopeda debe documentar cambios en disartria y deglución como biomarcadores funcionales de respuesta.",
+    "localizador_pdf": "Guimarães et al. (2027) · The Cerebellum 26:2, Tablas 2-3 y pp. 16-19"
   }
 ]
