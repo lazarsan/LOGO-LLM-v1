@@ -410,5 +410,71 @@
     "archivo_pdf": "Whelan_2022_Tele_Be_Clear_Dysarthria.pdf",
     "tier": "Tier_3",
     "patologias": ["Daño Cerebral Adquirido"]
+  },
+    "DOC-0147": {
+    "titulo": "INCOG 2.0 Guidelines for Cognitive Rehabilitation Following Traumatic Brain Injury, Part IV: Cognitive-Communication and Social Cognition Disorders",
+    "autores": "Togher, L., Douglas, J., Turkstra, L. S., Welch-West, P., Janzen, S., Harnett, A., Kennedy, M., Kua, A., Patsakos, E., Ponsford, J., Teasell, R., Bayley, M. T., & Wiseman-Hakes, C.",
+    "anio": 2023,
+    "revista_o_entidad": "The Journal of Head Trauma Rehabilitation, 38(1), 65-82",
+    "doi": "10.1097/HTR.0000000000000835",
+    "url": "https://doi.org",
+    "archivo_pdf": "INCOG_2_0_Part_IV_Cognitive_Communication_2023.pdf",
+    "tier": "Tier_1",
+    "patologias": ["Daño Cerebral Adquirido"]
+  },
+  "DOC-0148": {
+    "titulo": "Cognitive Communication Disorders Guidance",
+    "autores": "Grobler, S., Desai, A., Gormley, C., Davies, H., Maclean, H., Dallas, J., Taranto, J., Reeder, K., Moriarty, P., Taylor-Goh, S., & Lack, V.",
+    "anio": 2026,
+    "revista_o_entidad": "Royal College of Speech and Language Therapists (RCSLT)",
+    "doi": "",
+    "url": "https://rcslt.org",
+    "archivo_pdf": "RCSLT_Cognitive_Communication_Disorders_Guidance_2026.pdf",
+    "tier": "Tier_1",
+    "patologias": ["Daño Cerebral Adquirido", "Enfermedad de Parkinson"]
+  },
+  "DOC-0149": {
+    "titulo": "Brain Injury Guidance",
+    "autores": "Desai, A., Songhurst, A., Henson, A., Moss, A., Glisson, E., Sinnott, E. L., Roxburgh, G., Britton, H., Davies, H., Edwards, L., Behn, N., Davies, S., & Mayer, V.",
+    "anio": 2026,
+    "revista_o_entidad": "Royal College of Speech and Language Therapists (RCSLT)",
+    "doi": "",
+    "url": "https://rcslt.org",
+    "archivo_pdf": "RCSLT_Brain_Injury_Guidance_2026.pdf",
+    "tier": "Tier_1",
+    "patologias": ["Daño Cerebral Adquirido"]
+  },
+  "DOC-0150": {
+    "titulo": "Cognitive-Communication Evidence Application for Speech-Language Pathologists/Therapists: Map of Clinical Recommendations for Adults with Acquired Brain Injuries (CCEAS-MAP 1.2: ADULT ABI)",
+    "autores": "MacDonald, S., & Shumway, E.",
+    "anio": 2023,
+    "revista_o_entidad": "Brain and Communication / International Journal of Language & Communication Disorders",
+    "doi": "10.1111/1460-6984.12817",
+    "url": "https://doi.org",
+    "archivo_pdf": "CCEAS_MAP_v1_2_Adult_ABI_2023.pdf",
+    "tier": "Tier_2",
+    "patologias": ["Daño Cerebral Adquirido"]
+  },
+  "DOC-0151": {
+    "titulo": "Treatable Genetically Determined Ataxias: A Systematic Review with GRADE Assessment",
+    "autores": "Guimarães, T. G., Urbano, J. C. C., Lima, P. L. G. S. B., Ribeiro, R. M., Freua, F., Parmera, J. B., Nóbrega, P. R., & Kok, F.",
+    "anio": 2027,
+    "revista_o_entidad": "The Cerebellum, 26, 2",
+    "doi": "10.1007/s12311-026-02138-4",
+    "url": "https://doi.org",
+    "archivo_pdf": "Guimaraes_2027_Treatable_Genetic_Ataxias_GRADE.pdf",
+    "tier": "Tier_2",
+    "patologias": ["Ataxia Hereditaria"]
+  },
+  "DOC-0152": {
+    "titulo": "Introducing the model of cognitive-communication competence: A model to guide evidence-based communication interventions after brain injury",
+    "autores": "MacDonald, S.",
+    "anio": 2017,
+    "revista_o_entidad": "Brain Injury, 31(13-14), 1760-1780",
+    "doi": "10.1080/02699052.2017.1379613",
+    "url": "https://doi.org",
+    "archivo_pdf": "MacDonald_2017_Model_Cognitive_Communication_Competence.pdf",
+    "tier": "Tier_3",
+    "patologias": ["Daño Cerebral Adquirido"]
   }
 }
