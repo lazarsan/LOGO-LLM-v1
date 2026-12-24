@@ -404,5 +404,97 @@
     "nivel_evidencia": "GRADE Muy Bajo",
     "limitaciones": "Muestras pequeñas, sin grupo control, riesgo de sesgo",
     "contenido_chunk": "La revisión sugiere que, debido a la baja calidad de la evidencia, no se pueden hacer recomendaciones firmes sobre el tratamiento de la disartria en ataxias hereditarias. Se necesita más investigación con diseños robustos y medidas de resultado validadas para mejorar la práctica clínica."
+  },
+  {
+      {
+    "id_estudio": "NICE-NG252-2025",
+    "doc_id": "DOC-0140",
+    "patologia": "Daño Cerebral Adquirido",
+    "trastorno": "Disartria / Afasia / Disfagia",
+    "tipo_estudio": "Guía de Práctica Clínica Nacional (NICE)",
+    "intervencion": "Rehabilitación neurológica holística, comunicación/CAA, voice banking, manejo de fatiga y deglución en trastornos neurológicos crónicos y DCA",
+    "poblacion_n": "Niños, jóvenes y adultos con trastornos neurológicos crónicos y DCA (excluye ictus adulto agudo)",
+    "hallazgos_principales": "Recomienda cribado y evaluación urgente logopédica, CAA, entrenamiento a familiares, derivación temprana a voice banking, manejo de fatiga mediante pacing, maniobras y ejercicios deglutorios (supraglótica, esfuerzo, Shaker, Masako, EMST), nutrición enteral solo como último recurso y restricción de tDCS/TMS a investigación.",
+    "nivel_evidencia": "Moderada-Alta (Consenso multidisciplinar y revisiones sistemáticas NICE)",
+    "riesgo_sesgo_calidad": "Bajo riesgo de sesgo (Metodología NICE 2025)",
+    "status_aplicabilidad": "valid_clinical_guideline"
+  },
+  {
+    "id_estudio": "ASHA-CPG-ABI-2022",
+    "doc_id": "DOC-0141",
+    "patologia": "Daño Cerebral Adquirido",
+    "trastorno": "Afasia / Trastorno Cognitivo-Comunicativo",
+    "tipo_estudio": "Guía de Práctica Clínica GRADE con Metaanálisis (112 estudios)",
+    "intervencion": "Rehabilitación cognitivo-comunicativa restauradora, compensatoria (estrategias metacognitivas, GMT, ayudas externas), contextualizada, grupal y telepráctica",
+    "poblacion_n": "3.072 adultos con DCA traumático y no traumático (112 estudios entre 1980 y 2020)",
+    "hallazgos_principales": "Mejora significativa en función (SMD 0,38; IC95% 0,22-0,54), autoconciencia (SMD 0,24) y retorno laboral (RR 1,17), con mayores efectos en entrenamiento de estrategias metacognitivas (SMD 0,58), intervenciones contextualizadas (SMD 0,48) y entrenamiento conjunto con el interlocutor (JOINT, SMD 0,78). Equivalencia entre telepráctica y presencial.",
+    "nivel_evidencia": "Baja a Moderada (Marco GRADE oficial ASHA)",
+    "riesgo_sesgo_calidad": "Algunas preocupaciones (Heterogeneidad y falta de enmascaramiento en ensayos conductuales)",
+    "status_aplicabilidad": "valid_clinical_guideline"
+  },
+  {
+    "id_estudio": "CASLPO-ACCD-2015",
+    "doc_id": "DOC-0142",
+    "patologia": "Daño Cerebral Adquirido",
+    "trastorno": "Afasia / Trastorno Cognitivo-Comunicativo",
+    "tipo_estudio": "Estándares de Práctica Clínica y Guías Profesionales",
+    "intervencion": "Cribado, evaluación ecológica multi-contexto (CIF), estrategias compensatorias, aprendizaje sin errores y entrenamiento a interlocutores",
+    "poblacion_n": "Pacientes con trastornos cognitivo-comunicativos adquiridos tras DCA no progresivo",
+    "hallazgos_principales": "Establece estándares obligatorios de muestreo en entornos reales, control de fatiga/dolor durante la evaluación, verificación de anosognosia, entrenamiento de interlocutores y criterios de inicio y alta terapéutica.",
+    "nivel_evidencia": "Consenso regulatorio y revisión de literatura (Estándares CASLPO)",
+    "riesgo_sesgo_calidad": "Bajo riesgo de sesgo (Estándar colegial auditado)",
+    "status_aplicabilidad": "valid_clinical_guideline"
+  },
+  {
+    "id_estudio": "ERABI-COG-2020",
+    "doc_id": "DOC-0143",
+    "patologia": "Daño Cerebral Adquirido",
+    "trastorno": "Afasia / Trastorno Cognitivo-Comunicativo",
+    "tipo_estudio": "Síntesis Basada en la Evidencia y Algoritmos Clínicos INCOG",
+    "intervencion": "Manejo en amnesia postraumática (PTA), Goal Management Training (GMT), ayudas electrónicas externas, entrenamiento de interlocutores y terapia grupal",
+    "poblacion_n": "Adultos con DCA moderado a grave (síntesis ERABI / INESSS-ONF / INCOG)",
+    "hallazgos_principales": "Respalda el uso de GMT (recomendación nivel A INCOG), agendas electrónicas con alertas, entrenamiento conjunto con interlocutores (TBI Express) y terapias grupales (T-ScEmo); desaconseja pruebas cognitivas complejas durante la PTA y confirma ausencia de respaldo farmacológico para función ejecutiva.",
+    "nivel_evidencia": "Moderada-Alta (Síntesis sistemática ERABI e INCOG)",
+    "riesgo_sesgo_calidad": "Bajo riesgo de sesgo (Síntesis metodológica estructurada)",
+    "status_aplicabilidad": "valid_clinical_guideline"
+  },
+  {
+    "id_estudio": "GANDHI-2020-TBI-DYS",
+    "doc_id": "DOC-0144",
+    "patologia": "Daño Cerebral Adquirido",
+    "trastorno": "Disartria",
+    "tipo_estudio": "Revisión de Alcance (Scoping Review · 17 estudios)",
+    "intervencion": "Intervenciones conductuales (LSVT, control de velocidad), instrumentales (EMG, EPG, CPAP), protésicas (PLP) y CAA (suplemento alfabético) en disartria post-TCE",
+    "poblacion_n": "Adultos con disartria secundaria a traumatismo craneoencefálico (16 diseños de caso único SCED y 1 cohorte)",
+    "hallazgos_principales": "Las intervenciones conductuales (calidad SCED media 8/10) e instrumentales (7/10) mejoran la inteligibilidad y la competencia velofaríngea, y el suplemento alfabético reduce la velocidad un 44,9 % mejorando un 32 % la inteligibilidad; destaca la alta comorbilidad cognitiva (65 %) que obliga a adaptar las tareas.",
+    "nivel_evidencia": "Baja-Moderada (Predominio de diseños experimentales de caso único SCED, media 6,8/10)",
+    "riesgo_sesgo_calidad": "Algunas preocupaciones (Ausencia de ECA y cegamiento; calidad SCED moderada)",
+    "status_aplicabilidad": "valid_with_limitations"
+  },
+  {
+    "id_estudio": "PARK-2016-BECLEAR",
+    "doc_id": "DOC-0145",
+    "patologia": "Daño Cerebral Adquirido",
+    "trastorno": "Disartria",
+    "tipo_estudio": "Estudio Piloto Fase II de Medidas Repetidas",
+    "intervencion": "Programa intensivo Be Clear (habla clara, sobrearticulación, foco atencional externo y feedback KR: 16 sesiones de 1 h en 4 semanas + práctica domiciliaria)",
+    "poblacion_n": "8 adultos con disartria crónica no progresiva (6 TCE, 2 ictus; >=10 meses post-lesión)",
+    "hallazgos_principales": "Adherencia del 100 %; incremento significativo en inteligibilidad de frases (p = 0,017, mantenido a 1-3 meses p = 0,012), mejora clínicamente significativa en palabras (+5,81 %), reducción de velocidad (WPM) y mejoría percibida por interlocutores (p = 0,023).",
+    "nivel_evidencia": "Baja (Estudio piloto Fase II sin grupo control, N = 8)",
+    "riesgo_sesgo_calidad": "Algunas preocupaciones (Muestra pequeña y ausencia de grupo control)",
+    "status_aplicabilidad": "pilot_protocol_with_limitations"
+  },
+  {
+    "id_estudio": "WHELAN-2022-TELE-BECLEAR",
+    "doc_id": "DOC-0146",
+    "patologia": "Daño Cerebral Adquirido",
+    "trastorno": "Disartria",
+    "tipo_estudio": "Estudio Prospectivo de Viabilidad en Telerehabilitación",
+    "intervencion": "Adaptación telemática del programa Be Clear (16 sesiones de 1 h online en 4 semanas + práctica domiciliaria) en disartria no progresiva",
+    "poblacion_n": "15 adultos con disartria crónica tras DCA (8 TCE, 4 ictus, 1 MAV, 1 encefalitis, 1 hipoxia; >=10 meses)",
+    "hallazgos_principales": "Alta viabilidad y satisfacción (>90 %) usando plataforma con audio store-and-forward (Coviu); tamaños del efecto grandes (d >= 0,8) en FDA-2, efectividad comunicativa (CETI-M), participación (CPIB) e impacto psicosocial (DIP) mantenidos a 12 semanas.",
+    "nivel_evidencia": "Baja (Cohorte única de viabilidad sin grupo control, N = 15)",
+    "riesgo_sesgo_calidad": "Algunas preocupaciones (Sin grupo control y cambios de plataforma técnica durante el estudio)",
+    "status_aplicabilidad": "pilot_protocol_with_limitations"
   }
 ]
