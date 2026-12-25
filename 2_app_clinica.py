@@ -1468,7 +1468,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 else:
                     st.info(f"**🧬 Perfil Fenotípico SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})** — *{coinc_txt}*\n\n{f_atx['alerta']}")
 
-                        pop_cie.markdown("[Navegador OMS CIE-11](https://who.int)")
+                    pop_cie.markdown("[Navegador OMS CIE-11](https://who.int)")
 
             st.markdown(f"""
             <div class="copilot-card" style="padding: 0.85rem 1.2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
