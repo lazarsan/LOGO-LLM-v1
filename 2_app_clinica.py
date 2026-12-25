@@ -711,7 +711,6 @@ def cargar_capa_rs() -> list:
             return json.load(f)
     return []
 
-
 def detectar_subtipo_consulta(texto: str) -> str:
     t = normalizar_nombre(texto)
     if "friedreich" in t or "frda" in t:
@@ -732,6 +731,137 @@ def evaluar_semaforo(sesgo: str, certeza: str) -> tuple[str, str, str]:
     if "bajo" in s and ("alta" in c or "moderada" in c):
         return "🟢", "Bajo riesgo de sesgo / Certeza moderada-alta", "#DCFCE7"
     return "🟡", "Precaución / Evidencia intermedia (Algunas preocupaciones / Piloto)", "#FEF3C7"
+
+@st.cache_data(show_spinner=False)
+def cargar_fenotipos_parkinson() -> dict:
+    """Carga el mapa fenotípico SNOMED CT de 70 variantes de Parkinson y parkinsonismos."""
+    if os.path.exists("fenotipos_parkinson_snomed.json"):
+        try:
+            with open("fenotipos_parkinson_snomed.json", "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"macrofenotipos": {}, "variantes": []}
+
+@st.cache_data(show_spinner=False)
+def cargar_fenotipos_dca() -> dict:
+    """Carga el mapa fenotípico SNOMED CT de 37 variantes de Daño Cerebral Adquirido."""
+    if os.path.exists("fenotipos_dca_snomed.json"):
+        try:
+            with open("fenotipos_dca_snomed.json", "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"macrofenotipos": {}, "variantes": []}
+
+def _formatear_fenotipos_detectados(detectados: dict, macro: dict) -> list[dict]:
+    resultado = []
+    for fen_id, coincidencias in detectados.items():
+        if fen_id in macro:
+            info = macro[fen_id]
+            resultado.append({
+                "fen_id": fen_id,
+                "nombre": info.get("nombre", fen_id),
+                "ambito": info.get("ambito_logo_pilot", ""),
+                "perfil": info.get("perfil_logopedico", ""),
+                "alerta": info.get("alerta_seguridad_y_caa", ""),
+                "coincidencias": list(dict.fromkeys(coincidencias)),
+            })
+    return resultado
+
+def detectar_fenotipo_parkinson(texto_clinico: str) -> list[dict]:
+    """Detecta variantes de Enfermedad de Parkinson y parkinsonismos (EP-FEN-01 a EP-FEN-06)."""
+    datos = cargar_fenotipos_parkinson()
+    macro = datos.get("macrofenotipos", {})
+    variantes = datos.get("variantes", [])
+    if not macro or not texto_clinico:
+        return []
+
+    t_norm = normalizar_nombre(texto_clinico)
+    detectados = {}
+
+    alias_ep = [
+        (r"\b(psp|paralisis supranuclear progresiva)\b", "EP-FEN-03", "Parálisis supranuclear progresiva (PSP)"),
+        (r"\b(cbs|cbd|sindrome corticobasal|degeneracion corticobasal)\b", "EP-FEN-03", "Síndrome corticobasal (CBS)"),
+        (r"\b(msa|msa-p|msa p|atrofia multisistemica|degeneracion estriatonigrica|shy drager)\b", "EP-FEN-03", "Atrofia multisistémica / Degeneración estriatonígrica (MSA)"),
+        (r"\b(ftdp-17|ftdp 17|demencia frontotemporal con parkinsonismo|tauopatia)\b", "EP-FEN-03", "Demencia frontotemporal con parkinsonismo (FTDP-17)"),
+        (r"\b(sindrome de perry|perry syndrome)\b", "EP-FEN-03", "Síndrome de Perry (hipoventilación central)"),
+        (r"\b(parkinsonismo atipico|atypical parkinsonism)\b", "EP-FEN-03", "Parkinsonismo atípico"),
+        (r"\b(ela|esclerosis lateral amiotrofica|guam|kii)\b", "EP-FEN-04", "Complejo ELA-Parkinsonismo (motoneurona + parkinsonismo)"),
+        (r"\b(distonia parkinsonismo|dyt12|dyt3|lubag|rapido inicio)\b", "EP-FEN-04", "Fenotipo distónico-parkinsoniano"),
+        (r"\b(parkinsonismo vascular|vascular parkinsonism)\b", "EP-FEN-05", "Parkinsonismo vascular (puente DCA)"),
+        (r"\b(neuroleptico|neurolepticos|antidopaminergico|farmacologico|inducido por farmacos|mptp|manganeso|monoxido de carbono)\b", "EP-FEN-05", "Parkinsonismo secundario farmacológico o tóxico"),
+        (r"\b(parkinsonismo postraumatico|postencephalitic|postencefalitico)\b", "EP-FEN-05", "Parkinsonismo secundario postraumático o infeccioso"),
+        (r"\b(parkinsonismo funcional|functional parkinsonism|disociativo|psicogeno)\b", "EP-FEN-06", "Trastorno neurológico funcional / parkinsonismo funcional"),
+        (r"\b(kufor rakeb|atp13a2|parkinsonismo infantil|necrosis estriatal)\b", "EP-FEN-06", "Síndrome parkinsoniano juvenil/infantil complejo"),
+        (r"\b(on off|on-off|fase off|periodos off|fluctuaciones motoras|hipotension ortostatica|psicosis)\b", "EP-FEN-02", "Fluctuaciones motoras ON/OFF o complicaciones no motoras EP"),
+    ]
+    for patron, fen_id, etiqueta in alias_ep:
+        if re.search(patron, t_norm):
+            detectados.setdefault(fen_id, []).append(etiqueta)
+
+    for v in variantes:
+        fen_id = v.get("macrofenotipo_id", "")
+        term_base = re.sub(r"\s*\((disorder|finding)\)\s*$", "", v.get("termino_snomed_en", ""), flags=re.IGNORECASE).strip()
+        term_norm = normalizar_nombre(term_base)
+        if len(term_norm) >= 16 and term_norm not in {"parkinsons disease", "secondary parkinsonism", "atypical parkinsonism"}:
+            if term_norm in t_norm:
+                detectados.setdefault(fen_id, []).append(term_base)
+
+    if not detectados and ("parkinson" in t_norm) and "EP-FEN-01" in macro:
+        detectados["EP-FEN-01"] = ["Enfermedad de Parkinson idiopática / clásica"]
+
+    return _formatear_fenotipos_detectados(detectados, macro)
+
+def detectar_fenotipo_dca(texto_clinico: str) -> list[dict]:
+    """Detecta variantes de Daño Cerebral Adquirido (DCA-FEN-01 a DCA-FEN-07)."""
+    datos = cargar_fenotipos_dca()
+    macro = datos.get("macrofenotipos", {})
+    variantes = datos.get("variantes", [])
+    if not macro or not texto_clinico:
+        return []
+
+    t_norm = normalizar_nombre(texto_clinico)
+    detectados = {}
+
+    alias_dca = [
+        (r"\b(conmocion|concussion|mtbi|tce leve|traumatismo craneoencefalico leve|posconmocional|postconcussion)\b", "DCA-FEN-02", "TCE leve / Conmoción cerebral (mTBI)"),
+        (r"\b(lesion axonal difusa|diffuse axonal|contusion cerebral|hematoma subdural|hematoma epidural|hemorragia subaracnoidea traumatica|tce grave|tce moderado|amnesia postraumatica|pta)\b", "DCA-FEN-03", "TCE moderado-grave (focal, difuso o hemorragia traumática)"),
+        (r"\b(anoxica|anoxia|hipoxica|hipoxia|encefalopatia anoxica|encefalopatia hipoxica|parada cardiorrespiratoria)\b", "DCA-FEN-04", "DCA hipóxico-isquémico / encefalopatía anóxica"),
+        (r"\b(secuelas de infarto|secuelas de hemorragia|ictus cronico|fase cronica|mas de 6 meses)\b", "DCA-FEN-05", "Secuelas vasculares crónicas (>6 meses)"),
+        (r"\b(infarto cerebral|ictus isquemico|ictus hemorragico|hemorragia intracerebral|hemorragia subaracnoidea|infarto lacunar|infarto de tronco|infarto cerebeloso|infarto silente|ictus|acv)\b", "DCA-FEN-01", "DCA vascular isquémico o hemorrágico (Ictus)"),
+        (r"\b(dano cerebral congenito|congenital brain damage|usp18|hmg coa|pseudo torch)\b", "DCA-FEN-07", "Daño cerebral congénito / metabolopatía infantil (exclusión DCA)"),
+    ]
+    for patron, fen_id, etiqueta in alias_dca:
+        if re.search(patron, t_norm):
+            detectados.setdefault(fen_id, []).append(etiqueta)
+
+    for v in variantes:
+        fen_id = v.get("macrofenotipo_id", "")
+        term_base = re.sub(r"\s*\((disorder|finding)\)\s*$", "", v.get("termino_snomed_en", ""), flags=re.IGNORECASE).strip()
+        term_norm = normalizar_nombre(term_base)
+        if len(term_norm) >= 16 and term_norm not in {"cerebrovascular accident", "traumatic brain injury", "cerebral infarction"}:
+            if term_norm in t_norm:
+                detectados.setdefault(fen_id, []).append(term_base)
+
+    if not detectados and re.search(r"\b(tce|traumatismo craneoencefalico)\b", t_norm) and "DCA-FEN-03" in macro:
+        detectados["DCA-FEN-03"] = ["Traumatismo craneoencefálico (TCE)"]
+    elif not detectados and ("dano cerebral adquirido" in t_norm or "dca" in t_norm) and "DCA-FEN-01" in macro:
+        detectados["DCA-FEN-01"] = ["Daño cerebral adquirido (vía vascular/general)"]
+
+    return _formatear_fenotipos_detectados(detectados, macro)
+
+def detectar_fenotipos_snomed(pat_val: str, texto_clinico: str) -> list[dict]:
+    """Orquestador unificado para Ataxias, Parkinsonismos y DCA."""
+    texto_full = f"{pat_val} {texto_clinico}"
+    p_norm = normalizar_nombre(pat_val)
+    if "ataxia" in p_norm:
+        return detectar_fenotipo_ataxia(texto_full)
+    if "parkinson" in p_norm:
+        return detectar_fenotipo_parkinson(texto_full)
+    if "dano cerebral" in p_norm or "dca" in p_norm:
+        return detectar_fenotipo_dca(texto_full)
+    return []
 
 def recuperar_evidencia_rs(patologia: str, trastorno: str, notas_clinicas: str = "") -> str:
     registros_rs = cargar_capa_rs()
@@ -1234,7 +1364,7 @@ if vista_activa == "🩺 Consulta Clínica":
         contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
         contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias[:12000])
 
-        fenotipos_ataxia_det = detectar_fenotipo_ataxia(f"{pat_sel} {notas_limpias}")
+        fenotipos_ataxia_det = detectar_fenotipos_snomed(pat_sel, notas_limpias)
         bloque_fenotipo_prompt = ""
         if fenotipos_ataxia_det:
             lineas_fen = [
@@ -1326,14 +1456,19 @@ if vista_activa == "🩺 Consulta Clínica":
                 "- **8B11 / 8B20:** DCA vascular (Ictus).\n"
                 "- **NA07:** DCA traumático (TCE)."
             )
+            ALERTAS_CRITICAS_FEN = {
+                "FEN-04", "FEN-05", "FEN-06",
+                "EP-FEN-03", "EP-FEN-04", "EP-FEN-06",
+                "DCA-FEN-02", "DCA-FEN-07",
+            }
             for f_atx in st.session_state.get("fenotipos_ataxia_det", []):
                 coinc_txt = ", ".join(f_atx["coincidencias"])
-                if f_atx["fen_id"] in ("FEN-04", "FEN-05", "FEN-06"):
+                if f_atx["fen_id"] in ALERTAS_CRITICAS_FEN:
                     st.warning(f"**🧬 Alerta Fenotípica SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})** — *{coinc_txt}*\n\n{f_atx['alerta']}")
                 else:
-                    st.info(f"**🧬 Perfil Fenotípico SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})** — *{coinc_txt}*\n\n{f_atx['alerta']}")   
-            
-            pop_cie.markdown("[Navegador OMS CIE-11](https://who.int)")
+                    st.info(f"**🧬 Perfil Fenotípico SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})** — *{coinc_txt}*\n\n{f_atx['alerta']}")
+
+                        pop_cie.markdown("[Navegador OMS CIE-11](https://who.int)")
 
             st.markdown(f"""
             <div class="copilot-card" style="padding: 0.85rem 1.2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
