@@ -2312,7 +2312,7 @@ elif vista_activa == "🧬 Evidencia Científica":
             id_base = c_id.text_input("Identificador corto (sin espacios):", value="COCHRANE-2014-ATX")
             anio_pub = c_anio.number_input("Año:", min_value=1990, max_value=2030, value=2024, step=1)
 
-            st.caption("🟢 Bajo riesgo / Certeza moderada-alta · 🔵 Precaución / Piloto · 🔴 Alto riesgo / Certeza muy baja")
+            st.caption("🟢 Bajo riesgo / Certeza moderada-alta · 🟡 Precaución / Piloto · 🔴 Alto riesgo / Certeza muy baja")
             procesar_doc = st.button("⚙️ Extraer Metadatos, Estadística y Sesgo", type="primary", use_container_width=True)
 
     if procesar_doc:
