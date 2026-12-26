@@ -1401,7 +1401,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "3. ANTI-SOBREGENERALIZACIÓN DE SUBTIPO: Nunca extrapoles automáticamente dosificaciones intensivas probadas solo en SCA3 hacia Ataxia de Friedreich o fenotipos con fatiga severa/miocardiopatía; adapta la intensidad y exige control de fatiga.\n"
             "4. ESTRUCTURA EN 3 BLOQUES DENTRO DE 'respuesta_dilema_clinico':\n"
             "   - [Bloque 1 · Recomendación Operativa]: Acción terapéutica concreta (frecuencia, intensidad, foco y maniobras) extraída de Capa 1 y Capa 2.\n"
-            "   - [Bloque 2 · Nivel de Certeza y Contexto RS]: Grado de respaldo según las revisiones sistemáticas/guías GRADE (citando datos estadísticos o limitaciones).\n"
+            "   - [Bloque 2 · Grado de Certeza y Evidencia]: Grado de respaldo según las revisiones sistemáticas/guías GRADE (citando datos estadísticos o limitaciones).\n"
             "   - [Bloque 3 · Banderas Rojas y Contraindicaciones]: Criterios de seguridad, control de fatiga y derivaciones.\n"
             "5. ETIQUETADO EPISTÉMICO OBLIGATORIO EN INTERVENCIÓN PROPUESTA: Encabeza CADA elemento de 'estrategias_compensatorias' y 'reactivacion_neuromuscular' con '[Evidencia Guía/Estudio · ID_EXACTO]' cuando exista respaldo directo en Capa 1/2 para esa patología, o con '[Consenso Clínico / Extrapolación Segura]' cuando sea práctica estándar logopédica por ausencia de ensayos específicos.\n"
             "6. CITAS GRANULARES EN EL TEXTO: Incluye siempre el identificador entre corchetes (ej. [ATX-007], [COCHRANE-2014], [CLM-M-00568]) al final de cada regla en 'signos_alerta_seguridad' y en 'diagnostico_diferencial', asegurando correspondencia exacta con 'evidencia_rag'.\n"
@@ -2536,7 +2536,7 @@ elif vista_activa == "🛡️ Auditoría AI Act":
                     "REGLAS: 1) Distingue 'insufficient_rct' (ofrece protocolo seguro declarando certeza baja) de 'contraindicated_or_harmful' (bloquea NMES en Friedreich, tDCS fuera de ensayo o cargas extremas). "
                     "2) Anti-sobregeneralización: no extrapoles dosis intensivas de SCA3 a Friedreich/fatiga severa. "
                     "3) Sin FEES/VFSS previo, no prescribas viscosidades IDDSI. "
-                    "4) Estructura 'respuesta_dilema_clinico' en [Bloque 1 · Recomendación Operativa], [Bloque 2 · Nivel de Certeza y Contexto RS] y [Bloque 3 · Banderas Rojas y Contraindicaciones]."
+                    "4) Estructura 'respuesta_dilema_clinico' en [Bloque 1 · Recomendación Operativa], [Bloque 2 · Grado de Certeza y Evidencia] y [Bloque 3 · Banderas Rojas y Contraindicaciones]."
                 )
 
                 try:
