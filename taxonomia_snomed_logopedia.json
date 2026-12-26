@@ -1,10 +1,15 @@
 {
-  "version": "2.1",
-  "fecha_compilacion": "2026-12-13",
+  "version": "2.2",
+  "fecha_compilacion": "2026-12-26",
   "system": "http://snomed.info",
-  "estado_edicion": "Correspondencias documentadas en referencias web/codelists; verificar vigencia en la edición nacional SNS vigente.",
+  "estado_edicion": "Correspondencias documentadas en referencias web/codelists; verificar vigencia en la edición nacional SNS vigente. Los subtipos sin SCTID verificado mantienen null hasta contraste oficial.",
+  "catalogos_fenotipicos_vinculados": {
+    "Daño Cerebral Adquirido": "fenotipos_dca_snomed.json (37 variantes · DCA-FEN-01 a DCA-FEN-07)",
+    "Enfermedad de Parkinson": "fenotipos_parkinson_snomed.json (70 variantes · EP-FEN-01 a EP-FEN-06)",
+    "Ataxia Hereditaria": "fenotipos_ataxia_snomed.json (125 variantes · FEN-01 a FEN-06)"
+  },
   "patologias_neurologicas": {
-       "Daño Cerebral Adquirido": {
+    "Daño Cerebral Adquirido": {
       "sctid": null,
       "termino_es": "Daño cerebral adquirido (término paraguas; codificar por subtipo)",
       "fsn": null,
@@ -20,10 +25,50 @@
           "termino_es": "Infarto cerebral",
           "fsn": "Cerebral infarction (disorder)"
         },
+        "Ictus isquémico": {
+          "sctid": "422504002",
+          "termino_es": "Ictus isquémico",
+          "fsn": "Ischemic stroke (disorder)"
+        },
+        "Infarto cerebral embólico": {
+          "sctid": "195189003",
+          "termino_es": "Infarto cerebral embólico",
+          "fsn": "Embolic cerebral infarction (disorder)"
+        },
+        "Infarto cerebral trombótico": {
+          "sctid": "195190007",
+          "termino_es": "Infarto cerebral trombótico",
+          "fsn": "Thrombotic cerebral infarction (disorder)"
+        },
+        "Infarto lacunar": {
+          "sctid": "230691006",
+          "termino_es": "Infarto lacunar",
+          "fsn": "Lacunar infarction (disorder)"
+        },
+        "Infarto de tronco encefálico": {
+          "sctid": "95455008",
+          "termino_es": "Infarto de tronco encefálico",
+          "fsn": "Brainstem infarction (disorder)"
+        },
+        "Infarto cerebeloso": {
+          "sctid": "95457000",
+          "termino_es": "Infarto cerebeloso",
+          "fsn": "Cerebellar infarction (disorder)"
+        },
         "Hemorragia intracerebral": {
           "sctid": "274100004",
           "termino_es": "Hemorragia intracerebral",
           "fsn": "Intracerebral hemorrhage (disorder)"
+        },
+        "Hemorragia subaracnoidea no traumática": {
+          "sctid": "21454007",
+          "termino_es": "Hemorragia subaracnoidea",
+          "fsn": "Subarachnoid hemorrhage (disorder)"
+        },
+        "Infarto cerebral silente": {
+          "sctid": null,
+          "termino_es": "Infarto cerebral silente",
+          "fsn": "Silent cerebral infarct (disorder)"
         },
         "Secuelas de infarto cerebral": {
           "sctid": "195243003",
@@ -39,15 +84,79 @@
           "sctid": "127295002",
           "termino_es": "Traumatismo craneoencefálico",
           "fsn": "Traumatic brain injury (disorder)"
+        },
+        "Conmoción cerebral": {
+          "sctid": "110030002",
+          "termino_es": "Conmoción cerebral",
+          "fsn": "Concussion (disorder)"
+        },
+        "TCE leve (mTBI)": {
+          "sctid": "450412007",
+          "termino_es": "Traumatismo craneoencefálico leve",
+          "fsn": "Mild traumatic brain injury (disorder)"
+        },
+        "Síndrome posconmocional (PCS)": {
+          "sctid": "40425004",
+          "termino_es": "Síndrome posconmocional",
+          "fsn": "Postconcussion syndrome (disorder)"
+        },
+        "TCE moderado y grave": {
+          "sctid": null,
+          "termino_es": "Traumatismo craneoencefálico moderado y grave",
+          "fsn": "Moderate and severe traumatic brain injury (disorder)"
+        },
+        "TCE cerrado": {
+          "sctid": "127294003",
+          "termino_es": "Traumatismo craneoencefálico cerrado",
+          "fsn": "Closed traumatic brain injury (disorder)"
+        },
+        "TCE abierto / penetrante": {
+          "sctid": "127296001",
+          "termino_es": "Traumatismo craneoencefálico abierto",
+          "fsn": "Open traumatic brain injury (disorder)"
+        },
+        "Lesión axonal difusa (LAD)": {
+          "sctid": "262696003",
+          "termino_es": "Lesión axonal difusa",
+          "fsn": "Diffuse axonal injury (disorder)"
+        },
+        "Contusión cerebral traumática": {
+          "sctid": "127301007",
+          "termino_es": "Contusión cerebral",
+          "fsn": "Cerebral contusion (disorder)"
+        },
+        "Hematoma / hemorragia subdural traumática": {
+          "sctid": "35486000",
+          "termino_es": "Hemorragia subdural traumática",
+          "fsn": "Traumatic subdural hemorrhage (disorder)"
+        },
+        "Hematoma / hemorragia epidural traumática": {
+          "sctid": "39781003",
+          "termino_es": "Hemorragia epidural traumática",
+          "fsn": "Traumatic epidural hemorrhage (disorder)"
+        },
+        "Hemorragia subaracnoidea traumática": {
+          "sctid": "262705009",
+          "termino_es": "Hemorragia subaracnoidea traumática",
+          "fsn": "Traumatic subarachnoid hemorrhage (disorder)"
+        },
+        "Encefalopatía anóxica": {
+          "sctid": null,
+          "termino_es": "Encefalopatía anóxica",
+          "fsn": "Anoxic encephalopathy (disorder)"
+        },
+        "Lesión cerebral por hipoxia": {
+          "sctid": null,
+          "termino_es": "Lesión cerebral por hipoxia",
+          "fsn": "Injury of brain due to hypoxia (disorder)"
         }
       }
     },
-
     "Enfermedad de Parkinson": {
       "sctid": "49049000",
       "termino_en": "Parkinson's disease",
       "termino_es": "Enfermedad de Parkinson",
-      "nota": "Distinguir síndrome parkinsoniano (32798002) y parkinsonismo atípico (722964001) de EP confirmada.",
+      "nota": "Distinguir síndrome parkinsoniano (32798002), parkinsonismo atípico (722964001) y parkinsonismos secundarios/funcionales de EP confirmada.",
       "subtipos": {
         "Parkinsonismo (síndrome)": {
           "sctid": "32798002",
@@ -85,10 +194,70 @@
           "termino_es": "Enfermedad de Parkinson familiar AR",
           "clase": "Disorder"
         },
+        "Fenómeno ON-OFF (fluctuaciones motoras)": {
+          "sctid": null,
+          "termino_en": "On - off phenomenon",
+          "termino_es": "Fenómeno ON-OFF en enfermedad de Parkinson",
+          "clase": "Disorder"
+        },
         "Parkinsonismo atípico (diagnóstico diferencial)": {
           "sctid": "722964001",
           "termino_en": "Atypical Parkinsonism",
           "termino_es": "Parkinsonismo atípico",
+          "clase": "Disorder"
+        },
+        "Parálisis supranuclear progresiva con parkinsonismo (PSP-P)": {
+          "sctid": null,
+          "termino_en": "Progressive supranuclear palsy parkinsonism syndrome",
+          "termino_es": "Síndrome de parálisis supranuclear progresiva con parkinsonismo",
+          "clase": "Disorder"
+        },
+        "Síndrome corticobasal (CBS)": {
+          "sctid": null,
+          "termino_en": "Corticobasal syndrome",
+          "termino_es": "Síndrome corticobasal",
+          "clase": "Disorder"
+        },
+        "Degeneración estriatonígrica (MSA-P)": {
+          "sctid": null,
+          "termino_en": "Striatonigral degeneration",
+          "termino_es": "Degeneración estriatonígrica (atrofia multisistémica parkinsoniana)",
+          "clase": "Disorder"
+        },
+        "Demencia frontotemporal con parkinsonismo-17 (FTDP-17)": {
+          "sctid": null,
+          "termino_en": "Frontotemporal dementia with parkinsonism-17",
+          "termino_es": "Demencia frontotemporal con parkinsonismo-17",
+          "clase": "Disorder"
+        },
+        "Síndrome de Perry": {
+          "sctid": null,
+          "termino_en": "Perry syndrome",
+          "termino_es": "Síndrome de Perry",
+          "clase": "Disorder"
+        },
+        "Complejo ELA-parkinsonismo": {
+          "sctid": null,
+          "termino_en": "Amyotrophic lateral sclerosis with parkinsonism",
+          "termino_es": "Esclerosis lateral amiotrófica con parkinsonismo",
+          "clase": "Disorder"
+        },
+        "Parkinsonismo vascular": {
+          "sctid": null,
+          "termino_en": "Vascular parkinsonism",
+          "termino_es": "Parkinsonismo vascular",
+          "clase": "Disorder"
+        },
+        "Parkinsonismo inducido por fármacos / neurolépticos": {
+          "sctid": null,
+          "termino_en": "Parkinsonism caused by drug",
+          "termino_es": "Parkinsonismo inducido por fármacos",
+          "clase": "Disorder"
+        },
+        "Parkinsonismo funcional": {
+          "sctid": null,
+          "termino_en": "Functional parkinsonism",
+          "termino_es": "Parkinsonismo funcional",
           "clase": "Disorder"
         },
         "Demencia asociada a enfermedad de Parkinson": {
@@ -141,7 +310,7 @@
           "termino_es": "Ataxia espinocerebelosa tipo 6 (SCA6)",
           "clase": "Disorder"
         },
-          "Ataxia espinocerebelosa tipo 7 (SCA7)": {
+        "Ataxia espinocerebelosa tipo 7 (SCA7)": {
           "sctid": "715726000",
           "termino_en": "Spinocerebellar ataxia type 7",
           "termino_es": "Ataxia espinocerebelosa tipo 7 (SCA7)",
@@ -263,14 +432,14 @@
         }
       }
     },
-        "Afasia": {
+    "Afasia": {
       "sctid": "87486003",
       "termino_en": "Aphasia",
       "termino_es": "Afasia",
       "clase": "Finding",
       "fenotipos_especificos": {}
     },
-      "Dispraxia / Apraxia del Habla / Orofacial": {
+    "Dispraxia / Apraxia del Habla / Orofacial": {
       "sctid": "74227009",
       "termino_en": "Apraxia of speech",
       "termino_es": "Apraxia del habla",
@@ -296,7 +465,7 @@
       "termino_es": "Evaluación endoscópica de la deglución por fibra óptica (FEES)",
       "clase": "Procedure"
     },
-       "terapia_deglucion": {
+    "terapia_deglucion": {
       "sctid": "229065009",
       "termino_en": "Swallowing therapy (regime/therapy)",
       "termino_es": "Terapia de rehabilitación y compensación de la deglución",
@@ -310,4 +479,3 @@
     }
   }
 }
-
