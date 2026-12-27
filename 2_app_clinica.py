@@ -2090,7 +2090,7 @@ if vista_activa == "🩺 Consulta Clínica":
                                 break
 
                     if cita.tipo_fuente == "Guía Clínica / Manual":
-                    icono_fuente = "📘 Guía/Manual"
+                        icono_fuente = "📘 Guía/Manual"
                     else:
                         emoji_sem = evaluar_semaforo(meta_rs.get("riesgo_sesgo_calidad", ""), meta_rs.get("nivel_evidencia", ""))[0] if meta_rs else "🟡"
                         icono_fuente = f"{emoji_sem} Síntesis / Estudio"
