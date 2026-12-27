@@ -1499,22 +1499,19 @@ if vista_activa == "🩺 Consulta Clínica":
             }
             for f_atx in st.session_state.get("fenotipos_ataxia_det", []):
                 coinc_txt = ", ".join(f_atx["coincidencias"])
-                if f_atx["fen_id"] in ALERTAS_CRITICAS_FEN:
-                    st.warning(f"**🧬 Alerta Fenotípica SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})** — *{coinc_txt}*\n\n{f_atx['alerta']}")
-                else:
-                    st.info(f"**🧬 Perfil Fenotípico SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})** — *{coinc_txt}*\n\n{f_atx['alerta']}")
+                alerta_html = enriquecer_acronimos(html.escape(f_atx["alerta"]))
+                es_critica = f_atx["fen_id"] in ALERTAS_CRITICAS_FEN
+                bg_color = "#FEF3C7" if es_critica else "#E0F2FE"
+                border_color = "#F59E0B" if es_critica else "#0284C7"
+                etiqueta = "Alerta" if es_critica else "Perfil"
 
-                    pop_cie.markdown("[Navegador OMS CIE-11](https://who.int)")
-
-            st.markdown(f"""
-            <div class="copilot-card" style="padding: 0.85rem 1.2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-                <div>
-                    <span style="color:#64748B; font-size:0.8rem; display:block;">DIAGNÓSTICO BASE Y DOMINIO</span>
-                    <strong style="color:#0F172A; font-size:0.98rem;">{html.escape(reporte.diagnostico.patologia_neuro_base.value)} · {html.escape(reporte.diagnostico.trastorno_logopedico.value)}</strong>
-                </div>
-                <span class="pill pill-info">CIE-11: {html.escape(reporte.diagnostico.codigo_cie11)}</span>
-            </div>
-            """, unsafe_allow_html=True)
+                st.markdown(
+                    f"<div style='background-color:{bg_color}; border-left:4px solid {border_color}; padding:12px 16px; border-radius:6px; margin-bottom:12px; color:#0F172A; font-size:0.92rem; line-height:1.5;'>"
+                    f"<strong>🧬 {etiqueta} Fenotípica SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})</strong> — <em>{coinc_txt}</em><br><br>"
+                    f"{alerta_html}"
+                    f"</div>",
+                    unsafe_allow_html=True
+                )
 
             renderizar_dilema_copilot(reporte.intervencion.respuesta_dilema_clinico)
 
