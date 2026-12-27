@@ -402,6 +402,8 @@ DICCIONARIO_ACRONIMOS = {
     "GOAT": "Galveston Orientation and Amnesia Test: escala clínica para monitorizar la resolución de la amnesia postraumática (PTA)",
     "O-Log": "Orientation Log: instrumento breve de seguimiento diario de la orientación en amnesia postraumática (PTA)",
     "GMT": "Goal Management Training: entrenamiento estructurado en estrategias metacognitivas y autorregulación ejecutiva (recomendación Grado A INCOG 2.0)",
+    "TBI Express": "Programa manualizado de entrenamiento del interlocutor (Communication Partner Training) con evidencia Grado A INCOG 2.0 en TCE moderado-grave",
+    "T-ScEmo": "Treatment of Social Cognition and Emotion Regulation: programa estructurado con evidencia RCT para rehabilitación de cognición social y regulación emocional tras TCE",
     "GPDR": "Goal-Plan-Do-Review: marco metacognitivo de planificación, ejecución y autoevaluación en contextos funcionales reales",
     "FAVRES": "Functional Assessment of Verbal Reasoning and Executive Strategies: prueba funcional ecológica de razonamiento verbal y funciones ejecutivas tras DCA",
     "TASIT": "The Awareness of Social Inference Test: evaluación mediante videoviñetas de percepción emocional, teoría de la mente e inferencia social",
