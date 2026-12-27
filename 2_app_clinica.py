@@ -2090,14 +2090,44 @@ if vista_activa == "🩺 Consulta Clínica":
                                 break
 
                     if cita.tipo_fuente == "Guía Clínica / Manual":
-                        icono_fuente = "📘 Guía/Manual"
+                    icono_fuente = "📘 Guía/Manual"
                     else:
                         emoji_sem = evaluar_semaforo(meta_rs.get("riesgo_sesgo_calidad", ""), meta_rs.get("nivel_evidencia", ""))[0] if meta_rs else "🟡"
-                        icono_fuente = f"{emoji_sem} RS / Estudio"
+                        icono_fuente = f"{emoji_sem} Síntesis / Estudio"
+
+                    # Mapa auxiliar para traducir rs_id de Capa 2 a su ficha completa en mapa_fuentes.json
+                    mapa_rs_a_doc = {
+                        "NICE-NG252-2025-RESUMEN": "DOC-0140",
+                        "ASHA-CPG-ABI-2022-RESUMEN": "DOC-0141",
+                        "CASLPO-ACCD-2015-RESUMEN": "DOC-0142",
+                        "ERABI-COG-2020-RESUMEN": "DOC-0143",
+                        "GANDHI-2020-TBI-DYS": "DOC-0144",
+                        "PARK-2016-BECLEAR": "DOC-0145",
+                        "WHELAN-2022-TELE-BECLEAR": "DOC-0146",
+                        "INCOG-2023-PART4-RESUMEN": "DOC-0147",
+                        "RCSLT-CCD-2026-RESUMEN": "DOC-0148",
+                        "RCSLT-ABI-2026-RESUMEN": "DOC-0149",
+                        "CCEAS-MAP-2023-RESUMEN": "DOC-0150",
+                        "GUIMARAES-2027-TREATABLE-ATAXIAS": "DOC-0151",
+                        "MACDONALD-2017-MODELO-CCC": "DOC-0152",
+                    }
+                    doc_asociado = mapa_rs_a_doc.get(id_limpio, "")
+                    if not info_doc and doc_asociado and doc_asociado in mapa_fuentes:
+                        info_doc = mapa_fuentes[doc_asociado]
+
+                    es_tier_generico = str(cita.fuente_documental).strip() in ("Tier_1", "Tier_2", "Tier_3", "")
+                    titulo_mostrar = (
+                        info_doc.get("titulo", "")
+                        or (meta_rs.get("intervencion_evaluada", "") if meta_rs else "")
+                        or (titulo_doc if titulo_doc not in ("Tier_1", "Tier_2", "Tier_3") else id_limpio)
+                    )
 
                     with st.expander(f"{icono_fuente} · {id_limpio}", expanded=True):
-                        st.markdown(f"**{titulo_doc}**")
-                        st.caption(f"Localizador: {cita.fuente_documental}")
+                        st.markdown(f"**{titulo_mostrar}**")
+                        if not es_tier_generico:
+                            st.caption(f"Localizador: {cita.fuente_documental}")
+                        elif meta_rs and meta_rs.get("anio_publicacion"):
+                            st.caption(f"Fuente indexada: {meta_rs.get('tipo_fuente', 'Síntesis').replace('_', ' ').capitalize()} ({meta_rs['anio_publicacion']})")
 
                         if meta_rs and cita.tipo_fuente != "Guía Clínica / Manual":
                             emoji_sem, desc_sem, color_bg = evaluar_semaforo(
@@ -2128,16 +2158,17 @@ if vista_activa == "🩺 Consulta Clínica":
                                     info_pdf = (arch_real, ruta_real)
                                     break
 
-                        if not info_pdf:
+                        # Solo buscar por palabras clave si hay un nombre de archivo explícito y evitando cruzar patologías
+                        if not info_pdf and norm_objetivo:
                             pool_busqueda = pdfs_patologia if pdfs_patologia else todos_los_pdfs
-                            pistas = normalizar_nombre(f"{nombre_pdf} {titulo_doc} {id_limpio} {cita.fuente_documental} {cita.hecho_clinico_factual[:120]}").split()
-                            stop_words = {"resumen", "conclusiones", "tabla", "estudio", "discusion", "ataxia", "parkinson", "ictus", "revision", "sistematica", "guia", "clinica", "manual", "para", "sobre", "tratamiento", "claim", "node", "del", "las", "los", "con", "por", "una"}
-                            pistas_utiles = [p for p in set(pistas) if len(p) >= 3 and p not in stop_words]
+                            pistas = normalizar_nombre(nombre_pdf).split()
+                            stop_words = {"pdf", "resumen", "conclusiones", "tabla", "estudio", "discusion", "ataxia", "parkinson", "ictus", "revision", "sistematica", "guia", "clinica", "manual", "para", "sobre", "tratamiento", "claim", "node", "del", "las", "los", "con", "por", "una"}
+                            pistas_utiles = [p for p in set(pistas) if len(p) >= 4 and p not in stop_words]
 
                             mejor_score = 0
                             for norm_arch, arch_real, ruta_real in pool_busqueda:
                                 score = sum(1 for p in pistas_utiles if p in norm_arch)
-                                if score > mejor_score:
+                                if score >= 2 and score > mejor_score:
                                     mejor_score = score
                                     info_pdf = (arch_real, ruta_real)
 
@@ -2152,6 +2183,7 @@ if vista_activa == "🩺 Consulta Clínica":
                                     key=f"pdf_{id_limpio}_{idx}",
                                     use_container_width=True
                                 )
+                    
     st.caption(
         "⚖️ **Prototipo de investigación clínica (sin marcado CE · Reglamento UE 2017/745):** "
         "Herramienta de apoyo informativo sujeta a supervisión humana obligatoria (Art. 14 EU AI Act). No sustituye el criterio clínico del profesional."
