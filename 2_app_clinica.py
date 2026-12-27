@@ -460,10 +460,11 @@ def renderizar_ficha_resumen_caso(caso_dict: dict):
 
 def renderizar_dilema_copilot(texto_dilema: str):
     patrones = [
-        (r'\[Bloque 1[^\]]*\]:?', "Recomendación Operativa", "pill-success", "#15803D"),
-        (r'\[Bloque 2[^\]]*\]:?', "Nivel de Certeza y Contexto RS", "pill-warn", "#B45309"),
-        (r'\[Bloque 3[^\]]*\]:?', "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
+    (r'\[Bloque 1[^\]]*\]:?', "Recomendación Operativa", "pill-success", "#15803D"),
+    (r'\[Bloque 2[^\]]*\]:?', "Grado de Certeza y Evidencia", "pill-warn", "#B45309"),
+    (r'\[Bloque 3[^\]]*\]:?', "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
     ]
+
     posiciones = []
     for pat, titulo, clase_pill, color_borde in patrones:
         m = re.search(pat, texto_dilema, flags=re.IGNORECASE)
