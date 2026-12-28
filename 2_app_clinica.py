@@ -1465,16 +1465,11 @@ if vista_activa == "🩺 Consulta Clínica":
                     except json.JSONDecodeError as err:
                         st.warning(f"Error de sintaxis JSON en {archivo_maestro} (línea {err.lineno}, col {err.colno}).")
 
-    pat_sel = st.selectbox(
-        tr("pat_label"),
-        opciones_pat,
-        index=idx_pat,
-        format_func=lambda x: {
-            "Daño Cerebral Adquirido": "Acquired Brain Injury (ABI)",
-            "Enfermedad de Parkinson": "Parkinson's Disease (PD)",
-            "Ataxia Hereditaria": "Hereditary Ataxia",
-    }.get(x, x) if st.session_state.get("lang") == "en" else x,
-)
+              seleccion = st.selectbox(
+                "Clinical case:" if st.session_state.get("lang") == "en" else "Caso clínico:",
+                list(casos_dict.keys()),
+                on_change=limpiar_estado_anterior
+            )
             caso_activo = casos_dict[seleccion]
 
             if caso_activo:
@@ -1487,7 +1482,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 ]
                 texto_auto = "\n".join(lineas_caso)
 
-        elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":  
+        elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
             archivo_informe = st.file_uploader("Sube el informe clínico:", type=["pdf", "docx", "txt", "xlsx"])
             if archivo_informe:
                 texto_auto = anonimizar_texto_clinico(extraer_texto_archivo(archivo_informe))
@@ -1496,7 +1491,7 @@ if vista_activa == "🩺 Consulta Clínica":
         else:
             texto_auto = renderizar_ficha_real()
 
-            pat_sel = st.selectbox(
+        pat_sel = st.selectbox(
             tr("pat_label"),
             opciones_pat,
             index=idx_pat,
