@@ -1475,7 +1475,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "Ataxia Hereditaria": "Hereditary Ataxia",
     }.get(x, x) if st.session_state.get("lang") == "en" else x,
 )
-    caso_activo = casos_dict[seleccion]
+            caso_activo = casos_dict[seleccion]
 
             if caso_activo:
                 pat_caso = str(caso_activo.get("patologia_base") or caso_activo.get("patologia") or "")
@@ -1486,7 +1486,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     if k not in ["id_caso", "id", "numero", "rubrica", "criterio_experto"] and isinstance(v, str)
                 ]
                 texto_auto = "\n".join(lineas_caso)
-
+   
         elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
             archivo_informe = st.file_uploader("Sube el informe clínico:", type=["pdf", "docx", "txt", "xlsx"])
             if archivo_informe:
