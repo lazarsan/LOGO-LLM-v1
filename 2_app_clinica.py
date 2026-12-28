@@ -1438,7 +1438,7 @@ if vista_activa == "🩺 Consulta Clínica":
     texto_auto = ""
     caso_activo = None
 
-        if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
+    if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
             casos_dict = {"-- Selecciona un caso --": None}
             for archivo_maestro in [
                 "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
