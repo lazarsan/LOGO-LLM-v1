@@ -1622,7 +1622,7 @@ if analizar and notas:
         finally:
             loader.empty()
 
-    if "reporte" in st.session_state:
+        if "reporte" in st.session_state:
         reporte = st.session_state["reporte"]
         with col_centro:
             c_rep_h, c_cie_pop = st.columns([0.88, 0.12])
