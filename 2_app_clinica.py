@@ -1668,24 +1668,28 @@ if "reporte" in st.session_state:
                     unsafe_allow_html=True
                 )
 
+            es_en = st.session_state.get("lang") == "en"
             renderizar_dilema_copilot(reporte.intervencion.respuesta_dilema_clinico)
 
-            with st.expander("🧠 Análisis Fisiopatológico y Diagnóstico Diferencial", expanded=True):
+            with st.expander("🧠 Pathophysiological Analysis & Differential Diagnosis" if es_en else "🧠 Análisis Fisiopatológico y Diagnóstico Diferencial", expanded=True):
                 st.write(reporte.diagnostico.analisis_fisiopatologico)
+                lbl_dif = "Differential Diagnosis:" if es_en else "Diagnóstico Diferencial:"
                 st.markdown(
                     f"""<div style="background-color: #F5F3FF; border-left: 4px solid #6B21A8; padding: 0.9rem 1.1rem; border-radius: 6px; margin-top: 0.8rem; color: #1E293B; font-size: 0.93rem; line-height: 1.55;">
-                    <strong style="color: #4C1D95;">Diagnóstico Diferencial:</strong> {formatear_texto_copilot(reporte.diagnostico.diagnostico_diferencial)}
+                    <strong style="color: #4C1D95;">{lbl_dif}</strong> {formatear_texto_copilot(reporte.diagnostico.diagnostico_diferencial)}
                     </div>""",
                     unsafe_allow_html=True
                 )
 
             if reporte.evaluacion.signos_alerta_seguridad:
                 items_alerta = "".join([f"<li style='margin-bottom:4px;'>{formatear_texto_copilot(a)}</li>" for a in reporte.evaluacion.signos_alerta_seguridad])
+                tit_al = "⚠️ Clinical Safety Alerts" if es_en else "⚠️ Alertas de Seguridad Clínica"
+                pill_al = "Priority Attention" if es_en else "Atención Prioritaria"
                 st.markdown(f"""
                 <div class="copilot-card" style="background:#FEF2F2; border-color:#FECACA;">
                     <div class="card-header" style="border-bottom-color:#FECACA;">
-                        <span class="card-title" style="color:#991B1B;">⚠️ Alertas de Seguridad Clínica</span>
-                        <span class="pill pill-danger">Atención Prioritaria</span>
+                        <span class="card-title" style="color:#991B1B;">{tit_al}</span>
+                        <span class="pill pill-danger">{pill_al}</span>
                     </div>
                     <ul style="margin:0; padding-left:1.2rem; color:#7F1D1D; font-size:0.91rem;">{items_alerta}</ul>
                 </div>
@@ -1695,9 +1699,10 @@ if "reporte" in st.session_state:
             with c_aus:
                 if reporte.evaluacion.informacion_clinica_no_disponible:
                     items_aus = "".join([f"<li>{html.escape(d)}</li>" for d in reporte.evaluacion.informacion_clinica_no_disponible])
+                    tit_aus = "📋 Missing Clinical Data" if es_en else "📋 Datos Ausentes"
                     st.markdown(f"""
                     <div class="copilot-card" style="height:100%;">
-                        <div class="card-header"><span class="card-title">📋 Datos Ausentes</span></div>
+                        <div class="card-header"><span class="card-title">{tit_aus}</span></div>
                         <ul style="margin:0; padding-left:1.1rem; color:#334155; font-size:0.88rem;">{items_aus}</ul>
                     </div>
                     """, unsafe_allow_html=True)
@@ -1705,16 +1710,18 @@ if "reporte" in st.session_state:
             with c_inc:
                 if reporte.evaluacion.evidencia_cientifica_insuficiente:
                     items_inc = "".join([f"<li>{formatear_texto_copilot(ev)}</li>" for ev in reporte.evaluacion.evidencia_cientifica_insuficiente])
+                    tit_inc = "⚖️ Evidence Limitations" if es_en else "⚖️ Límites de Evidencia"
                     st.markdown(f"""
                     <div class="copilot-card" style="height:100%;">
-                        <div class="card-header"><span class="card-title">⚖️ Límites de Evidencia</span></div>
+                        <div class="card-header"><span class="card-title">{tit_inc}</span></div>
                         <ul style="margin:0; padding-left:1.1rem; color:#334155; font-size:0.88rem;">{items_inc}</ul>
                     </div>
                     """, unsafe_allow_html=True)
 
             if reporte.evaluacion.evidencia_cientifica_insuficiente:
-                if st.button("🔎 Ampliar búsqueda en PubMed, Cochrane y ClinicalTrials.gov", key="btn_pubmed", use_container_width=True):
-                    with st.spinner("Consultando bases científicas externas..."):
+                btn_ext_lbl = "🔎 Expand search in PubMed, Cochrane & ClinicalTrials.gov" if es_en else "🔎 Ampliar búsqueda en PubMed, Cochrane y ClinicalTrials.gov"
+                if st.button(btn_ext_lbl, key="btn_pubmed", use_container_width=True):
+                    with st.spinner("Querying external scientific databases..." if es_en else "Consultando bases científicas externas..."):
                         res_ext = buscar_evidencia_externa(pat_sel, trast_sel)
                         st.session_state["enlaces_externos"] = res_ext["enlaces"]
                         if res_ext["datos_api"]:
@@ -1736,18 +1743,21 @@ if "reporte" in st.session_state:
                 if "ensayos_externos" in st.session_state:
                     with st.container(border=True):
                         if st.session_state["ensayos_externos"]:
-                            st.markdown("**Síntesis de Ensayos y Revisiones Externas:**")
+                            st.markdown("**Synthesis of External Trials & Reviews:**" if es_en else "**Síntesis de Ensayos y Revisiones Externas:**")
                             for e in st.session_state["ensayos_externos"]:
-                                st.markdown(f"- **{e.referencia_estudio}** | *Comparación:* {e.intervenciones_comparadas} | *Resultados:* {e.hallazgos_principales}")
+                                st.markdown(f"- **{e.referencia_estudio}** | *Comparison:* {e.intervenciones_comparadas} | *Findings:* {e.hallazgos_principales}")
                         if "enlaces_externos" in st.session_state:
                             links_md = " · ".join([f"[{nombre}]({url})" for nombre, url in st.session_state["enlaces_externos"].items()])
-                            st.caption(f"**Repositorios pre-filtrados:** {links_md}")
+                            st.caption(f"**Pre-filtered repositories:** {links_md}" if es_en else f"**Repositorios pre-filtrados:** {links_md}")
 
-            st.markdown("#### 3. Proposed Care Plan (Clinical Sign-Off)" if st.session_state.get("lang") == "en" else "#### 3. Plan Propuesto (Validación Profesional)")
+            st.markdown("#### 3. Proposed Care Plan (Clinical Sign-Off)" if es_en else "#### 3. Plan Propuesto (Validación Profesional)")
             with st.container(border=True):
                 c_ev, c_ev_i = st.columns([0.9, 0.1])
-                c_ev.markdown("**Evaluación y Pruebas Sugeridas**")
-                c_ev_i.popover("ℹ️").caption("Marca únicamente las escalas o derivaciones que consideres indicadas para el paciente.")
+                c_ev.markdown("**Suggested Assessments & Scales**" if es_en else "**Evaluación y Pruebas Sugeridas**")
+                c_ev_i.popover("ℹ️").caption(
+                    "Check only the scales or referrals you consider appropriate for this patient."
+                    if es_en else "Marca únicamente las escalas o derivaciones que consideres indicadas para el paciente."
+                )
 
                 notas_norm = normalizar_nombre(notas)
                 frases_notas = re.split(r'[.;\n]+', notas_norm)
@@ -1788,25 +1798,31 @@ if "reporte" in st.session_state:
                         )
 
                 if reporte.evaluacion.criterios_derivacion:
-                    st.info("**Derivación Multidisciplinar:** " + ", ".join(reporte.evaluacion.criterios_derivacion))
+                    lbl_der = "**Multidisciplinary Referral:** " if es_en else "**Derivación Multidisciplinar:** "
+                    st.info(lbl_der + ", ".join(reporte.evaluacion.criterios_derivacion))
 
                 st.divider()
-                st.markdown("**Objetivos Terapéuticos**")
+                st.markdown("**Therapeutic Goals**" if es_en else "**Objetivos Terapéuticos**")
                 for obj in reporte.intervencion.objetivos_terapeuticos:
                     st.markdown(f"- {obj}")
 
                 st.divider()
                 c_int, c_int_i = st.columns([0.9, 0.1])
-                c_int.markdown("**Intervención Logopédica Propuesta**")
-                c_int_i.popover("ℹ️").caption("Selecciona las estrategias que validas bajo tu criterio clínico antes de generar el informe.")
+                c_int.markdown("**Proposed Speech-Language Intervention**" if es_en else "**Intervención Logopédica Propuesta**")
+                c_int_i.popover("ℹ️").caption(
+                    "Select the strategies you validate under your clinical judgment before generating the report."
+                    if es_en else "Selecciona las estrategias que validas bajo tu criterio clínico antes de generar el informe."
+                )
 
+                etq_comp = "Compensatory" if es_en else "Compensatoria"
+                etq_reac = "Reactivation" if es_en else "Reactivación"
                 for c in reporte.intervencion.estrategias_compensatorias:
                     badge_txt, desc_limpia = limpiar_etiqueta_intervencion(c)
-                    st.checkbox(f"**{desc_limpia}**  ·  `Compensatoria` · `{badge_txt}`", key=f"c_{c}")
+                    st.checkbox(f"**{desc_limpia}**  ·  `{etq_comp}` · `{badge_txt}`", key=f"c_{c}")
 
                 for r in reporte.intervencion.reactivacion_neuromuscular:
                     badge_txt, desc_limpia = limpiar_etiqueta_intervencion(r)
-                    st.checkbox(f"**{desc_limpia}**  ·  `Reactivación` · `{badge_txt}`", key=f"r_{r}")
+                    st.checkbox(f"**{desc_limpia}**  ·  `{etq_reac}` · `{badge_txt}`", key=f"r_{r}")
 
                 hay_disfagia = (
                     trast_sel == TipoTrastorno.DISFAGIA.value
@@ -1814,13 +1830,18 @@ if "reporte" in st.session_state:
                 )
                 if hay_disfagia:
                     if reporte.intervencion.adaptacion_dietetica_iddsi:
-                        st.success(f"**Pauta IDDSI (Validada por FEES/VFSS):** {reporte.intervencion.adaptacion_dietetica_iddsi}")
+                        lbl_id = "**IDDSI Diet Plan (Validated by FEES/VFSS):** " if es_en else "**Pauta IDDSI (Validada por FEES/VFSS):** "
+                        st.success(f"{lbl_id}{reporte.intervencion.adaptacion_dietetica_iddsi}")
                     else:
-                        st.info("🛡️ **Adaptación Dietética (IDDSI) bloqueada por seguridad:** No consta evaluación instrumental previa (FEES/VFSS). Derivación requerida antes de modificar consistencias.")
+                        st.info(
+                            "🛡️ **Dietary Adaptation (IDDSI) blocked for safety:** No prior instrumental assessment (FEES/VFSS) documented. Referral required before modifying consistencies."
+                            if es_en else
+                            "🛡️ **Adaptación Dietética (IDDSI) bloqueada por seguridad:** No consta evaluación instrumental previa (FEES/VFSS). Derivación requerida antes de modificar consistencias."
+                        )
 
             nota_supervisor = st.text_input(
-                "Justificación de supervisión clínica (Art. 14 EU AI Act · Opcional):",
-                placeholder="Ej. Se descarta reactivación intensiva por fatiga motora; se prioriza cribado FEES.",
+                "Clinical supervision rationale (Art. 14 EU AI Act · Optional):" if es_en else "Justificación de supervisión clínica (Art. 14 EU AI Act · Opcional):",
+                placeholder="E.g., Intensive reactivation ruled out due to motor fatigue; FEES screening prioritized." if es_en else "Ej. Se descarta reactivación intensiva por fatiga motora; se prioriza cribado FEES.",
                 key="nota_sup_art14"
             )
 
