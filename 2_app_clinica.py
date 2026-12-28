@@ -447,17 +447,67 @@ DICCIONARIO_ACRONIMOS = {
     "SCACOMS": "Spinocerebellar Ataxia Composite Scale: escala compuesta ponderada para medir progresión clínica y efecto terapéutico en ataxias espinocerebelosas",
     "NALL": "N-Acetil-L-Leucina: fármaco evaluado con certeza GRADE Moderada en ataxia asociada a enfermedad de Niemann-Pick tipo C (NPC)",
 }
+try:
+    from diccionario_acronimos_en import DICCIONARIO_ACRONIMOS_EN
+except ImportError:
+    DICCIONARIO_ACRONIMOS_EN = DICCIONARIO_ACRONIMOS
+
+UI_TEXTS = {
+    "es": {
+        "lang_label": "🌐 Idioma / Language",
+        "nav_title": "Navegación Clínica",
+        "nav_consulta": "🩺 Consulta Clínica",
+        "nav_extractor": "🔬 Extractor de Evidencia",
+        "nav_auditoria": "🛡️ Auditoría AI Act",
+        "pat_label": "Patología Neurológica Base",
+        "dom_label": "Dominio / Trastorno Logopédico",
+        "inst_label": "Evaluación instrumental previa de deglución (FEES / VFSS)",
+        "notas_label": "Hallazgos clínicos, escalas y motivo de consulta",
+        "btn_analizar": "Analizar Caso Clínico",
+        "btn_limpiar": "Limpiar",
+        "alerta_fen": "Alerta Fenotípica SNOMED CT",
+        "perfil_fen": "Perfil Fenotípico SNOMED CT",
+        "exp_titulo": "##### Exportación y Validación Clínica",
+        "btn_pdf": "📄 Validar y Descargar PDF Clínico",
+        "btn_txt": "📝 Descargar Resumen SOAP (.txt)",
+        "btn_fhir": "🔗 Exportar Bundle HL7 FHIR R4 (.json)",
+    },
+    "en": {
+        "lang_label": "🌐 Language / Idioma",
+        "nav_title": "Clinical Navigation",
+        "nav_consulta": "🩺 Clinical Consultation",
+        "nav_extractor": "🔬 Evidence Extractor",
+        "nav_auditoria": "🛡️ AI Act Audit",
+        "pat_label": "Underlying Neurological Condition",
+        "dom_label": "Speech-Language Domain / Disorder",
+        "inst_label": "Prior instrumental swallowing assessment (FEES / VFSS)",
+        "notas_label": "Clinical findings, scales, and reason for referral",
+        "btn_analizar": "Analyze Clinical Case",
+        "btn_limpiar": "Clear",
+        "alerta_fen": "SNOMED CT Phenotypic Alert",
+        "perfil_fen": "SNOMED CT Phenotypic Profile",
+        "exp_titulo": "##### Report Export & Clinical Sign-off",
+        "btn_pdf": "📄 Validate & Download Clinical PDF",
+        "btn_txt": "📝 Download SOAP Summary (.txt)",
+        "btn_fhir": "🔗 Export HL7 FHIR R4 Bundle (.json)",
+    },
+}
+
+def tr(clave: str) -> str:
+    lang = st.session_state.get("lang", "es")
+    return UI_TEXTS.get(lang, UI_TEXTS["es"]).get(clave, clave)
 
 def enriquecer_acronimos(texto_html: str) -> str:
     """Envuelve los acrónimos conocidos en un span con tooltip CSS instantáneo."""
-    claves_ordenadas = sorted(DICCIONARIO_ACRONIMOS.keys(), key=len, reverse=True)
+    dicc_activo = DICCIONARIO_ACRONIMOS_EN if st.session_state.get("lang") == "en" else DICCIONARIO_ACRONIMOS
+    claves_ordenadas = sorted(dicc_activo.keys(), key=len, reverse=True)
     patron = r'\b(' + '|'.join(re.escape(k) for k in claves_ordenadas) + r')\b'
 
     partes = re.split(r'(<[^>]+>)', texto_html)
     for i in range(0, len(partes), 2):
         partes[i] = re.sub(
             patron,
-            lambda m: f'<span class="acronimo-clinico" data-tooltip="{html.escape(DICCIONARIO_ACRONIMOS[m.group(1)])}">{m.group(1)}</span>',
+            lambda m: f'<span class="acronimo-clinico" data-tooltip="{html.escape(dicc_activo[m.group(1)])}">{m.group(1)}</span>',
             partes[i]
         )
     return "".join(partes)
