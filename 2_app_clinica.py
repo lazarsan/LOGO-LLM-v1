@@ -2296,12 +2296,20 @@ if "reporte" in st.session_state:
                 c_rag, c_rag_i = st.columns([0.85, 0.15])
                 c_rag.markdown(tr("col3_title"))
                 pop_rag = c_rag_i.popover("ℹ️")
-                pop_rag.markdown("**Trazabilidad Documental CitaRAG**")
-                pop_rag.caption(
-                    "• 🟢 Bajo riesgo / Certeza moderada-alta\n"
-                    "• 🟡 Precaución / Piloto\n"
-                    "• 🔴 Alto riesgo / Certeza muy baja"
-                )
+                if es_en:
+                    pop_rag.markdown("**CitaRAG Document Traceability**")
+                    pop_rag.caption(
+                        "• 🟢 Low risk / Moderate-high certainty\n"
+                        "• 🟡 Caution / Pilot evidence\n"
+                        "• 🔴 High risk / Very low certainty"
+                    )
+                else:
+                    pop_rag.markdown("**Trazabilidad Documental CitaRAG**")
+                    pop_rag.caption(
+                        "• 🟢 Bajo riesgo / Certeza moderada-alta\n"
+                        "• 🟡 Precaución / Piloto\n"
+                        "• 🔴 Alto riesgo / Certeza muy baja"
+                    )
 
                 mapa_fuentes = {}
                 if os.path.exists("mapa_fuentes.json"):
