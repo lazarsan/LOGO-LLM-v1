@@ -566,19 +566,23 @@ def formatear_texto_copilot(texto: str) -> str:
 def renderizar_ficha_resumen_caso(caso_dict: dict):
     if not caso_dict:
         return
+    es_en_f = st.session_state.get("lang") == "en"
     cid = html.escape(str(caso_dict.get("id_caso") or caso_dict.get("id") or "CASO"))
-    titulo = html.escape(str(caso_dict.get("titulo") or caso_dict.get("perfil") or "Caso Clínico"))
-    historia = html.escape(str(caso_dict.get("historia_clinica") or caso_dict.get("descripcion") or ""))
-    dilema = html.escape(str(caso_dict.get("dilema_clinico") or caso_dict.get("pregunta_clinica") or ""))
+    titulo = html.escape(str((caso_dict.get("titulo_en") or caso_dict.get("perfil_en")) if es_en_f else (caso_dict.get("titulo") or caso_dict.get("perfil") or "Caso Clínico")))
+    historia = html.escape(str((caso_dict.get("historia_clinica_en") or caso_dict.get("descripcion_en")) if es_en_f else (caso_dict.get("historia_clinica") or caso_dict.get("descripcion") or "")))
+    dilema = html.escape(str((caso_dict.get("dilema_clinico_en") or caso_dict.get("pregunta_clinica_en")) if es_en_f else (caso_dict.get("dilema_clinico") or caso_dict.get("pregunta_clinica") or "")))
+
+    etq_ficha = "Structured Case Record" if es_en_f else "Ficha Estructurada"
+    etq_cons = "Clinical question:" if es_en_f else "Consulta clínica:"
 
     dilema_html = (
         f'<div style="margin-top:0.65rem; padding-top:0.55rem; border-top:1px dashed #E2E8F0; color:#0F6CBD; font-size:0.86rem;">'
-        f'<strong>Consulta clínica:</strong> {enriquecer_acronimos(dilema)}</div>'
+        f'<strong>{etq_cons}</strong> {enriquecer_acronimos(dilema)}</div>'
     ) if dilema else ""
 
     html_tarjeta = (
         f'<div class="copilot-card" style="background:#FFFFFF; border-left: 4px solid #0F6CBD;">'
-        f'<div class="card-header"><span class="card-title">{cid}</span><span class="pill pill-info">Ficha Estructurada</span></div>'
+        f'<div class="card-header"><span class="card-title">{cid}</span><span class="pill pill-info">{etq_ficha}</span></div>'
         f'<div style="font-weight:600; color:#1E293B; font-size:0.9rem; margin-bottom:0.4rem;">{enriquecer_acronimos(titulo)}</div>'
         f'<div style="color:#475569; font-size:0.86rem; line-height:1.5;">{enriquecer_acronimos(historia)}</div>'
         f'{dilema_html}</div>'
@@ -586,10 +590,11 @@ def renderizar_ficha_resumen_caso(caso_dict: dict):
     st.markdown(html_tarjeta, unsafe_allow_html=True)
 
 def renderizar_dilema_copilot(texto_dilema: str):
+    es_en_d = st.session_state.get("lang") == "en"
     patrones = [
-    (r'\[Bloque 1[^\]]*\]:?', "Recomendación Operativa", "pill-success", "#15803D"),
-    (r'\[Bloque 2[^\]]*\]:?', "Grado de Certeza y Evidencia", "pill-warn", "#B45309"),
-    (r'\[Bloque 3[^\]]*\]:?', "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
+        (r'\[(?:Bloque|Block) 1[^\]]*\]:?', "Operational Recommendation" if es_en_d else "Recomendación Operativa", "pill-success", "#15803D"),
+        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#B45309"),
+        (r'\[(?:Bloque|Block) 3[^\]]*\]:?', "Red Flags & Contraindications" if es_en_d else "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
     ]
 
     posiciones = []
@@ -599,9 +604,10 @@ def renderizar_dilema_copilot(texto_dilema: str):
             posiciones.append((m.start(), m.end(), titulo, clase_pill, color_borde))
 
     if not posiciones:
+        tit_def = "Clinical Dilemma Resolution" if es_en_d else "Resolución del Dilema Clínico"
         st.markdown(f"""
         <div class="copilot-card" style="border-left: 4px solid #0F6CBD;">
-            <div class="card-header"><span class="card-title">Resolución del Dilema Clínico</span></div>
+            <div class="card-header"><span class="card-title">{tit_def}</span></div>
             <div style="color:#334155; font-size:0.94rem; line-height:1.55;">{formatear_texto_copilot(texto_dilema)}</div>
         </div>
         """, unsafe_allow_html=True)
@@ -611,11 +617,12 @@ def renderizar_dilema_copilot(texto_dilema: str):
     for idx, (ini, fin, titulo, clase_pill, color_borde) in enumerate(posiciones):
         siguiente_ini = posiciones[idx + 1][0] if idx + 1 < len(posiciones) else len(texto_dilema)
         cuerpo = texto_dilema[fin:siguiente_ini].strip()
+        etq_paso = f"Step {idx+1} of 3" if es_en_d else f"Paso {idx+1} de 3"
         st.markdown(f"""
         <div class="copilot-card" style="border-left: 4px solid {color_borde}; padding: 0.95rem 1.2rem;">
             <div class="card-header" style="margin-bottom: 0.45rem;">
                 <span class="card-title">{titulo}</span>
-                <span class="pill {clase_pill}">Paso {idx+1} de 3</span>
+                <span class="pill {clase_pill}">{etq_paso}</span>
             </div>
             <div style="color:#334155; font-size:0.93rem; line-height:1.55;">
                 {formatear_texto_copilot(cuerpo)}
