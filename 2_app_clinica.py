@@ -1480,9 +1480,27 @@ if vista_activa == "🩺 Consulta Clínica":
         else:
             texto_auto = renderizar_ficha_real()
 
-        pat_sel = st.selectbox("Patología Neurológica Base", opciones_pat, index=idx_pat)
-        trast_sel = st.selectbox("Dominio Logopédico", [t.value for t in TipoTrastorno])
-        instrumental = st.checkbox("Consta prueba instrumental previa (FEES / VFSS)")
+                pat_sel = st.selectbox(
+            tr("pat_label"),
+            opciones_pat,
+            index=idx_pat,
+            format_func=lambda x: {
+                "Daño Cerebral Adquirido": "Acquired Brain Injury (ABI)",
+                "Enfermedad de Parkinson": "Parkinson's Disease (PD)",
+                "Ataxia Hereditaria": "Hereditary Ataxia",
+            }.get(x, x) if st.session_state.get("lang") == "en" else x,
+        )
+        trast_sel = st.selectbox(
+            tr("dom_label"),
+            [t.value for t in TipoTrastorno],
+            format_func=lambda x: {
+                "Disfagia Neurogénica": "Neurogenic Dysphagia",
+                "Disartria": "Dysarthria",
+                "Afasia": "Aphasia",
+                "Dispraxia / Apraxia del Habla / Orofacial": "Apraxia of Speech / Orofacial Apraxia",
+            }.get(x, x) if st.session_state.get("lang") == "en" else x,
+        )
+        instrumental = st.checkbox(tr("inst_label"))
 
         if caso_activo:
             renderizar_ficha_resumen_caso(caso_activo)
@@ -1494,7 +1512,8 @@ if vista_activa == "🩺 Consulta Clínica":
             notas = st.text_area("Hallazgos clínicos consolidados (Revisar antes de enviar):", value=texto_auto, height=altura_dinamica)
 
         analizar = st.button("✨ Analizar Caso Clínico", type="primary", use_container_width=True)
-
+        )
+        
     if analizar and notas:
         notas_limpias = anonimizar_texto_clinico(notas)
         consulta_completa = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
