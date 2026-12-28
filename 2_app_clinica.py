@@ -1513,6 +1513,7 @@ if vista_activa == "🩺 Consulta Clínica":
         )
         instrumental = st.checkbox(tr("inst_label"))
 
+        analizar = False
         if caso_activo:
             renderizar_ficha_resumen_caso(caso_activo)
             with st.expander("Editar / Revisar texto clínico enviado al modelo", expanded=False):
