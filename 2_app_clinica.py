@@ -1658,6 +1658,7 @@ if "reporte" in st.session_state:
         with col_centro:
             c_rep_h, c_cie_pop = st.columns([0.88, 0.12])
             c_rep_h.markdown(tr("col2_title"))
+            es_en = st.session_state.get("lang") == "en"
             pop_cie = c_cie_pop.popover("ℹ️")
             if es_en:
                 pop_cie.markdown(f"**ICD-11 Coding Guide ({reporte.diagnostico.codigo_cie11})**")
