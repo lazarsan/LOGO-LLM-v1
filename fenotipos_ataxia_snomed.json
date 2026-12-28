@@ -7,37 +7,61 @@
       "nombre": "Semiológico / Topográfico (Findings)",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
       "perfil_logopedico": "No es diagnóstico etiológico; condiciona postura deglutoria, destreza manual o control visuomotor.",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "nombre_en": "Semiological / Topographical (Findings)",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "perfil_logopedico_en": "Not an etiological diagnosis; affects swallowing posture, manual dexterity, or visuomotor control.",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     "FEN-02": {
       "nombre": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
       "perfil_logopedico": "Disartria atáxica pura (escandida, quiebres articulatorios, tensión vocal) y disfagia orofaríngea progresiva.",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "nombre_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "perfil_logopedico_en": "Pure ataxic dysarthria (scanned speech, articulatory breaks, vocal tension) and progressive oropharyngeal dysphagia.",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     "FEN-03": {
       "nombre": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
       "perfil_logopedico": "Disartria mixta espástico-atáxica (voz tensa-estrangulada + incoordinación) y disfagia faríngea.",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "nombre_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "perfil_logopedico_en": "Mixed spastic-ataxic dysarthria (strained-strangled voice + incoordination) and pharyngeal dysphagia.",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     "FEN-04": {
       "nombre": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
       "perfil_logopedico": "Disartria con alta fatigabilidad, elevada tasa de aspiración silente, hipoacusia/neuropatía auditiva y apraxia oculomotora o baja visión.",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "nombre_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "perfil_logopedico_en": "Dysarthria with high fatigability, elevated silent aspiration rate, hearing loss/auditory neuropathy, and oculomotor apraxia or low vision.",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     "FEN-05": {
       "nombre": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
       "perfil_logopedico": "Inicio agudo/subagudo (vascular/infeccioso) o progresión rápida bulbar (MSA-C).",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "nombre_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "perfil_logopedico_en": "Acute/subacute onset (vascular/infectious) or rapid bulbar progression (MSA-C).",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     "FEN-06": {
       "nombre": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
       "perfil_logopedico": "Cuadro no progresivo o del neurodesarrollo con discapacidad intelectual, epilepsia o afectación multisistémica temprana.",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "nombre_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "perfil_logopedico_en": "Non-progressive or neurodevelopmental condition with intellectual disability, epilepsy, or early multisystem involvement.",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     }
   },
   "variantes": [
@@ -49,7 +73,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Adquirida inespecífica",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Non-specific acquired",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-002",
@@ -59,7 +87,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Carencial / Metabólica adquirida",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Deficiency / Acquired metabolic",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-003",
@@ -69,7 +101,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Infecciosa / Postinfecciosa",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Infectious / Post-infectious",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-004",
@@ -79,7 +115,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Infecciosa / Postinfecciosa",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Infectious / Post-infectious",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-005",
@@ -89,7 +129,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Topografía apendicular superior",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Upper appendicular topography",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-006",
@@ -99,7 +143,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Vascular (Secuela DCA)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Vascular (Sequela DCA)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-007",
@@ -109,7 +157,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Tóxica / Farmacológica",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Toxic / Pharmacological",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-008",
@@ -119,7 +171,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Tóxica / Farmacológica",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Toxic / Pharmacological",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-009",
@@ -129,7 +185,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Tóxica / Farmacológica",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Toxic / Pharmacological",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-010",
@@ -139,7 +199,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Metabólica hereditaria / Neuropática",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Hereditary metabolic / Neuropathic",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-011",
@@ -149,7 +213,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Metabólica hereditaria (Refsum)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Hereditary metabolic (Refsum)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-012",
@@ -159,7 +227,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Vascular (DCA)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Vascular (DCA)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-013",
@@ -169,7 +241,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Vascular (DCA embólico)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Vascular (Embolic DCA)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-014",
@@ -179,7 +255,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Vascular (DCA hemorrágico)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Vascular (Hemorrhagic DCA)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-015",
@@ -189,7 +269,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Infecciosa / Postinfecciosa",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Infectious / Post-infectious",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-016",
@@ -199,7 +283,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Vascular (DCA isquémico)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Vascular (Ischemic DCA)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-017",
@@ -209,7 +297,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Metabólica hereditaria tratable",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Treatable hereditary metabolic",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-018",
@@ -219,7 +311,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Infecciosa crónica SNC",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Chronic infectious CNS",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-019",
@@ -229,7 +325,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Inmunomediada",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Immunomediated",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-020",
@@ -239,7 +339,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Mitocondrial",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Mitochondrial",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-021",
@@ -249,7 +353,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Parkinsonismo atípico (MSA-C)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Atypical parkinsonism (MSA-C)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-022",
@@ -259,7 +367,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Siderosis superficial / Hipoacusia",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Superficial siderosis / Hearing loss",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-023",
@@ -269,7 +381,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Topografía apendicular inferior",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Lower appendicular topography",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-024",
@@ -279,7 +395,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Topografía apendicular superior",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Upper appendicular topography",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-025",
@@ -289,7 +409,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Sindrómico multisistémico",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Multisystemic syndromic",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-026",
@@ -299,7 +423,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Neurosensorial (Hipoacusia + DI)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Neurosensory (Hearing loss + ID)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-027",
@@ -309,7 +437,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Neurosensorial (Retinopatía)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Neurosensory (Retinopathy)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-028",
@@ -319,7 +451,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Sindrómico / Reparación ADN",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Syndromic / DNA repair",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-029",
@@ -329,7 +465,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Parálisis cerebral / Congénito",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Cerebral palsy / Congenital",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-030",
@@ -339,7 +479,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Vascular lacunar (DCA)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Lacunar vascular (DCA)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-031",
@@ -349,7 +493,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "ADCA / Espinocerebelosa",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "ADCA / Spinocerebellar",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-032",
@@ -359,7 +507,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "ADCA + Sordera + Narcolepsia (ADCA-DN)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "ADCA + Deafness + Narcolepsy (ADCA-DN)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-033",
@@ -369,7 +521,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "Espástico-atáxica autosómica dominante",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "Autosomal dominant spastic-ataxic",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-034",
@@ -379,7 +535,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "Paraparesia espástica / Atáxica",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "Spastic / Ataxic paraparesis",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-035",
@@ -389,7 +549,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Recesiva metabólica (CoQ10)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "Recessive metabolic (CoQ10)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-036",
@@ -399,7 +563,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "Recesiva con espasticidad tardía",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "Recessive with late spasticity",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-037",
@@ -409,7 +577,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Apraxia oculomotora (AOA1)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Oculomotor apraxia (AOA1)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-038",
@@ -419,7 +591,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Apraxia oculomotora (AOA2)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Oculomotor apraxia (AOA2)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-039",
@@ -429,7 +605,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Cerebelosa recesiva / Sacádicos",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "Recessive cerebellar / Saccadic",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-040",
@@ -439,7 +619,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Neurodesarrollo / Epilepsia / DI",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Neurodevelopment / Epilepsy / ID",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-041",
@@ -449,7 +633,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Neurodesarrollo / Epilepsia / DI (WWOX)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Neurodevelopment / Epilepsy / ID (WWOX)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-042",
@@ -459,7 +647,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Apraxia oculomotora + Piramidal",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Oculomotor apraxia + Pyramidal",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-043",
@@ -469,7 +661,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "ARSACS (Espástico-atáxica)",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "ARSACS (Spastic-ataxic)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-044",
@@ -479,7 +675,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "Espástico-atáxica + Leucoencefalopatía",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "Spastic-ataxic + Leukoencephalopathy",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-045",
@@ -489,7 +689,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "Espástico-atáxica + Atrofia óptica + Disartria",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "Spastic-ataxic + Optic atrophy + Dysarthria",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-046",
@@ -499,7 +703,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Sindrómico infantil / Atrofia óptica",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Childhood syndromic / Optic atrophy",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-047",
@@ -509,7 +717,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Tronco cerebeloso general",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "General cerebellar trunk",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-048",
@@ -519,7 +731,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Tóxica / Química",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Toxic / Chemical",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-049",
@@ -529,7 +745,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Tóxica / Etanol",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Toxic / Ethanol",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-050",
@@ -539,7 +759,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Cerebelosa recesiva no progresiva",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "Non-progressive recessive cerebellar",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-051",
@@ -549,7 +773,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Congénito / Displasia ectodérmica",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Congenital / Ectodermal dysplasia",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-052",
@@ -559,7 +787,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Tóxica / Alcoholismo crónico",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Toxic / Chronic alcoholism",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-053",
@@ -569,7 +801,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Neurosensorial / Endocrina (Boucher-Neuhäuser)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Neurosensory / Endocrine (Boucher-Neuhäuser)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-054",
@@ -579,7 +815,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "CANVAS (Neuropática + Vestibular)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "CANVAS (Neuropathic + Vestibular)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-055",
@@ -589,7 +829,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Apraxia oculomotora (AOA4)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Oculomotor apraxia (AOA4)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-056",
@@ -599,7 +843,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Congénito / Quistes cerebelosos",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Congenital / Cerebellar cysts",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-057",
@@ -609,7 +857,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "Espástico-atáxica metabólica",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "Metabolic spastic-ataxic",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-058",
@@ -619,7 +871,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Congénito neurosensorial",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Congenital neurosensory",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-059",
@@ -629,7 +885,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Congénito / RNU12",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Congenital / RNU12",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-060",
@@ -639,7 +899,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Congénito no progresivo",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Non-progressive congenital",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-061",
@@ -649,7 +913,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "DRPLA (Expansión CAG / Mioclonías)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "DRPLA (CAG expansion / Myoclonus)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-062",
@@ -659,7 +927,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Tóxica / Farmacológica",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Toxic / Pharmacological",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-063",
@@ -669,7 +941,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Cerebelosa no progresiva",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "Non-progressive cerebellar",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-064",
@@ -679,7 +955,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Neurodegeneración infantil temprana",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Early childhood neurodegeneration",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-065",
@@ -689,7 +969,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Ataxia episódica (Canalopatía)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "Episodic ataxia (Channelopathy)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-066",
@@ -699,7 +983,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Ligada al X / Sordera + Ceguera (Arts)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "X-linked / Deafness + Blindness (Arts)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-067",
@@ -709,7 +997,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Inmunomediada aguda (Miller Fisher)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Acute immunomediated (Miller Fisher)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-068",
@@ -719,7 +1011,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "FXTAS (Premutación FMR1)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "FXTAS (FMR1 premutation)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-069",
@@ -729,7 +1025,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Ataxia de Friedreich (FRDA · Núcleo)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Friedreich's ataxia (FRDA · Nucleus)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-070",
@@ -739,7 +1039,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Sindrómico complejo",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Complex syndromic",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-071",
@@ -749,7 +1053,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Congénito (Aniridia + Ataxia + DI)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Congenital (Aniridia + Ataxia + ID)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-072",
@@ -759,7 +1067,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Tronco hereditario general (Núcleo)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "General hereditary trunk (Nucleus)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-073",
@@ -769,7 +1081,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Dismetría motora",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Motor dysmetria",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-074",
@@ -779,7 +1095,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Dismetría motora",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Motor dysmetria",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-075",
@@ -789,7 +1109,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Leucodistrofia hipomielinizante (H-ABC)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Hypomyelinating leukodystrophy (H-ABC)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-076",
@@ -799,7 +1123,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Leucodistrofia hipomielinizante (HEMS)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Hypomyelinating leukodystrophy (HEMS)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-077",
@@ -809,7 +1137,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Leucodistrofia 4H",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "4H leukodystrophy",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-078",
@@ -819,7 +1151,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Sindrómico infantil multisistémico (IMNEPD)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Multisystemic childhood syndromic (IMNEPD)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-079",
@@ -829,7 +1165,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Congénito / Infantil no progresivo",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Congenital / Non-progressive childhood",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-080",
@@ -839,7 +1179,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Ataxia cerebelosa de inicio tardío (LOCA)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "Late-onset cerebellar ataxia (LOCA)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-081",
@@ -849,7 +1193,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Topografía apendicular inferior",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Lower appendicular topography",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-082",
@@ -859,7 +1207,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Leucoencefalopatía",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Leukoencephalopathy",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-083",
@@ -869,7 +1221,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Leucoencefalopatía / Hipomielinización",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Leukoencephalopathy / Hypomyelination",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-084",
@@ -879,7 +1235,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Mitocondrial + Retinopatía",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Mitochondrial + Retinopathy",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-085",
@@ -889,7 +1249,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Semiología motora general",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "General motor semiology",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-086",
@@ -899,7 +1263,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Neuropática + Retinosis + Diabetes",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Neuropathic + Retinosis + Diabetes",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-087",
@@ -909,7 +1277,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Mioclonías + Sordera neurosensorial",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Myoclonus + Neurosensory deafness",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-088",
@@ -919,7 +1291,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Sindrómico del neurodesarrollo",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Neurodevelopmental syndromic",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-089",
@@ -929,7 +1305,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Neurodesarrollo + Cardiopatía",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Neurodevelopment + Heart disease",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-090",
@@ -939,7 +1319,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Neurodesarrollo + Disfagia infantil",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Neurodevelopment + Childhood dysphagia",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-091",
@@ -949,7 +1333,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Mitocondrial (Síndrome NARP)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Mitochondrial (NARP syndrome)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-092",
@@ -959,7 +1347,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Lipofuscinosis ceroidea neuronal (CLN10)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Neuronal ceroidal lipofuscinosis (CLN10)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-093",
@@ -969,7 +1361,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Lipofuscinosis ceroidea neuronal (CLN11)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Neuronal ceroidal lipofuscinosis (CLN11)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-094",
@@ -979,7 +1375,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Hereditaria + Neuropatía periférica",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Hereditary + Peripheral neuropathy",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-095",
@@ -989,7 +1389,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Leucodistrofia hipomielinizante (NKX6-2)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Hypomyelinating leukodystrophy (NKX6-2)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-096",
@@ -999,7 +1403,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "No progresiva",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Non-progressive",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-097",
@@ -1009,7 +1417,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "No progresiva + DI",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Non-progressive + ID",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-098",
@@ -1019,7 +1431,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Vascular mesencefálico (DCA)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Mesencephalic vascular (DCA)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-099",
@@ -1029,7 +1445,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Leucodistrofia",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Leukodystrophy",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-100",
@@ -1039,7 +1459,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Visuomotora parietal (No cerebelosa)",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Parietal visuomotor (Non-cerebellar)",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-101",
@@ -1049,7 +1473,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Neurodesarrollo + Neuropatía",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Neurodevelopment + Neuropathy",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-102",
@@ -1059,7 +1487,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Semiología mixta parkinsoniana-atáxica",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Mixed parkinsonian-ataxic semiology",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-103",
@@ -1069,7 +1501,11 @@
       "macrofenotipo": "Adquirido / Secundario (Vascular, Tóxico, Inmune, Infeccioso y MSA-C)",
       "subgrupo_clinico": "Vascular posthemiplejía (DCA)",
       "ambito_logo_pilot": "Puente DCA / Diferencial Parkinson (MSA-C) / Etiología Reversible",
-      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición."
+      "alerta_seguridad_y_caa": "Si es vascular -> protocolo agudo DCA (cribado <4-24h); si es MSA-C -> bandera roja de parkinsonismo atípico; si es tóxico/carencial -> coordinar retirada/reposición.",
+      "macrofenotipo_en": "Acquired / Secondary (Vascular, Toxic, Immune, Infectious and MSA-C)",
+      "subgrupo_clinico_en": "Post-hemiplegic vascular (DCA)",
+      "ambito_logo_pilot_en": "Brainstem DCA / Differential Parkinson (MSA-C) / Reversible Etiology",
+      "alerta_seguridad_y_caa_en": "If vascular -> acute DCA protocol (screening <4-24h); if MSA-C -> red flag for atypical parkinsonism; if toxic/deficiency -> coordinate withdrawal/replacement."
     },
     {
       "id": "ATX-VAR-104",
@@ -1079,7 +1515,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Recesiva + Hipoacusia neurosensorial",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Recessive + Neurosensory hearing loss",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-105",
@@ -1089,7 +1529,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Displasia sindrómica",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Syndromic dysplasia",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-106",
@@ -1099,7 +1543,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Ataxia cerebelosa hereditaria",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "Hereditary cerebellar ataxia",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-107",
@@ -1109,7 +1557,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Sindrómico / Síndrome EAST-SeSAME",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Syndromic / EAST-SeSAME syndrome",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-108",
@@ -1119,7 +1571,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Semiología cordonal posterior / sensitiva",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Posterior cord / Sensory semiology",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-109",
@@ -1129,7 +1585,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Neuropatía atáxica sensitiva (SANDO/POLG)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Sensory ataxic neuropathy (SANDO/POLG)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-110",
@@ -1139,7 +1599,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Topografía monomiélica",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Monomelic topography",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-111",
@@ -1149,7 +1613,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Semiología mixta espástico-atáxica",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Mixed spastic-ataxic semiology",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-112",
@@ -1159,7 +1627,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "Espástico-atáxica",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "Spastic-ataxic",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-113",
@@ -1169,7 +1641,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "Espástico-atáxica + Disartria metabólica",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "Spastic-ataxic + Metabolic dysarthria",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-114",
@@ -1179,7 +1655,11 @@
       "macrofenotipo": "Espástico-Atáxico (Piramidal + Cerebeloso)",
       "subgrupo_clinico": "SPG7 (Fenotipo espástico-atáxico)",
       "ambito_logo_pilot": "Ataxia Hereditaria / Paraparesia Espástica (Adulto)",
-      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar."
+      "alerta_seguridad_y_caa": "Evitar esfuerzos vocales máximos que agraven la hiperfunción laríngea; vigilar espasticidad bulbar.",
+      "macrofenotipo_en": "Spastic-Ataxic (Pyramidal + Cerebellar)",
+      "subgrupo_clinico_en": "SPG7 (Spastic-ataxic phenotype)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia / Spastic Paraparesis (Adult)",
+      "alerta_seguridad_y_caa_en": "Avoid maximum vocal efforts that worsen laryngeal hyperfunction; monitor bulbar spasticity."
     },
     {
       "id": "ATX-VAR-115",
@@ -1189,7 +1669,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Ataxia espinal / Cordonal",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Spinal / Cord ataxia",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-116",
@@ -1199,7 +1683,11 @@
       "macrofenotipo": "Hereditario Cerebeloso / Espinocerebeloso Puro y Tardío",
       "subgrupo_clinico": "Familia SCA (Núcleo)",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal."
+      "alerta_seguridad_y_caa": "Priorizar sobrearticulación, enlentecimiento, pausas y control de fatiga; vigilancia instrumental VFSS/FEES si SARA > 15 o pérdida ponderal.",
+      "macrofenotipo_en": "Hereditary Cerebellar / Pure and Late Spinocerebellar",
+      "subgrupo_clinico_en": "SCA family (Nucleus)",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Prioritize over-articulation, slowing, pauses, and fatigue control; instrumental monitoring VFSS/FEES if SARA > 15 or weight loss."
     },
     {
       "id": "ATX-VAR-117",
@@ -1209,7 +1697,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Semiología postural / estática",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Postural / Static semiology",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-118",
@@ -1219,7 +1711,11 @@
       "macrofenotipo": "Semiológico / Topográfico (Findings)",
       "subgrupo_clinico": "Topografía axial / tronco",
       "ambito_logo_pilot": "Transversal (Hallazgo motor aislado)",
-      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma."
+      "alerta_seguridad_y_caa": "Evaluar ataxia de miembros superiores y tronco antes de pautar teclados táctiles o alimentación autónoma.",
+      "macrofenotipo_en": "Semiological / Topographical (Findings)",
+      "subgrupo_clinico_en": "Axial / Trunk topography",
+      "ambito_logo_pilot_en": "Transversal (Isolated motor finding)",
+      "alerta_seguridad_y_caa_en": "Evaluate upper limb and trunk ataxia before prescribing touch keyboards or autonomous feeding."
     },
     {
       "id": "ATX-VAR-119",
@@ -1229,7 +1725,11 @@
       "macrofenotipo": "Espinocerebeloso-Neuropático, Sensorial y Mitocondrial (FRDA / AOA / FXTAS)",
       "subgrupo_clinico": "Neurodegeneración central/periférica + DM1",
       "ambito_logo_pilot": "Ataxia Hereditaria (Adulto · Alto Riesgo Sistémico)",
-      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía."
+      "alerta_seguridad_y_caa": "PROHIBIDO NMES/EENM en Friedreich (GRADE); alto riesgo de aspiración silente (VFSS/FEES); descartar eye-tracking si hay apraxia oculomotora o retinopatía.",
+      "macrofenotipo_en": "Spinocerebellar-Neuropathic, Sensory and Mitochondrial (FRDA / AOA / FXTAS)",
+      "subgrupo_clinico_en": "Central/peripheral neurodegeneration + DM1",
+      "ambito_logo_pilot_en": "Hereditary Ataxia (Adult · High Systemic Risk)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED NMES/EENM in Friedreich (GRADE); high risk of silent aspiration (VFSS/FEES); rule out eye-tracking if there is oculomotor apraxia or retinopathy."
     },
     {
       "id": "ATX-VAR-120",
@@ -1239,7 +1739,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Leucoencefalopatía (VWM)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Leukoencephalopathy (VWM)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-121",
@@ -1249,7 +1753,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Neurodesarrollo ligado al X (Christianson)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "X-linked neurodevelopment (Christianson)",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-122",
@@ -1259,7 +1767,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Neurodesarrollo ligado al X + Apraxia",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "X-linked neurodevelopment + Apraxia",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-123",
@@ -1269,7 +1781,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Neurodegenerativo infantil ligado al X",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "X-linked childhood neurodegenerative",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-124",
@@ -1279,7 +1795,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Congénito no progresivo ligado al X",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Non-progressive X-linked congenital",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     },
     {
       "id": "ATX-VAR-125",
@@ -1289,7 +1809,11 @@
       "macrofenotipo": "Congénito, Leucodistrófico y Sindrómico del Neurodesarrollo",
       "subgrupo_clinico": "Progresivo ligado al X",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de exclusión / Pediátrico)",
-      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada."
+      "alerta_seguridad_y_caa": "Activar filtro de exclusión de protocolo adulto estándar; derivar a abordaje habilitador/pediátrico y CAA adaptada.",
+      "macrofenotipo_en": "Congenital, Leukodystrophic and Syndromic Neurodevelopmental",
+      "subgrupo_clinico_en": "Progressive X-linked",
+      "ambito_logo_pilot_en": "Out of adult scope v1.0 (Exclusion filter / Pediatric)",
+      "alerta_seguridad_y_caa_en": "Activate standard adult protocol exclusion filter; refer for habilitative/pediatric approach and adapted AAC."
     }
   ]
 }

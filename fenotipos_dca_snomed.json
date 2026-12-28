@@ -9,49 +9,77 @@
       "jerarquia_snomed": "Cerebrovascular accident (230690007) / Cerebral infarction (432504007) / Intracerebral hemorrhage (274100004)",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
       "perfil_logopedico": "Afasia y apraxia del habla (hemisferio izquierdo), trastorno cognitivo-comunicativo derecho (RHD: pragmática, prosodia, heminegligencia), disartria y disfagia orofaríngea aguda.",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "nombre_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "perfil_logopedico_en": "Aphasia and speech apraxia (left hemisphere), right hemisphere cognitive-communicative disorder (RHD: pragmatics, prosody, hemispatial neglect), acute dysarthria and oropharyngeal dysphagia.",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     "DCA-FEN-02": {
       "nombre": "DCA Traumático Leve / Conmoción (mTBI)",
       "jerarquia_snomed": "Traumatic brain injury (127295002)",
       "ambito_logo_pilot": "DCA Traumático Leve · Protocolo mTBI / PCS (CCEAS-Map)",
       "perfil_logopedico": "Lentitud de procesamiento, fatiga cognitiva, dificultad en conversación grupal o en ruido, anomia sutil y cefalea/sensibilidad sensorial.",
-      "alerta_seguridad_y_caa": "PROHIBIDO aplicar baterías cognitivas exhaustivas en los primeros 30 días post-conmoción (CCEAS-Map 2023); iniciar intervención contextualizada entre los días 15 y 90 si persisten síntomas; realizar cribado audiológico."
+      "alerta_seguridad_y_caa": "PROHIBIDO aplicar baterías cognitivas exhaustivas en los primeros 30 días post-conmoción (CCEAS-Map 2023); iniciar intervención contextualizada entre los días 15 y 90 si persisten síntomas; realizar cribado audiológico.",
+      "nombre_en": "Mild Traumatic Brain Injury / Concussion (mTBI)",
+      "ambito_logo_pilot_en": "Mild Traumatic Brain Injury · mTBI / PCS Protocol (CCEAS-Map)",
+      "perfil_logopedico_en": "Processing speed slowing, cognitive fatigue, difficulty in group conversation or in noise, subtle anomia, and headache/sensory sensitivity.",
+      "alerta_seguridad_y_caa_en": "PROHIBITED to apply exhaustive cognitive batteries in the first 30 days post-concussion (CCEAS-Map 2023); initiate contextualized intervention between days 15 and 90 if symptoms persist; conduct audiological screening."
     },
     "DCA-FEN-03": {
       "nombre": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "jerarquia_snomed": "Traumatic brain injury (127295002) / Brain damage",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
       "perfil_logopedico": "Trastorno cognitivo-comunicativo (TCC), déficit de cognición social, disfunción ejecutiva/anosognosia, amnesia postraumática (PTA) y disartria mixta (espástico-atáxica/flácida) o velofaríngea.",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "nombre_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "perfil_logopedico_en": "Cognitive-communicative disorder (CCD), social cognition deficit, executive dysfunction/anosognosia, post-traumatic amnesia (PTA), and mixed dysarthria (spastic-ataxic/flaccid) or velopharyngeal.",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     "DCA-FEN-04": {
       "nombre": "DCA Hipóxico-Isquémico y Anóxico",
       "jerarquia_snomed": "Brain damage",
       "ambito_logo_pilot": "DCA No Traumático · Encefalopatía Hipóxico-Anóxica",
       "perfil_logopedico": "Afectación bihemisférica difusa con déficit severo de memoria episódica, atención sostenida, velocidad de procesamiento, funciones ejecutivas y posible epilepsia post-hipóxica.",
-      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia."
+      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia.",
+      "nombre_en": "Hypoxic-Ischemic and Anoxic Injury",
+      "ambito_logo_pilot_en": "Non-Traumatic CVA · Hypoxic-Anoxic Encephalopathy",
+      "perfil_logopedico_en": "Diffuse bilateral impairment with severe deficits in episodic memory, sustained attention, processing speed, executive functions, and possible post-hypoxic epilepsy.",
+      "alerta_seguridad_y_caa_en": "Prioritize errorless learning, electronic external aids with reminders, and strict fatigue management; monitor for post-hypoxic seizures and anosognosia."
     },
     "DCA-FEN-05": {
       "nombre": "Secuelas Vasculares Crónicas (>6 meses)",
       "jerarquia_snomed": "Cerebrovascular disease (62914000)",
       "ambito_logo_pilot": "DCA Vascular · Fase Crónica y Comunitaria (NICE NG252)",
       "perfil_logopedico": "Afasia crónica, disartria residual no progresiva, apraxia del habla y restricciones de participación comunicativa, social o laboral.",
-      "alerta_seguridad_y_caa": "Enfocar objetivos en participación ecológica (CIF), entrenamiento al entorno, apoyo en retorno laboral/comunitario y considerar programa intensivo Be Clear (presencial o telerehabilitación) en disartria crónica."
+      "alerta_seguridad_y_caa": "Enfocar objetivos en participación ecológica (CIF), entrenamiento al entorno, apoyo en retorno laboral/comunitario y considerar programa intensivo Be Clear (presencial o telerehabilitación) en disartria crónica.",
+      "nombre_en": "Chronic Vascular Sequelae (>6 months)",
+      "ambito_logo_pilot_en": "Vascular CVA · Chronic and Community Phase (NICE NG252)",
+      "perfil_logopedico_en": "Chronic aphasia, non-progressive residual dysarthria, speech apraxia, and restrictions in communicative, social, or occupational participation.",
+      "alerta_seguridad_y_caa_en": "Focus objectives on ecological participation (ICF), environmental training, support for return to work/community, and consider intensive Be Clear program (in-person or telerehabilitation) in chronic dysarthria."
     },
     "DCA-FEN-06": {
       "nombre": "Secuelas Cognitivo-Lingüísticas y Conductuales Post-Lesión (Nodos Funcionales)",
       "jerarquia_snomed": "Brain damage",
       "ambito_logo_pilot": "Codificación Dual · Manifestación Funcional Post-DCA",
       "perfil_logopedico": "Afasia secundaria a lesión orgánica, trastorno mnésico orgánico y alteraciones conductuales/emocionales no psicóticas post-daño cerebral.",
-      "alerta_seguridad_y_caa": "No utilizar como diagnóstico etiológico único: codificar siempre junto a la causa (DCA-FEN-01 a 05); diferenciar afasia pura de TCC y aplicar apoyo conductual positivo (PBS) y estrategias compensatorias."
+      "alerta_seguridad_y_caa": "No utilizar como diagnóstico etiológico único: codificar siempre junto a la causa (DCA-FEN-01 a 05); diferenciar afasia pura de TCC y aplicar apoyo conductual positivo (PBS) y estrategias compensatorias.",
+      "nombre_en": "Post-Injury Cognitive-Linguistic and Behavioral Sequelae (Functional Nodes)",
+      "ambito_logo_pilot_en": "Dual Coding · Functional Manifestation Post-CVA",
+      "perfil_logopedico_en": "Aphasia secondary to organic injury, organic memory disorder, and non-psychotic behavioral/emotional disturbances post-brain injury.",
+      "alerta_seguridad_y_caa_en": "Do not use as a sole etiological diagnosis: always code alongside the cause (DCA-FEN-01 to 05); differentiate pure aphasia from CCD and apply positive behavioral support (PBS) and compensatory strategies."
     },
     "DCA-FEN-07": {
       "nombre": "Daño Cerebral Congénito y Metabolopatías Infantiles (Filtro de Exclusión)",
       "jerarquia_snomed": "Brain damage",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de Exclusión Pediátrica)",
       "perfil_logopedico": "Daño cerebral prenatal/perinatal o encefalopatías genético-metabólicas infantiles graves (pseudo-TORCH USP18, déficit de HMG-CoA sintasa).",
-      "alerta_seguridad_y_caa": "FILTRO DE EXCLUSIÓN: no son cuadros de DCA adulto; bloquear protocolos de rehabilitación de adulto v1.0 y redirigir a abordaje pediátrico/neurometabólico."
+      "alerta_seguridad_y_caa": "FILTRO DE EXCLUSIÓN: no son cuadros de DCA adulto; bloquear protocolos de rehabilitación de adulto v1.0 y redirigir a abordaje pediátrico/neurometabólico.",
+      "nombre_en": "Congenital Brain Injury and Pediatric Metabolic Disorders (Exclusion Filter)",
+      "ambito_logo_pilot_en": "Outside Adult Scope v1.0 (Pediatric Exclusion Filter)",
+      "perfil_logopedico_en": "Prenatal/perinatal brain injury or severe genetic-metabolic pediatric encephalopathies (pseudo-TORCH USP18, HMG-CoA synthase deficiency).",
+      "alerta_seguridad_y_caa_en": "EXCLUSION FILTER: these are not adult CVA cases; block adult rehabilitation protocols v1.0 and redirect to pediatric/neurometabolic approach."
     }
   },
   "variantes": [
@@ -64,7 +92,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Ictus / Accidente cerebrovascular (tronco)",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Stroke / Cerebrovascular Accident (trunk)",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-002",
@@ -75,7 +107,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Infarto cerebral (ictus isquémico)",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Cerebral Infarction (ischemic stroke)",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-003",
@@ -86,7 +122,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Ictus isquémico",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Ischemic Stroke",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-004",
@@ -97,7 +137,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Infarto cerebral embólico",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Embolic Cerebral Infarction",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-005",
@@ -108,7 +152,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Infarto cerebral trombótico",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Thrombotic Cerebral Infarction",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-006",
@@ -119,7 +167,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Infarto lacunar",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Lacunar Infarction",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-007",
@@ -130,7 +182,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Infarto de tronco encefálico (alto riesgo bulbar)",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Brainstem Infarction (high bulbar risk)",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-008",
@@ -141,7 +197,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Infarto cerebeloso (ataxia/disartria vascular)",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Cerebellar Infarction (ataxia/vascular dysarthria)",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-009",
@@ -152,7 +212,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Hemorragia intracerebral",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Intracerebral Hemorrhage",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-010",
@@ -163,7 +227,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Hemorragia subaracnoidea no traumática",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Non-traumatic Subarachnoid Hemorrhage",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-011",
@@ -174,7 +242,11 @@
       "macrofenotipo": "DCA Vascular Isquémico y Hemorrágico Agudo/Subagudo (Ictus)",
       "subgrupo_clinico": "Infarto cerebral silente / subclínico",
       "ambito_logo_pilot": "DCA Vascular · Vía Aguda/Subaguda (NICE NG236)",
-      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo."
+      "alerta_seguridad_y_caa": "Cribado precoz de disfagia (<4-24 h) antes de ingesta oral; prohibido pautar niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente en ictus de tronco/cerebelo.",
+      "macrofenotipo_en": "Acute/Subacute Ischemic and Hemorrhagic Stroke (CVA)",
+      "subgrupo_clinico_en": "Silent / Subclinical Cerebral Infarction",
+      "ambito_logo_pilot_en": "Vascular CVA · Acute/Subacute Pathway (NICE NG236)",
+      "alerta_seguridad_y_caa_en": "Early screening for dysphagia (<4-24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration in brainstem/cerebellar strokes."
     },
     {
       "id": "DCA-VAR-012",
@@ -185,7 +257,11 @@
       "macrofenotipo": "DCA Traumático Leve / Conmoción (mTBI)",
       "subgrupo_clinico": "Conmoción cerebral",
       "ambito_logo_pilot": "DCA Traumático Leve · Protocolo mTBI / PCS (CCEAS-Map)",
-      "alerta_seguridad_y_caa": "PROHIBIDO aplicar baterías cognitivas exhaustivas en los primeros 30 días post-conmoción (CCEAS-Map 2023); iniciar intervención contextualizada entre los días 15 y 90 si persisten síntomas; realizar cribado audiológico."
+      "alerta_seguridad_y_caa": "PROHIBIDO aplicar baterías cognitivas exhaustivas en los primeros 30 días post-conmoción (CCEAS-Map 2023); iniciar intervención contextualizada entre los días 15 y 90 si persisten síntomas; realizar cribado audiológico.",
+      "macrofenotipo_en": "Mild Traumatic Brain Injury / Concussion (mTBI)",
+      "subgrupo_clinico_en": "Concussion",
+      "ambito_logo_pilot_en": "Mild Traumatic Brain Injury · mTBI / PCS Protocol (CCEAS-Map)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED to apply exhaustive cognitive batteries in the first 30 days post-concussion (CCEAS-Map 2023); initiate contextualized intervention between days 15 and 90 if symptoms persist; conduct audiological screening."
     },
     {
       "id": "DCA-VAR-013",
@@ -196,7 +272,11 @@
       "macrofenotipo": "DCA Traumático Leve / Conmoción (mTBI)",
       "subgrupo_clinico": "TCE leve (mTBI)",
       "ambito_logo_pilot": "DCA Traumático Leve · Protocolo mTBI / PCS (CCEAS-Map)",
-      "alerta_seguridad_y_caa": "PROHIBIDO aplicar baterías cognitivas exhaustivas en los primeros 30 días post-conmoción (CCEAS-Map 2023); iniciar intervención contextualizada entre los días 15 y 90 si persisten síntomas; realizar cribado audiológico."
+      "alerta_seguridad_y_caa": "PROHIBIDO aplicar baterías cognitivas exhaustivas en los primeros 30 días post-conmoción (CCEAS-Map 2023); iniciar intervención contextualizada entre los días 15 y 90 si persisten síntomas; realizar cribado audiológico.",
+      "macrofenotipo_en": "Mild Traumatic Brain Injury / Concussion (mTBI)",
+      "subgrupo_clinico_en": "Mild TBI (mTBI)",
+      "ambito_logo_pilot_en": "Mild Traumatic Brain Injury · mTBI / PCS Protocol (CCEAS-Map)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED to apply exhaustive cognitive batteries in the first 30 days post-concussion (CCEAS-Map 2023); initiate contextualized intervention between days 15 and 90 if symptoms persist; conduct audiological screening."
     },
     {
       "id": "DCA-VAR-014",
@@ -207,7 +287,11 @@
       "macrofenotipo": "DCA Traumático Leve / Conmoción (mTBI)",
       "subgrupo_clinico": "Síndrome posconmocional (PCS)",
       "ambito_logo_pilot": "DCA Traumático Leve · Protocolo mTBI / PCS (CCEAS-Map)",
-      "alerta_seguridad_y_caa": "PROHIBIDO aplicar baterías cognitivas exhaustivas en los primeros 30 días post-conmoción (CCEAS-Map 2023); iniciar intervención contextualizada entre los días 15 y 90 si persisten síntomas; realizar cribado audiológico."
+      "alerta_seguridad_y_caa": "PROHIBIDO aplicar baterías cognitivas exhaustivas en los primeros 30 días post-conmoción (CCEAS-Map 2023); iniciar intervención contextualizada entre los días 15 y 90 si persisten síntomas; realizar cribado audiológico.",
+      "macrofenotipo_en": "Mild Traumatic Brain Injury / Concussion (mTBI)",
+      "subgrupo_clinico_en": "Post-Concussion Syndrome (PCS)",
+      "ambito_logo_pilot_en": "Mild Traumatic Brain Injury · mTBI / PCS Protocol (CCEAS-Map)",
+      "alerta_seguridad_y_caa_en": "PROHIBITED to apply exhaustive cognitive batteries in the first 30 days post-concussion (CCEAS-Map 2023); initiate contextualized intervention between days 15 and 90 if symptoms persist; conduct audiological screening."
     },
     {
       "id": "DCA-VAR-015",
@@ -218,7 +302,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "Traumatismo craneoencefálico (tronco)",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Cranioencephalic Trauma (trunk)",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-016",
@@ -229,7 +317,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "TCE moderado y grave (GCS 3-12)",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Moderate and Severe TBI (GCS 3-12)",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-017",
@@ -240,7 +332,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "TCE cerrado",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Closed TBI",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-018",
@@ -251,7 +347,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "TCE abierto / penetrante",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Open / Penetrating TBI",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-019",
@@ -262,7 +362,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "Lesión axonal difusa (LAD)",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Diffuse Axonal Injury (DAI)",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-020",
@@ -273,7 +377,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "Contusión cerebral traumática",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Traumatic Brain Contusion",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-021",
@@ -284,7 +392,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "Hematoma / hemorragia subdural traumática",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Traumatic Subdural Hematoma / Hemorrhage",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-022",
@@ -295,7 +407,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "Hematoma / hemorragia epidural traumática",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Traumatic Epidural Hematoma / Hemorrhage",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-023",
@@ -306,7 +422,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "Hemorragia subaracnoidea traumática",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Traumatic Subarachnoid Hemorrhage",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-024",
@@ -317,7 +437,11 @@
       "macrofenotipo": "DCA Traumático Moderado-Grave (Focal, Difuso y Hemorragia Traumática)",
       "subgrupo_clinico": "Daño cerebral traumático o no traumático (paraguas)",
       "ambito_logo_pilot": "DCA Traumático Moderado-Grave · Algoritmo INCOG 2.0",
-      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses)."
+      "alerta_seguridad_y_caa": "Monitorizar resolución de PTA (GOAT/O-Log) antes de test complejos; priorizar estrategias metacognitivas (GMT), entrenamiento del interlocutor (TBI Express) y cognición social (T-ScEmo); vigilar paradoja del lóbulo frontal y evaluar protocolo Be Clear en disartria crónica (>=6 meses).",
+      "macrofenotipo_en": "Moderate-Severe Traumatic Brain Injury (Focal, Diffuse, and Traumatic Hemorrhage)",
+      "subgrupo_clinico_en": "Traumatic or Non-Traumatic Brain Injury (umbrella)",
+      "ambito_logo_pilot_en": "Moderate-Severe Traumatic Brain Injury · INCOG 2.0 Algorithm",
+      "alerta_seguridad_y_caa_en": "Monitor resolution of PTA (GOAT/O-Log) before complex testing; prioritize metacognitive strategies (GMT), communication partner training (TBI Express), and social cognition (T-ScEmo); watch for frontal lobe paradox and evaluate Be Clear protocol in chronic dysarthria (>=6 months)."
     },
     {
       "id": "DCA-VAR-025",
@@ -328,7 +452,11 @@
       "macrofenotipo": "DCA Hipóxico-Isquémico y Anóxico",
       "subgrupo_clinico": "Encefalopatía anóxica",
       "ambito_logo_pilot": "DCA No Traumático · Encefalopatía Hipóxico-Anóxica",
-      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia."
+      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia.",
+      "macrofenotipo_en": "Hypoxic-Ischemic and Anoxic Injury",
+      "subgrupo_clinico_en": "Anoxic Encephalopathy",
+      "ambito_logo_pilot_en": "Non-Traumatic CVA · Hypoxic-Anoxic Encephalopathy",
+      "alerta_seguridad_y_caa_en": "Prioritize errorless learning, electronic external aids with reminders, and strict fatigue management; monitor for post-hypoxic seizures and anosognosia."
     },
     {
       "id": "DCA-VAR-026",
@@ -339,7 +467,11 @@
       "macrofenotipo": "DCA Hipóxico-Isquémico y Anóxico",
       "subgrupo_clinico": "Lesión cerebral por hipoxia",
       "ambito_logo_pilot": "DCA No Traumático · Encefalopatía Hipóxico-Anóxica",
-      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia."
+      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia.",
+      "macrofenotipo_en": "Hypoxic-Ischemic and Anoxic Injury",
+      "subgrupo_clinico_en": "Brain Injury due to Hypoxia",
+      "ambito_logo_pilot_en": "Non-Traumatic CVA · Hypoxic-Anoxic Encephalopathy",
+      "alerta_seguridad_y_caa_en": "Prioritize errorless learning, electronic external aids with reminders, and strict fatigue management; monitor for post-hypoxic seizures and anosognosia."
     },
     {
       "id": "DCA-VAR-027",
@@ -350,7 +482,11 @@
       "macrofenotipo": "DCA Hipóxico-Isquémico y Anóxico",
       "subgrupo_clinico": "Complicación de daño cerebral anóxico",
       "ambito_logo_pilot": "DCA No Traumático · Encefalopatía Hipóxico-Anóxica",
-      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia."
+      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia.",
+      "macrofenotipo_en": "Hypoxic-Ischemic and Anoxic Injury",
+      "subgrupo_clinico_en": "Complication of Anoxic Brain Injury",
+      "ambito_logo_pilot_en": "Non-Traumatic CVA · Hypoxic-Anoxic Encephalopathy",
+      "alerta_seguridad_y_caa_en": "Prioritize errorless learning, electronic external aids with reminders, and strict fatigue management; monitor for post-hypoxic seizures and anosognosia."
     },
     {
       "id": "DCA-VAR-028",
@@ -361,7 +497,11 @@
       "macrofenotipo": "DCA Hipóxico-Isquémico y Anóxico",
       "subgrupo_clinico": "Daño cerebral anóxico periprocedimiento",
       "ambito_logo_pilot": "DCA No Traumático · Encefalopatía Hipóxico-Anóxica",
-      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia."
+      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia.",
+      "macrofenotipo_en": "Hypoxic-Ischemic and Anoxic Injury",
+      "subgrupo_clinico_en": "Periprocedural Anoxic Brain Injury",
+      "ambito_logo_pilot_en": "Non-Traumatic CVA · Hypoxic-Anoxic Encephalopathy",
+      "alerta_seguridad_y_caa_en": "Prioritize errorless learning, electronic external aids with reminders, and strict fatigue management; monitor for post-hypoxic seizures and anosognosia."
     },
     {
       "id": "DCA-VAR-029",
@@ -372,7 +512,11 @@
       "macrofenotipo": "DCA Hipóxico-Isquémico y Anóxico",
       "subgrupo_clinico": "Epilepsia secundaria a lesión cerebral hipóxica",
       "ambito_logo_pilot": "DCA No Traumático · Encefalopatía Hipóxico-Anóxica",
-      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia."
+      "alerta_seguridad_y_caa": "Priorizar aprendizaje sin errores (errorless learning), ayudas externas electrónicas con recordatorios y control estricto de fatiga; vigilar crisis epilépticas post-hipóxicas y anosognosia.",
+      "macrofenotipo_en": "Hypoxic-Ischemic and Anoxic Injury",
+      "subgrupo_clinico_en": "Epilepsy secondary to Hypoxic Brain Injury",
+      "ambito_logo_pilot_en": "Non-Traumatic CVA · Hypoxic-Anoxic Encephalopathy",
+      "alerta_seguridad_y_caa_en": "Prioritize errorless learning, electronic external aids with reminders, and strict fatigue management; monitor for post-hypoxic seizures and anosognosia."
     },
     {
       "id": "DCA-VAR-030",
@@ -383,7 +527,11 @@
       "macrofenotipo": "Secuelas Vasculares Crónicas (>6 meses)",
       "subgrupo_clinico": "Secuelas de infarto cerebral",
       "ambito_logo_pilot": "DCA Vascular · Fase Crónica y Comunitaria (NICE NG252)",
-      "alerta_seguridad_y_caa": "Enfocar objetivos en participación ecológica (CIF), entrenamiento al entorno, apoyo en retorno laboral/comunitario y considerar programa intensivo Be Clear (presencial o telerehabilitación) en disartria crónica."
+      "alerta_seguridad_y_caa": "Enfocar objetivos en participación ecológica (CIF), entrenamiento al entorno, apoyo en retorno laboral/comunitario y considerar programa intensivo Be Clear (presencial o telerehabilitación) en disartria crónica.",
+      "macrofenotipo_en": "Chronic Vascular Sequelae (>6 months)",
+      "subgrupo_clinico_en": "Sequelae of Cerebral Infarction",
+      "ambito_logo_pilot_en": "Vascular CVA · Chronic and Community Phase (NICE NG252)",
+      "alerta_seguridad_y_caa_en": "Focus objectives on ecological participation (ICF), environmental training, support for return to work/community, and consider intensive Be Clear program (in-person or telerehabilitation) in chronic dysarthria."
     },
     {
       "id": "DCA-VAR-031",
@@ -394,7 +542,11 @@
       "macrofenotipo": "Secuelas Vasculares Crónicas (>6 meses)",
       "subgrupo_clinico": "Secuelas de hemorragia intracerebral",
       "ambito_logo_pilot": "DCA Vascular · Fase Crónica y Comunitaria (NICE NG252)",
-      "alerta_seguridad_y_caa": "Enfocar objetivos en participación ecológica (CIF), entrenamiento al entorno, apoyo en retorno laboral/comunitario y considerar programa intensivo Be Clear (presencial o telerehabilitación) en disartria crónica."
+      "alerta_seguridad_y_caa": "Enfocar objetivos en participación ecológica (CIF), entrenamiento al entorno, apoyo en retorno laboral/comunitario y considerar programa intensivo Be Clear (presencial o telerehabilitación) en disartria crónica.",
+      "macrofenotipo_en": "Chronic Vascular Sequelae (>6 months)",
+      "subgrupo_clinico_en": "Sequelae of Intracerebral Hemorrhage",
+      "ambito_logo_pilot_en": "Vascular CVA · Chronic and Community Phase (NICE NG252)",
+      "alerta_seguridad_y_caa_en": "Focus objectives on ecological participation (ICF), environmental training, support for return to work/community, and consider intensive Be Clear program (in-person or telerehabilitation) in chronic dysarthria."
     },
     {
       "id": "DCA-VAR-032",
@@ -405,7 +557,11 @@
       "macrofenotipo": "Secuelas Cognitivo-Lingüísticas y Conductuales Post-Lesión (Nodos Funcionales)",
       "subgrupo_clinico": "Afasia secundaria a daño cerebral",
       "ambito_logo_pilot": "Codificación Dual · Manifestación Funcional Post-DCA",
-      "alerta_seguridad_y_caa": "No utilizar como diagnóstico etiológico único: codificar siempre junto a la causa (DCA-FEN-01 a 05); diferenciar afasia pura de TCC y aplicar apoyo conductual positivo (PBS) y estrategias compensatorias."
+      "alerta_seguridad_y_caa": "No utilizar como diagnóstico etiológico único: codificar siempre junto a la causa (DCA-FEN-01 a 05); diferenciar afasia pura de TCC y aplicar apoyo conductual positivo (PBS) y estrategias compensatorias.",
+      "macrofenotipo_en": "Post-Injury Cognitive-Linguistic and Behavioral Sequelae (Functional Nodes)",
+      "subgrupo_clinico_en": "Aphasia secondary to Brain Injury",
+      "ambito_logo_pilot_en": "Dual Coding · Functional Manifestation Post-CVA",
+      "alerta_seguridad_y_caa_en": "Do not use as a sole etiological diagnosis: always code alongside the cause (DCA-FEN-01 to 05); differentiate pure aphasia from CCD and apply positive behavioral support (PBS) and compensatory strategies."
     },
     {
       "id": "DCA-VAR-033",
@@ -416,7 +572,11 @@
       "macrofenotipo": "Secuelas Cognitivo-Lingüísticas y Conductuales Post-Lesión (Nodos Funcionales)",
       "subgrupo_clinico": "Trastorno de memoria por daño cerebral orgánico",
       "ambito_logo_pilot": "Codificación Dual · Manifestación Funcional Post-DCA",
-      "alerta_seguridad_y_caa": "No utilizar como diagnóstico etiológico único: codificar siempre junto a la causa (DCA-FEN-01 a 05); diferenciar afasia pura de TCC y aplicar apoyo conductual positivo (PBS) y estrategias compensatorias."
+      "alerta_seguridad_y_caa": "No utilizar como diagnóstico etiológico único: codificar siempre junto a la causa (DCA-FEN-01 a 05); diferenciar afasia pura de TCC y aplicar apoyo conductual positivo (PBS) y estrategias compensatorias.",
+      "macrofenotipo_en": "Post-Injury Cognitive-Linguistic and Behavioral Sequelae (Functional Nodes)",
+      "subgrupo_clinico_en": "Memory Disorder due to Organic Brain Injury",
+      "ambito_logo_pilot_en": "Dual Coding · Functional Manifestation Post-CVA",
+      "alerta_seguridad_y_caa_en": "Do not use as a sole etiological diagnosis: always code alongside the cause (DCA-FEN-01 to 05); differentiate pure aphasia from CCD and apply positive behavioral support (PBS) and compensatory strategies."
     },
     {
       "id": "DCA-VAR-034",
@@ -427,7 +587,11 @@
       "macrofenotipo": "Secuelas Cognitivo-Lingüísticas y Conductuales Post-Lesión (Nodos Funcionales)",
       "subgrupo_clinico": "Trastorno conductual/mental no psicótico post-DCA",
       "ambito_logo_pilot": "Codificación Dual · Manifestación Funcional Post-DCA",
-      "alerta_seguridad_y_caa": "No utilizar como diagnóstico etiológico único: codificar siempre junto a la causa (DCA-FEN-01 a 05); diferenciar afasia pura de TCC y aplicar apoyo conductual positivo (PBS) y estrategias compensatorias."
+      "alerta_seguridad_y_caa": "No utilizar como diagnóstico etiológico único: codificar siempre junto a la causa (DCA-FEN-01 a 05); diferenciar afasia pura de TCC y aplicar apoyo conductual positivo (PBS) y estrategias compensatorias.",
+      "macrofenotipo_en": "Post-Injury Cognitive-Linguistic and Behavioral Sequelae (Functional Nodes)",
+      "subgrupo_clinico_en": "Non-Psychotic Behavioral/Mental Disorder post-TBI",
+      "ambito_logo_pilot_en": "Dual Coding · Functional Manifestation Post-CVA",
+      "alerta_seguridad_y_caa_en": "Do not use as a sole etiological diagnosis: always code alongside the cause (DCA-FEN-01 to 05); differentiate pure aphasia from CCD and apply positive behavioral support (PBS) and compensatory strategies."
     },
     {
       "id": "DCA-VAR-035",
@@ -438,7 +602,11 @@
       "macrofenotipo": "Daño Cerebral Congénito y Metabolopatías Infantiles (Filtro de Exclusión)",
       "subgrupo_clinico": "Daño cerebral congénito (exclusión DCA)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de Exclusión Pediátrica)",
-      "alerta_seguridad_y_caa": "FILTRO DE EXCLUSIÓN: no son cuadros de DCA adulto; bloquear protocolos de rehabilitación de adulto v1.0 y redirigir a abordaje pediátrico/neurometabólico."
+      "alerta_seguridad_y_caa": "FILTRO DE EXCLUSIÓN: no son cuadros de DCA adulto; bloquear protocolos de rehabilitación de adulto v1.0 y redirigir a abordaje pediátrico/neurometabólico.",
+      "macrofenotipo_en": "Congenital Brain Injury and Pediatric Metabolic Disorders (Exclusion Filter)",
+      "subgrupo_clinico_en": "Congenital Brain Injury (exclusion of TBI)",
+      "ambito_logo_pilot_en": "Outside Adult Scope v1.0 (Pediatric Exclusion Filter)",
+      "alerta_seguridad_y_caa_en": "EXCLUSION FILTER: these are not adult CVA cases; block adult rehabilitation protocols v1.0 and redirect to pediatric/neurometabolic approach."
     },
     {
       "id": "DCA-VAR-036",
@@ -449,7 +617,11 @@
       "macrofenotipo": "Daño Cerebral Congénito y Metabolopatías Infantiles (Filtro de Exclusión)",
       "subgrupo_clinico": "Deficiencia USP18 / pseudo-TORCH infantil",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de Exclusión Pediátrica)",
-      "alerta_seguridad_y_caa": "FILTRO DE EXCLUSIÓN: no son cuadros de DCA adulto; bloquear protocolos de rehabilitación de adulto v1.0 y redirigir a abordaje pediátrico/neurometabólico."
+      "alerta_seguridad_y_caa": "FILTRO DE EXCLUSIÓN: no son cuadros de DCA adulto; bloquear protocolos de rehabilitación de adulto v1.0 y redirigir a abordaje pediátrico/neurometabólico.",
+      "macrofenotipo_en": "Congenital Brain Injury and Pediatric Metabolic Disorders (Exclusion Filter)",
+      "subgrupo_clinico_en": "USP18 Deficiency / Pseudo-TORCH Syndrome in Infants",
+      "ambito_logo_pilot_en": "Outside Adult Scope v1.0 (Pediatric Exclusion Filter)",
+      "alerta_seguridad_y_caa_en": "EXCLUSION FILTER: these are not adult CVA cases; block adult rehabilitation protocols v1.0 and redirect to pediatric/neurometabolic approach."
     },
     {
       "id": "DCA-VAR-037",
@@ -460,7 +632,11 @@
       "macrofenotipo": "Daño Cerebral Congénito y Metabolopatías Infantiles (Filtro de Exclusión)",
       "subgrupo_clinico": "Deficiencia de HMG-CoA sintasa (metabolopatía infantil)",
       "ambito_logo_pilot": "Fuera de alcance adulto v1.0 (Filtro de Exclusión Pediátrica)",
-      "alerta_seguridad_y_caa": "FILTRO DE EXCLUSIÓN: no son cuadros de DCA adulto; bloquear protocolos de rehabilitación de adulto v1.0 y redirigir a abordaje pediátrico/neurometabólico."
+      "alerta_seguridad_y_caa": "FILTRO DE EXCLUSIÓN: no son cuadros de DCA adulto; bloquear protocolos de rehabilitación de adulto v1.0 y redirigir a abordaje pediátrico/neurometabólico.",
+      "macrofenotipo_en": "Congenital Brain Injury and Pediatric Metabolic Disorders (Exclusion Filter)",
+      "subgrupo_clinico_en": "HMG-CoA Synthase Deficiency (Infant Metabolopathy)",
+      "ambito_logo_pilot_en": "Outside Adult Scope v1.0 (Pediatric Exclusion Filter)",
+      "alerta_seguridad_y_caa_en": "EXCLUSION FILTER: these are not adult CVA cases; block adult rehabilitation protocols v1.0 and redirect to pediatric/neurometabolic approach."
     }
   ]
 }

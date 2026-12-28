@@ -8,37 +8,61 @@
       "nombre": "Enfermedad de Parkinson Idiopática y Genética Clásica (Adulto)",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Adulto · Núcleo)",
       "perfil_logopedico": "Disartria hipocinética (hipofonía, monopitch, monoloudness, taquilalia/imprecisión articulatoria) y disfagia orofaríngea de progresión lenta.",
-      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria."
+      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria.",
+      "nombre_en": "Idiopathic and Classical Genetic Parkinson's Disease (Adult)",
+      "ambito_logo_pilot_en": "Parkinson's Disease (Adult · Core)",
+      "perfil_logopedico_en": "Hypokinetic dysarthria (hypophonia, monopitch, monoloudness, tachylalia/articulatory imprecision) and slowly progressive oropharyngeal dysphagia.",
+      "alerta_seguridad_y_caa_en": "Maximum response to intensive behavioral protocols (LSVT LOUD, SPEAK OUT!) and EMST; record ON/OFF status and monitor swallowing efficacy."
     },
     "EP-FEN-02": {
       "nombre": "Fluctuaciones Motoras y Complicaciones No Motoras de la EP",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Modulador ON/OFF y Sistémico)",
       "perfil_logopedico": "Variabilidad marcada de inteligibilidad, volumen vocal y seguridad deglutoria entre fases ON y OFF, condicionada por hipotensión ortostática o psicosis.",
-      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral."
+      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral.",
+      "nombre_en": "Motor Fluctuations and Non-Motor Complications of PD",
+      "ambito_logo_pilot_en": "Parkinson's Disease (ON/OFF Modulator and Systemic)",
+      "perfil_logopedico_en": "Marked variability in intelligibility, vocal volume, and swallowing safety between ON and OFF phases, conditioned by orthostatic hypotension or psychosis.",
+      "alerta_seguridad_y_caa_en": "Mandatory recording of ON/OFF status at each assessment; schedule therapy during ON phase; monitor aspiration risk and orthostatic syncope in OFF; refer to neurology for psychosis or oral refractoriness."
     },
     "EP-FEN-03": {
       "nombre": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
       "perfil_logopedico": "Disartria mixta (hipocinético-espástica o atáxica), disfagia orofaríngea grave precoz, estridor laríngeo (MSA), parálisis supranuclear de la mirada (PSP) o apraxia ideomotora (CBS).",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "nombre_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "perfil_logopedico_en": "Mixed dysarthria (hypokinetic-spastic or ataxic), early severe oropharyngeal dysphagia, laryngeal stridor (MSA), supranuclear gaze palsy (PSP), or ideomotor apraxia (CBS).",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     "EP-FEN-04": {
       "nombre": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
       "perfil_logopedico": "Disartria mixta compleja (componente hipocinético + espástico, flácido o distónico), distonía oromandibular/laríngea, debilidad respiratoria y disfagia mixta.",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "nombre_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "perfil_logopedico_en": "Complex mixed dysarthria (hypokinetic + spastic, flaccid or dystonic component), oromandibular/laryngeal dystonia, respiratory weakness, and mixed dysphagia.",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     "EP-FEN-05": {
       "nombre": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
       "perfil_logopedico": "Inicio agudo/escalonado o subagudo vinculado a lesión vascular, traumatismo craneal (TCE), fármacos antidopaminérgicos, tóxicos o infecciones del SNC.",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "nombre_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "perfil_logopedico_en": "Acute/stepwise or subacute onset linked to vascular injury, traumatic brain injury (TBI), antidopaminergic drugs, toxins, or CNS infections.",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     "EP-FEN-06": {
       "nombre": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
       "perfil_logopedico": "Inconsistencia clínica y distractibilidad en parkinsonismo funcional/disociativo, o bien cuadros infantiles/del neurodesarrollo con discapacidad intelectual.",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "nombre_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "perfil_logopedico_en": "Clinical inconsistency and distractibility in functional/dissociative parkinsonism, or childhood/neurodevelopmental presentations with intellectual disability.",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     }
   },
   "variantes": [
@@ -50,7 +74,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Tóxico (MPTP)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Toxic (MPTP)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-002",
@@ -60,7 +88,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Distónico-parkinsoniano del adulto",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "Adult Dystonic-Parkinsonian",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-003",
@@ -70,7 +102,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Complejo ELA-Parkinsonismo",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "ALS-Parkinsonism Complex",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-004",
@@ -80,7 +116,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Complejo ELA-Parkinsonismo-Demencia",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "ALS-Parkinsonism-Dementia Complex",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-005",
@@ -90,7 +130,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Complejo ELA-Parkinsonismo-Demencia (Península de Kii)",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "ALS-Parkinsonism-Dementia Complex (Kii Peninsula)",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-006",
@@ -100,7 +144,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Complejo ELA-Parkinsonismo-Demencia (Nueva Guinea Occidental)",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "ALS-Parkinsonism-Dementia Complex (Western New Guinea)",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-007",
@@ -110,7 +158,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Lipofuscinosis juvenil ATP13A2 / Neurodesarrollo",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Juvenile Lipofuscinosis ATP13A2 / Neurodevelopment",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-008",
@@ -120,7 +172,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Parkinsonismo atípico (tronco general)",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Atypical Parkinsonism (General Trunk)",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-009",
@@ -130,7 +186,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Parkinsonismo juvenil atípico (deduplicado)",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Atypical Juvenile Parkinsonism (deduplicated)",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-010",
@@ -140,7 +200,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Neurodegeneración estriatal autosómica dominante",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Autosomal Dominant Striatal Neurodegeneration",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-011",
@@ -150,7 +214,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Tóxico (Monóxido de carbono)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Toxic (Carbon Monoxide)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-012",
@@ -160,7 +228,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Síndrome corticobasal (CBS)",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Corticobasal Syndrome (CBS)",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-013",
@@ -170,7 +242,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Sindrómico del neurodesarrollo + trastorno del lenguaje",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Neurodevelopmental Syndrome + Language Disorder",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-014",
@@ -180,7 +256,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Trastorno neurológico funcional / disociativo",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Functional / Dissociative Neurological Disorder",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-015",
@@ -190,7 +270,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Demencia frontotemporal con parkinsonismo-17 (FTDP-17)",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Frontotemporal Dementia with Parkinsonism-17 (FTDP-17)",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-016",
@@ -200,7 +284,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Tauopatía multisistémica familiar",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Familial Multisystem Tauopathy",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-017",
@@ -210,7 +298,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Parkinsonismo funcional",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Functional Parkinsonism",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-018",
@@ -220,7 +312,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Síndrome hemiparkinsonismo-hemiatrofia",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Hemiparkinsonism-Hemiatrophy Syndrome",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-019",
@@ -230,7 +326,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Distonía-parkinsonismo infantil",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Childhood Dystonia-Parkinsonism",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-020",
@@ -240,7 +340,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Degeneración estriatonígrica infantil",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Childhood Striatonigral Degeneration",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-021",
@@ -250,7 +354,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Necrosis estriatal bilateral infantil familiar",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Familial Bilateral Striatal Necrosis in Childhood",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-022",
@@ -260,7 +368,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Necrosis estriatal bilateral infantil esporádica",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Sporadic Bilateral Striatal Necrosis in Childhood",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-023",
@@ -270,7 +382,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Infeccioso",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Infectious",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-024",
@@ -280,7 +396,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Síndrome de Kufor-Rakeb (PARK9 · inicio juvenil complejo)",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Kufor-Rakeb Syndrome (PARK9 · Complex Juvenile Onset)",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-025",
@@ -290,7 +410,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Tóxico (Manganeso)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Toxic (Manganese)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-026",
@@ -300,7 +424,11 @@
       "macrofenotipo": "Fluctuaciones Motoras y Complicaciones No Motoras de la EP",
       "subgrupo_clinico": "Fluctuación motora ON-OFF",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Modulador ON/OFF y Sistémico)",
-      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral."
+      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral.",
+      "macrofenotipo_en": "Motor Fluctuations and Non-Motor Complications of PD",
+      "subgrupo_clinico_en": "Motor Fluctuation ON-OFF",
+      "ambito_logo_pilot_en": "Parkinson's Disease (ON/OFF Modulator and Systemic)",
+      "alerta_seguridad_y_caa_en": "Mandatory recording of ON/OFF status at each assessment; schedule therapy during ON phase; monitor aspiration risk and orthostatic syncope in OFF; refer to neurology for psychosis or oral refractoriness."
     },
     {
       "id": "EP-VAR-027",
@@ -310,7 +438,11 @@
       "macrofenotipo": "Enfermedad de Parkinson Idiopática y Genética Clásica (Adulto)",
       "subgrupo_clinico": "Enfermedad de Parkinson (tronco principal)",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria."
+      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria.",
+      "macrofenotipo_en": "Idiopathic and Classical Genetic Parkinson's Disease (Adult)",
+      "subgrupo_clinico_en": "Parkinson's Disease (Main Trunk)",
+      "ambito_logo_pilot_en": "Parkinson's Disease (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Maximum response to intensive behavioral protocols (LSVT LOUD, SPEAK OUT!) and EMST; record ON/OFF status and monitor swallowing efficacy."
     },
     {
       "id": "EP-VAR-028",
@@ -320,7 +452,11 @@
       "macrofenotipo": "Enfermedad de Parkinson Idiopática y Genética Clásica (Adulto)",
       "subgrupo_clinico": "EP familiar autosómica dominante de inicio tardío",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria."
+      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria.",
+      "macrofenotipo_en": "Idiopathic and Classical Genetic Parkinson's Disease (Adult)",
+      "subgrupo_clinico_en": "Familial Late-Onset Autosomal Dominant PD",
+      "ambito_logo_pilot_en": "Parkinson's Disease (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Maximum response to intensive behavioral protocols (LSVT LOUD, SPEAK OUT!) and EMST; record ON/OFF status and monitor swallowing efficacy."
     },
     {
       "id": "EP-VAR-029",
@@ -330,7 +466,11 @@
       "macrofenotipo": "Enfermedad de Parkinson Idiopática y Genética Clásica (Adulto)",
       "subgrupo_clinico": "EP familiar autosómica recesiva",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria."
+      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria.",
+      "macrofenotipo_en": "Idiopathic and Classical Genetic Parkinson's Disease (Adult)",
+      "subgrupo_clinico_en": "Familial Autosomal Recessive PD",
+      "ambito_logo_pilot_en": "Parkinson's Disease (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Maximum response to intensive behavioral protocols (LSVT LOUD, SPEAK OUT!) and EMST; record ON/OFF status and monitor swallowing efficacy."
     },
     {
       "id": "EP-VAR-030",
@@ -340,7 +480,11 @@
       "macrofenotipo": "Enfermedad de Parkinson Idiopática y Genética Clásica (Adulto)",
       "subgrupo_clinico": "EP juvenil",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria."
+      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria.",
+      "macrofenotipo_en": "Idiopathic and Classical Genetic Parkinson's Disease (Adult)",
+      "subgrupo_clinico_en": "Juvenile PD",
+      "ambito_logo_pilot_en": "Parkinson's Disease (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Maximum response to intensive behavioral protocols (LSVT LOUD, SPEAK OUT!) and EMST; record ON/OFF status and monitor swallowing efficacy."
     },
     {
       "id": "EP-VAR-031",
@@ -350,7 +494,11 @@
       "macrofenotipo": "Fluctuaciones Motoras y Complicaciones No Motoras de la EP",
       "subgrupo_clinico": "Periodos OFF refractarios a tratamiento oral",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Modulador ON/OFF y Sistémico)",
-      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral."
+      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral.",
+      "macrofenotipo_en": "Motor Fluctuations and Non-Motor Complications of PD",
+      "subgrupo_clinico_en": "Refractory OFF Periods to Oral Treatment",
+      "ambito_logo_pilot_en": "Parkinson's Disease (ON/OFF Modulator and Systemic)",
+      "alerta_seguridad_y_caa_en": "Mandatory recording of ON/OFF status at each assessment; schedule therapy during ON phase; monitor aspiration risk and orthostatic syncope in OFF; refer to neurology for psychosis or oral refractoriness."
     },
     {
       "id": "EP-VAR-032",
@@ -360,7 +508,11 @@
       "macrofenotipo": "Fluctuaciones Motoras y Complicaciones No Motoras de la EP",
       "subgrupo_clinico": "Hipotensión ortostática asociada a EP",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Modulador ON/OFF y Sistémico)",
-      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral."
+      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral.",
+      "macrofenotipo_en": "Motor Fluctuations and Non-Motor Complications of PD",
+      "subgrupo_clinico_en": "Orthostatic Hypotension Associated with PD",
+      "ambito_logo_pilot_en": "Parkinson's Disease (ON/OFF Modulator and Systemic)",
+      "alerta_seguridad_y_caa_en": "Mandatory recording of ON/OFF status at each assessment; schedule therapy during ON phase; monitor aspiration risk and orthostatic syncope in OFF; refer to neurology for psychosis or oral refractoriness."
     },
     {
       "id": "EP-VAR-033",
@@ -370,7 +522,11 @@
       "macrofenotipo": "Fluctuaciones Motoras y Complicaciones No Motoras de la EP",
       "subgrupo_clinico": "Psicosis asociada a EP",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Modulador ON/OFF y Sistémico)",
-      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral."
+      "alerta_seguridad_y_caa": "Registrar obligatoriamente estado ON/OFF en cada exploración; programar terapia en fase ON; vigilar riesgo de aspiración y síncope ortostático en OFF; derivar a neurología ante psicosis o refractariedad oral.",
+      "macrofenotipo_en": "Motor Fluctuations and Non-Motor Complications of PD",
+      "subgrupo_clinico_en": "Psychosis Associated with PD",
+      "ambito_logo_pilot_en": "Parkinson's Disease (ON/OFF Modulator and Systemic)",
+      "alerta_seguridad_y_caa_en": "Mandatory recording of ON/OFF status at each assessment; schedule therapy during ON phase; monitor aspiration risk and orthostatic syncope in OFF; refer to neurology for psychosis or oral refractoriness."
     },
     {
       "id": "EP-VAR-034",
@@ -380,7 +536,11 @@
       "macrofenotipo": "Enfermedad de Parkinson Idiopática y Genética Clásica (Adulto)",
       "subgrupo_clinico": "EP esporádica / idiopática",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria."
+      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria.",
+      "macrofenotipo_en": "Idiopathic and Classical Genetic Parkinson's Disease (Adult)",
+      "subgrupo_clinico_en": "Sporadic / Idiopathic PD",
+      "ambito_logo_pilot_en": "Parkinson's Disease (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Maximum response to intensive behavioral protocols (LSVT LOUD, SPEAK OUT!) and EMST; record ON/OFF status and monitor swallowing efficacy."
     },
     {
       "id": "EP-VAR-035",
@@ -390,7 +550,11 @@
       "macrofenotipo": "Enfermedad de Parkinson Idiopática y Genética Clásica (Adulto)",
       "subgrupo_clinico": "EP de inicio joven (YOPD)",
       "ambito_logo_pilot": "Enfermedad de Parkinson (Adulto · Núcleo)",
-      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria."
+      "alerta_seguridad_y_caa": "Máxima respuesta a protocolos conductuales intensivos (LSVT LOUD, SPEAK OUT!) y EMST; registrar estado ON/OFF y vigilar eficacia deglutoria.",
+      "macrofenotipo_en": "Idiopathic and Classical Genetic Parkinson's Disease (Adult)",
+      "subgrupo_clinico_en": "Young Onset PD (YOPD)",
+      "ambito_logo_pilot_en": "Parkinson's Disease (Adult · Core)",
+      "alerta_seguridad_y_caa_en": "Maximum response to intensive behavioral protocols (LSVT LOUD, SPEAK OUT!) and EMST; record ON/OFF status and monitor swallowing efficacy."
     },
     {
       "id": "EP-VAR-036",
@@ -400,7 +564,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Parkinsonismo de inicio temprano con discapacidad intelectual",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Early Onset Parkinsonism with Intellectual Disability",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-037",
@@ -410,7 +578,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Síndrome parkinsoniano-piramidal",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "Pyramidal-Parkinsonian Syndrome",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-038",
@@ -420,7 +592,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Síndrome de Shy-Drager / MSA",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Shy-Drager Syndrome / MSA",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-039",
@@ -430,7 +606,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Tóxico (Disulfuro de carbono)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Toxic (Carbon Disulfide)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-040",
@@ -440,7 +620,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Tóxico (Cianuro)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Toxic (Cyanide)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-041",
@@ -450,7 +634,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Farmacológico (Depletores de dopamina)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Pharmacological (Dopamine Depleters)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-042",
@@ -460,7 +648,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Farmacológico (Antagonistas dopaminérgicos)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Pharmacological (Dopaminergic Antagonists)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-043",
@@ -470,7 +662,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Farmacológico (Inducido por fármacos)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Pharmacological (Drug-Induced)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-044",
@@ -480,7 +676,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Tóxico (Metanol)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Toxic (Methanol)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-045",
@@ -490,7 +690,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Farmacológico (Neurolépticos)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Pharmacological (Neuroleptics)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-046",
@@ -500,7 +704,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Tóxico (Pesticidas)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Toxic (Pesticides)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-047",
@@ -510,7 +718,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Infeccioso agudo",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Acute Infectious",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-048",
@@ -520,7 +732,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Parkinsonismo-demencia de Guadalupe (Tauopatía atípica)",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Guadalupe Parkinsonism-Dementia (Atypical Tauopathy)",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-049",
@@ -530,7 +746,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Postraumático (Puente DCA / TCE)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Post-Traumatic (DCA Bridge / TBI)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-050",
@@ -540,7 +760,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Paraparesia espástica hereditaria con parkinsonismo",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "Hereditary Spastic Paraparesis with Parkinsonism",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-051",
@@ -550,7 +774,11 @@
       "macrofenotipo": "Trastornos Neurológicos Funcionales y Síndromes Pediátricos / del Neurodesarrollo",
       "subgrupo_clinico": "Heredodegenerativo inespecífico",
       "ambito_logo_pilot": "Filtro Diferencial Funcional / Exclusión Pediátrica v1.0",
-      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0."
+      "alerta_seguridad_y_caa": "DOBLE FILTRO: (1) En parkinsonismo funcional/disociativo, evitar etiquetar como neurodegenerativo irreversible y aplicar reentrenamiento conductual con distracción; (2) En formas infantiles/del neurodesarrollo, activar exclusión de protocolo adulto v1.0.",
+      "macrofenotipo_en": "Functional Neurological Disorders and Pediatric/Neurodevelopmental Syndromes",
+      "subgrupo_clinico_en": "Unspecific Heredodegenerative",
+      "ambito_logo_pilot_en": "Functional Differential Filter / Pediatric Exclusion v1.0",
+      "alerta_seguridad_y_caa_en": "DOUBLE FILTER: (1) In functional/dissociative parkinsonism, avoid labeling as irreversible neurodegenerative and apply behavioral retraining with distraction; (2) In childhood/neurodevelopmental forms, activate exclusion from adult protocol v1.0."
     },
     {
       "id": "EP-VAR-052",
@@ -560,7 +788,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Infeccioso (VIH)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Infectious (HIV)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-053",
@@ -570,7 +802,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Lesional / Estructural (Masa intracraneal)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Lesional / Structural (Intracranial Mass)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-054",
@@ -580,7 +816,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Enfermedad priónica con parkinsonismo",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Prion Disease with Parkinsonism",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-055",
@@ -590,7 +830,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Postinfeccioso",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Post-Infectious",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-056",
@@ -600,7 +844,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Postinfeccioso (Mycoplasma)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Post-Infectious (Mycoplasma)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-057",
@@ -610,7 +858,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Calcificación de ganglios basales (Fahr)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Basal Ganglia Calcification (Fahr)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-058",
@@ -620,7 +872,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Parkinsonismo con polineuropatía",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "Parkinsonism with Polyneuropathy",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-059",
@@ -630,7 +886,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Síndrome de Perry (TDP-43 · hipoventilación central)",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Perry Syndrome (TDP-43 · Central Hypoventilation)",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-060",
@@ -640,7 +900,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Postencefalítico",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Post-Encephalitic",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-061",
@@ -650,7 +914,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Parálisis supranuclear progresiva (PSP-P)",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Progressive Supranuclear Palsy (PSP-P)",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-062",
@@ -660,7 +928,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Distonía-parkinsonismo de inicio rápido (DYT12 / ATP1A3)",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "Rapid Onset Dystonia-Parkinsonism (DYT12 / ATP1A3)",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-063",
@@ -670,7 +942,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Parkinsonismo secundario (tronco general)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Secondary Parkinsonism (General Trunk)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-064",
@@ -680,7 +956,11 @@
       "macrofenotipo": "Parkinsonismos Atípicos, Tauopatías y Degeneración Multisistémica (MSA / PSP / CBS / Perry)",
       "subgrupo_clinico": "Degeneración estriatonígrica (MSA-P)",
       "ambito_logo_pilot": "Diagnóstico Diferencial EP (Bandera Roja · Alto Riesgo Bulbar)",
-      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA)."
+      "alerta_seguridad_y_caa": "BANDERA ROJA: escasa respuesta a levodopa y progresión bulbar rápida. Priorizar FEES/VFSS precoz; adaptar lectura/tableros visuales en PSP (mirada vertical) y evitar acceso táctil/gestual complejo en apraxia (CBS); vigilar estridor nocturno y apnea (Perry/MSA).",
+      "macrofenotipo_en": "Atypical Parkinsonisms, Tauopathies, and Multisystem Degeneration (MSA / PSP / CBS / Perry)",
+      "subgrupo_clinico_en": "Striatonigral Degeneration (MSA-P)",
+      "ambito_logo_pilot_en": "Differential Diagnosis of PD (Red Flag · High Bulbar Risk)",
+      "alerta_seguridad_y_caa_en": "RED FLAG: poor response to levodopa and rapid bulbar progression. Prioritize early FEES/VFSS; adapt reading/visual boards in PSP (vertical gaze) and avoid complex tactile/gestural access in apraxia (CBS); monitor nocturnal stridor and apnea (Perry/MSA)."
     },
     {
       "id": "EP-VAR-065",
@@ -690,7 +970,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Parkinsonismo sintomático",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Symptomatic Parkinsonism",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-066",
@@ -700,7 +984,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Infeccioso (Neurosífilis)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Infectious (Neurosyphilis)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-067",
@@ -710,7 +998,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Tóxico (tronco general)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Toxic (General Trunk)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-068",
@@ -720,7 +1012,11 @@
       "macrofenotipo": "Parkinsonismos Secundarios (Vascular, Farmacológico, Tóxico, Infeccioso y Lesional)",
       "subgrupo_clinico": "Vascular (Puente DCA)",
       "ambito_logo_pilot": "Puente DCA / Revisión Farmacológica / Etiología Secundaria",
-      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa."
+      "alerta_seguridad_y_caa": "Si es postraumático (injury of head) o vascular -> enrutar a protocolo DCA; si es inducido por neurolépticos/antidopaminérgicos o tóxicos -> coordinar revisión médica antes de atribuir progresión neurodegenerativa.",
+      "macrofenotipo_en": "Secondary Parkinsonisms (Vascular, Pharmacological, Toxic, Infectious, and Lesional)",
+      "subgrupo_clinico_en": "Vascular (DCA Bridge)",
+      "ambito_logo_pilot_en": "DCA Bridge / Pharmacological Review / Secondary Etiology",
+      "alerta_seguridad_y_caa_en": "If post-traumatic (injury of head) or vascular -> route to DCA protocol; if induced by neuroleptics/antidopaminergics or toxins -> coordinate medical review before attributing neurodegenerative progression."
     },
     {
       "id": "EP-VAR-069",
@@ -730,7 +1026,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Distonía-parkinsonismo ligada al X (Lubag / DYT3)",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "X-Linked Dystonia-Parkinsonism (Lubag / DYT3)",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     },
     {
       "id": "EP-VAR-070",
@@ -740,7 +1040,11 @@
       "macrofenotipo": "Fenotipos Mixtos ELA-Parkinsonismo, Distónico-Parkinsonianos y Espásticos",
       "subgrupo_clinico": "Parkinsonismo ligado al X con espasticidad",
       "ambito_logo_pilot": "Parkinsonismo Mixto / Motoneurona / Distonía",
-      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA."
+      "alerta_seguridad_y_caa": "CONTRAINDICADO el sobreesfuerzo muscular o vocal de alta intensidad si coexiste afectación bulbar de motoneurona inferior (ELA-parkinsonismo); vigilar capacidad vital respiratoria, fatiga bulbar y anticipar CAA.",
+      "macrofenotipo_en": "Mixed ALS-Parkinsonism, Dystonic-Parkinsonian, and Spastic Phenotypes",
+      "subgrupo_clinico_en": "X-Linked Parkinsonism with Spasticity",
+      "ambito_logo_pilot_en": "Mixed Parkinsonism / Motor Neuron / Dystonia",
+      "alerta_seguridad_y_caa_en": "CONTRAINDICATED high-intensity muscular or vocal overexertion if bulbar involvement of lower motor neuron coexists (ALS-parkinsonism); monitor vital capacity, bulbar fatigue, and anticipate CAA."
     }
   ]
 }

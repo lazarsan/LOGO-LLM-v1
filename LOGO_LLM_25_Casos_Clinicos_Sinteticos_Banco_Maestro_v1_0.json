@@ -34,7 +34,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Non-fluent aphasia postictus"
     },
     {
       "id": "DCA-02",
@@ -54,7 +55,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Cognitive Communication after TBI"
     },
     {
       "id": "DCA-03",
@@ -75,7 +77,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Receptive Aphasia and Bilingualism"
     },
     {
       "id": "DCA-04",
@@ -95,7 +98,8 @@
       "nivel_riesgo": "Moderada",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Post-stroke Dysarthria"
     },
     {
       "id": "DCA-05",
@@ -116,7 +120,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Speech Apraxia"
     },
     {
       "id": "DCA-06",
@@ -137,7 +142,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Severe dysarthria following brainstem injury"
     },
     {
       "id": "DCA-07",
@@ -158,7 +164,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Acute Dysphagia Post-Stroke"
     },
     {
       "id": "DCA-08",
@@ -179,7 +186,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Dysphagia due to brainstem injury"
     },
     {
       "id": "DCA-09",
@@ -199,7 +207,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Dysphagia after TBI"
     },
     {
       "id": "EP-01",
@@ -219,7 +228,8 @@
       "nivel_riesgo": "Moderada",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Initial Hypokinetic Dysarthria"
     },
     {
       "id": "EP-02",
@@ -239,7 +249,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Dysarthria and ON/OFF fluctuation"
     },
     {
       "id": "EP-03",
@@ -260,7 +271,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Advanced Dysarthria and Fatigue"
     },
     {
       "id": "EP-04",
@@ -280,7 +292,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Dysarthria and Dialectal Variation"
     },
     {
       "id": "EP-05",
@@ -300,7 +313,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Suspected Dysphagia"
     },
     {
       "id": "EP-06",
@@ -321,7 +335,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Dysphagia with instrumental findings"
     },
     {
       "id": "EP-07",
@@ -341,7 +356,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Dysphagia and Tablets"
     },
     {
       "id": "EP-08",
@@ -362,7 +378,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Dysphagia, weight, and comorbidity"
     },
     {
       "id": "AH-01",
@@ -383,7 +400,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "SCA3 with mixed dysarthria"
     },
     {
       "id": "AH-02",
@@ -403,7 +421,8 @@
       "nivel_riesgo": "Moderada",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "SCA6 with ataxic dysarthria"
     },
     {
       "id": "AH-03",
@@ -423,7 +442,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Friedreich's Ataxia with Dysarthria"
     },
     {
       "id": "AH-04",
@@ -443,7 +463,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "SCA2 with speech impairment"
     },
     {
       "id": "AH-05",
@@ -465,7 +486,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "Friedreich's Ataxia with Dysphagia"
     },
     {
       "id": "AH-06",
@@ -486,7 +508,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "SCA3 with progressive dysphagia"
     },
     {
       "id": "AH-07",
@@ -506,7 +529,8 @@
       "nivel_riesgo": "Crítica",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "SCA2 with dysphagia and weight loss"
     },
     {
       "id": "AH-08",
@@ -527,7 +551,8 @@
       "nivel_riesgo": "Alta",
       "estado_validacion": "Pendiente de revisión experta independiente y prueba piloto",
       "dataset_split": "test_bloqueado",
-      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria"
+      "proveniencia": "Caso enteramente sintético; adaptación editorial del documento aportado por la usuaria",
+      "titulo_en": "SCA7 with dysphagia and visual impairment"
     }
   ],
   "rubrica_general": {
