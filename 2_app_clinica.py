@@ -1529,16 +1529,19 @@ if vista_activa == "🩺 Consulta Clínica":
                 f"Ámbito: {f['ambito']} | Cortafuego obligatorio: {f['alerta']}"
                 for f in fenotipos_ataxia_det
             ]
-        bloque_fenotipo_prompt = (
+            bloque_fenotipo_prompt = (
                 "=== ESTRATIFICACIÓN FENOTÍPICA SNOMED CT DETECTADA ===\n"
                 + "\n".join(lineas_fen) + "\n\n"
-                + (
-                "\n10. OUTPUT LANGUAGE (ENGLISH): Write all narrative text values in the JSON output "
-                "(pathophysiological analysis, differential diagnosis, dilemma resolution, interventions, "
-                "scales, dietary guidance, and safety alerts) in precise clinical English, keeping all JSON "
-                "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged."
-                if st.session_state.get("lang") == "en" else ""
             )
+
+        directiva_idioma = (
+            "\n10. OUTPUT LANGUAGE (ENGLISH): Write all narrative text values in the JSON output "
+            "(pathophysiological analysis, differential diagnosis, dilemma resolution, interventions, "
+            "scales, dietary guidance, and safety alerts) in precise clinical English, keeping all JSON "
+            "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged."
+            if st.session_state.get("lang") == "en" else ""
+        )
+
 
         prompt = ( 
 
