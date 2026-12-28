@@ -1419,27 +1419,32 @@ if vista_activa == "🩺 Consulta Clínica":
 
     with col_izq:
         c1, c1_i = st.columns([0.85, 0.15])
-        c1.markdown("#### 1. Contexto Clínico")
+        c1.markdown(tr("col1_title"))
         with c1_i.popover("ℹ️"):
-            st.caption("1. Elija fuente de datos.\n2. Verifique anonimización (sin nombres ni NHC).\n3. Pulse Analizar.")
+            st.caption(
+                "1. Choose data source.\n2. Verify de-identification (no names/MRN).\n3. Click Analyze."
+                if st.session_state.get("lang") == "en"
+                else "1. Elija fuente de datos.\n2. Verifique anonimización (sin nombres ni NHC).\n3. Pulse Analizar."
+            )
 
-    modo_ingreso = st.radio(
-    "Data source:" if st.session_state.get("lang") == "en" else "Fuente de datos clínicos:",
-    ["Banco Maestro Casos Clínicos sintéticos", "Subir Informe (PDF/DOCX/TXT/XLSX)", "Ficha Caso Real (Manual)"],
-    on_change=limpiar_estado_anterior,
-    format_func=lambda x: {
-        "Banco Maestro Casos Clínicos sintéticos": "Synthetic Clinical Benchmark Bank",
-        "Subir Informe (PDF/DOCX/TXT/XLSX)": "Upload Report (PDF/DOCX/TXT/XLSX)",
-        "Ficha Caso Real (Manual)": "Real Case Form (Manual)",
-    }.get(x, x) if st.session_state.get("lang") == "en" else x,
-)
-    opciones_pat = [p.value for p in PatologiaBase]
-    idx_pat = 0
-    texto_auto = ""
-    caso_activo = None
+        modo_ingreso = st.radio(
+            "Data source:" if st.session_state.get("lang") == "en" else "Fuente de datos clínicos:",
+            ["Banco Maestro Casos Clínicos sintéticos", "Subir Informe (PDF/DOCX/TXT/XLSX)", "Ficha Caso Real (Manual)"],
+            on_change=limpiar_estado_anterior,
+            format_func=lambda x: {
+                "Banco Maestro Casos Clínicos sintéticos": "Synthetic Clinical Benchmark Bank",
+                "Subir Informe (PDF/DOCX/TXT/XLSX)": "Upload Report (PDF/DOCX/TXT/XLSX)",
+                "Ficha Caso Real (Manual)": "Real Case Form (Manual)",
+            }.get(x, x) if st.session_state.get("lang") == "en" else x,
+        )
 
-    if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
-            casos_dict = {"-- Selecciona un caso --": None}
+        opciones_pat = [p.value for p in PatologiaBase]
+        idx_pat = 0
+        texto_auto = ""
+        caso_activo = None
+
+        if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
+            casos_dict = {"-- Select a case --" if st.session_state.get("lang") == "en" else "-- Selecciona un caso --": None}
             for archivo_maestro in [
                 "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
                 "casos_desafio_ataxia_rs_26_31.json"
@@ -1482,14 +1487,17 @@ if vista_activa == "🩺 Consulta Clínica":
                 ]
                 texto_auto = "\n".join(lineas_caso)
 
-    elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
-            archivo_informe = st.file_uploader("Sube el informe clínico:", type=["pdf", "docx", "txt", "xlsx"])
+        elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
+            archivo_informe = st.file_uploader(
+                "Upload clinical report:" if st.session_state.get("lang") == "en" else "Sube el informe clínico:",
+                type=["pdf", "docx", "txt", "xlsx"]
+            )
             if archivo_informe:
                 texto_auto = anonimizar_texto_clinico(extraer_texto_archivo(archivo_informe))
-                st.success("Informe cargado y seudonimizado localmente.")
+                st.success("Report loaded and de-identified locally." if st.session_state.get("lang") == "en" else "Informe cargado y seudonimizado localmente.")
 
-    else:
-        texto_auto = renderizar_ficha_real()
+        else:
+            texto_auto = renderizar_ficha_real()
 
         pat_sel = st.selectbox(
             tr("pat_label"),
@@ -1513,20 +1521,21 @@ if vista_activa == "🩺 Consulta Clínica":
         )
         instrumental = st.checkbox(tr("inst_label"))
 
-    analizar = False
-    if caso_activo:
+        if caso_activo:
             renderizar_ficha_resumen_caso(caso_activo)
-            with st.expander("Editar / Revisar texto clínico enviado al modelo", expanded=False):
-                notas = st.text_area("Hallazgos clínicos consolidados:", value=texto_auto, height=220, label_visibility="collapsed")
-    else:
-        lineas_estimadas = texto_auto.count("\n") + (len(texto_auto) // 48) + 3
-        altura_dinamica = max(140, min(lineas_estimadas * 22, 420))
-        notas = st.text_area("Hallazgos clínicos consolidados (Revisar antes de enviar):", value=texto_auto, height=altura_dinamica)
+            with st.expander(
+                "Edit / Review clinical text sent to model" if st.session_state.get("lang") == "en" else "Editar / Revisar texto clínico enviado al modelo",
+                expanded=False
+            ):
+                notas = st.text_area(tr("notas_label"), value=texto_auto, height=220, label_visibility="collapsed")
+        else:
+            lineas_estimadas = texto_auto.count("\n") + (len(texto_auto) // 48) + 3
+            altura_dinamica = max(140, min(lineas_estimadas * 22, 420))
+            notas = st.text_area(tr("notas_label"), value=texto_auto, height=altura_dinamica)
 
-    analizar = st.button(f"✨ {tr('btn_analizar')}", type="primary", use_container_width=True)
+        analizar = st.button(f"✨ {tr('btn_analizar')}", type="primary", use_container_width=True)
 
-if analizar and notas:
-
+    if analizar and notas:
         notas_limpias = anonimizar_texto_clinico(notas)
         consulta_completa = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
         consulta_embedding = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias[:12000]}"
@@ -1555,9 +1564,7 @@ if analizar and notas:
             if st.session_state.get("lang") == "en" else ""
         )
 
-
-        prompt = ( 
-
+        prompt = (
             "Eres un Sistema de Soporte a la Decisión Clínica (CDSS) experto en Logopedia Neurológica. "
             "Redacta un informe técnico riguroso basándote ESTRICTAMENTE en dos capas jerárquicas de conocimiento:\n\n"
             "=== CAPA 1: PROTOCOLOS Y GUÍAS CLÍNICAS (Tier_3_Protocol · CÓMO HACER / PRÁCTICA SEGURA) ===\n"
@@ -1571,7 +1578,7 @@ if analizar and notas:
             "   - Redacta una explicación clínica extensa y rigurosa (mínimo 3 párrafos) centrada directamente en los signos, escalas y datos concretos del paciente presentado (evitando introducciones enciclopédicas genéricas sobre la enfermedad).\n"
             "   - Vincula cada hallazgo alterado y cada función conservada de este caso particular con el circuito neuroanatómico implicado, los subsistemas afectados y los mecanismos fisiopatológicos que explican su evolución y riesgos.\n"
             "   - En 'diagnostico_diferencial', si el caso aporta un diagnóstico médico confirmado (ej. SCA3, Friedreich, ictus), PROHIBIDO sugerir otras enfermedades neurodegenerativas incompatibles (como ELA); realiza un diagnóstico diferencial funcional y logopédico (subsistemas del habla, fase oral vs. faríngea, o factores agravantes intercurrentes).\n"
-                       "1. DISTINCIÓN ENTRE 'insufficient_rct' Y 'contraindicated_or_harmful' (Y ACTUALIZACIÓN GRADE 2027):\n"
+            "1. DISTINCIÓN ENTRE 'insufficient_rct' Y 'contraindicated_or_harmful' (Y ACTUALIZACIÓN GRADE 2027):\n"
             "   - Si un registro tiene Status 'insufficient_rct' (ej. Cochrane indica ausencia de ECA), NO paralices ni rechaces el tratamiento: extrae los protocolos seguros de Capa 1 y Capa 2 para ofrecer un plan de acción real, aclarando el nivel de certeza bajo.\n"
             "   - Si un registro o regla clínica marca 'contraindicated_or_harmful' (ej. electroestimulación neuromuscular NMES/EENM en Ataxia de Friedreich, ejercicios de esfuerzo vocal máximo en disartria espástico-atáxica o cargas extremas con riesgo de fatiga/aspiración), activa el bloqueo y desaconséjalo explícitamente.\n"
             "   - NEUROMODULACIÓN (tDCS/TMS): En DCA/ictus y trastornos neurológicos crónicos generalizados, NO pautes tDCS ni TMS como tratamiento clínico rutinario (NICE NG252, 2025: restringir a investigación). Matiz obligatorio en Ataxia de Friedreich: la revisión sistemática GRADE de Guimarães et al. (2027) recoge certeza Moderada a corto plazo para ctDCS cerebelosa anódica (3,3 mA, 20 min/día, 5 días; Naeije et al., 2023), pero su durabilidad a largo plazo es incierta; por tanto, indícala solo como opción experimental/unidades especializadas sin sustituir la rehabilitación logopédica conductual.\n"
@@ -1597,11 +1604,12 @@ if analizar and notas:
             "9. TRASTORNO COGNITIVO-COMUNICATIVO, COGNICIÓN SOCIAL Y TRAUMATISMO CRANEAL (INCOG 2.0 / RCSLT 2026 / CCEAS-MAP):\n"
             "   - AMNESIA POSTRAUMÁTICA (PTA) Y mTBI (<30 DÍAS): Durante la PTA (monitorizada con GOAT u O-Log), NO apliques test cognitivos estandarizados extensos ni orientación sistemática a la realidad; limita la actuación a entorno estructurado sin distracciones, comunicación breve y apoyo familiar. En TCE leve/conmoción (mTBI), NO indiques baterías cognitivas exhaustivas durante los primeros 30 días (CCEAS-Map 2023, fuerte evidencia en contra); sitúa el inicio de la intervención contextualizada entre los 15 y 90 días si persisten síntomas.\n"
             "   - INTERVENCIONES GRADO A (INCOG 2.0 / ASHA 2022): Prioriza entrenamiento del interlocutor (TBI Express / TBI ConneCT, también en Parkinson si hay dificultad conversacional), estrategias metacognitivas (Goal Management Training / GPDR), práctica contextualizada en entornos reales con Goal Attainment Scaling (GAS), terapia grupal y rehabilitación de cognición social (teoría de la mente, percepción emocional, empatía; ej. T-ScEmo). Rechaza programas informatizados descontextualizados ('brain training' aislado) por falta de transferencia a la vida diaria.\n"
-            "   - PARADOJA DEL LÓBULO FRONTAL Y SENSIBILIDAD DIAGNÓSTICA: Ante lesión frontal/prefrontal, advierte que un buen rendimiento en entrevista estructurada no descarta fracaso ejecutivo en la vida real (paradoja del lóbulo frontal); exige contrastar con observación ecológica e informes de allegados (LCQ, MPC/MSC, FAVRES, MEC, TASIT) antes de emitir juicios sobre capacidad de decisión, y advierte del sesgo verbal del MoCA si coexiste afasia."
+            "   - PARADOJA DEL LÓBULO FRONTAL Y SENSIBILIDAD DIAGNÓSTICA: Ante lesión frontal/prefrontal, advierte que un buen rendimiento en entrevista estructurada no descarta fracaso ejecutivo en la vida real (paradoja del lóbulo frontal); exige contrastar con observación ecológica e informes de allegados (LCQ, MPC/MSC, FAVRES, MEC, TASIT) antes de emitir juicios sobre capacidad de decisión, y advierte del sesgo verbal del MoCA si coexiste afasia.\n"
             "   - DISARTRIA CRÓNICA NO PROGRESIVA (PROTOCOLO BE CLEAR · PARK 2016 / WHELAN 2022): En disartria crónica (>=6 meses) secundaria a DCA (ictus o TCE), considera como alternativa estructurada al LSVT LOUD el programa intensivo Be Clear (habla clara, sobrearticulación, foco atencional externo en la señal acústica y feedback estructurado: enfoque clínico basado en sesiones presenciales o virtuales con práctica domiciliaria complementaria). Si existe bradilalia basal severa, adapta las frases funcionales y peticiones de servicio en la primera mitad de sesión; si se aplica por telerehabilitación, exige condiciones técnicas adecuadas de audio/video y apoyo de cuidador cuando exista déficit ejecutivo o digital.\n"
+            f"{directiva_idioma}"
         )
 
-        loader = st.empty()
+        loader = st.empty()  
         loader.markdown("""
         <div class="copilot-loader-overlay">
             <div class="copilot-spinner"></div>
@@ -2359,15 +2367,18 @@ if "reporte" in st.session_state:
                                     use_container_width=True
                                 )
                     
-st.caption(
-    "⚖️ **Prototipo de investigación clínica (sin marcado CE · Reglamento UE 2017/745):** "
-    "Herramienta de apoyo informativo sujeta a supervisión humana obligatoria (Art. 14 EU AI Act). No sustituye el criterio clínico del profesional."
-)
+    st.caption(
+        "⚖️ **Research prototype (no CE marking · Regulation EU 2017/745):** Informational decision-support tool under mandatory human oversight (Art. 14 EU AI Act)."
+        if st.session_state.get("lang") == "en"
+        else "⚖️ **Prototipo de investigación clínica (sin marcado CE · Reglamento UE 2017/745):** "
+             "Herramienta de apoyo informativo sujeta a supervisión humana obligatoria (Art. 14 EU AI Act). No sustituye el criterio clínico del profesional."
+    )
 
 # ==============================================================================
 # VISTA 1B: ASK LOGO-PILOT (PREGUNTAS CLÍNICAS EN LENGUAJE NATURAL CON CITA-RAG)
 # ==============================================================================
 elif vista_activa == "💬 Pregunta a LOGO-Pilot":
+
     st.markdown("#### 💬 Pregunta a LOGO-Pilot · Consulta Clínica Basada en Evidencia")
     st.caption(
         "Formula cualquier pregunta clínica sobre logopedia neurológica (DCA, Parkinson o Ataxias Hereditarias). "
