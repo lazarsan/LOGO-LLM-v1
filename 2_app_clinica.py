@@ -2359,10 +2359,10 @@ if "reporte" in st.session_state:
                                     use_container_width=True
                                 )
                     
-    st.caption(
-        "⚖️ **Prototipo de investigación clínica (sin marcado CE · Reglamento UE 2017/745):** "
-        "Herramienta de apoyo informativo sujeta a supervisión humana obligatoria (Art. 14 EU AI Act). No sustituye el criterio clínico del profesional."
-    )
+st.caption(
+    "⚖️ **Prototipo de investigación clínica (sin marcado CE · Reglamento UE 2017/745):** "
+    "Herramienta de apoyo informativo sujeta a supervisión humana obligatoria (Art. 14 EU AI Act). No sustituye el criterio clínico del profesional."
+)
 
 # ==============================================================================
 # VISTA 1B: ASK LOGO-PILOT (PREGUNTAS CLÍNICAS EN LENGUAJE NATURAL CON CITA-RAG)
