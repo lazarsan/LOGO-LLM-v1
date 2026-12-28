@@ -841,16 +841,17 @@ def cargar_fenotipos_dca() -> dict:
     return {"macrofenotipos": {}, "variantes": []}
 
 def _formatear_fenotipos_detectados(detectados: dict, macro: dict) -> list[dict]:
+    es_en = st.session_state.get("lang", "es") == "en"
     resultado = []
     for fen_id, coincidencias in detectados.items():
         if fen_id in macro:
             info = macro[fen_id]
             resultado.append({
                 "fen_id": fen_id,
-                "nombre": info.get("nombre", fen_id),
-                "ambito": info.get("ambito_logo_pilot", ""),
-                "perfil": info.get("perfil_logopedico", ""),
-                "alerta": info.get("alerta_seguridad_y_caa", ""),
+                "nombre": info.get("nombre_en", info.get("nombre", fen_id)) if es_en else info.get("nombre", fen_id),
+                "ambito": info.get("ambito_logo_pilot_en", info.get("ambito_logo_pilot", "")) if es_en else info.get("ambito_logo_pilot", ""),
+                "perfil": info.get("perfil_logopedico_en", info.get("perfil_logopedico", "")) if es_en else info.get("perfil_logopedico", ""),
+                "alerta": info.get("alerta_seguridad_y_caa_en", info.get("alerta_seguridad_y_caa", "")) if es_en else info.get("alerta_seguridad_y_caa", ""),
                 "coincidencias": list(dict.fromkeys(coincidencias)),
             })
     return resultado
@@ -1290,7 +1291,8 @@ def detectar_fenotipo_ataxia(texto_clinico: str) -> list[dict]:
 # ==============================================================================
 st.set_page_config(page_title="LOGO-Pilot | CDSS Logopedia Neurológica", page_icon="🧭", layout="wide")
 apply_copilot_theme()
-
+idioma_sel = st.sidebar.radio("🌐 Idioma / Language", ["Español", "English"], horizontal=True, key="idioma_radio")
+st.session_state["lang"] = "en" if idioma_sel == "English" else "es"
 archivos_img = glob.glob("**/*.png", recursive=True) + glob.glob("**/*.jpg", recursive=True) + glob.glob("**/*.jpeg", recursive=True)
 img_b64 = base64.b64encode(open(archivos_img[0], "rb").read()).decode() if archivos_img else ""
 logo_html = (
@@ -1553,11 +1555,11 @@ if vista_activa == "🩺 Consulta Clínica":
                 es_critica = f_atx["fen_id"] in ALERTAS_CRITICAS_FEN
                 bg_color = "#FEF3C7" if es_critica else "#E0F2FE"
                 border_color = "#F59E0B" if es_critica else "#0284C7"
-                etiqueta = "Alerta" if es_critica else "Perfil"
+                etiqueta = tr("alerta_fen") if es_critica else tr("perfil_fen")
 
                 st.markdown(
                     f"<div style='background-color:{bg_color}; border-left:4px solid {border_color}; padding:12px 16px; border-radius:6px; margin-bottom:12px; color:#0F172A; font-size:0.92rem; line-height:1.5;'>"
-                    f"<strong>🧬 {etiqueta} Fenotípica SNOMED CT ({f_atx['fen_id']} · {f_atx['nombre']})</strong> — <em>{coinc_txt}</em><br><br>"
+                    f"<strong>🧬 {etiqueta} ({f_atx['fen_id']} · {f_atx['nombre']})</strong> — <em>{coinc_txt}</em><br><br>"
                     f"{alerta_html}"
                     f"</div>",
                     unsafe_allow_html=True
