@@ -454,42 +454,84 @@ except ImportError:
 
 UI_TEXTS = {
     "es": {
-        "lang_label": "🌐 Idioma / Language",
-        "nav_title": "Navegación Clínica",
         "nav_consulta": "🩺 Consulta Clínica",
         "nav_extractor": "🔬 Extractor de Evidencia",
         "nav_auditoria": "🛡️ Auditoría AI Act",
+        # Columna Izquierda: Área de Trabajo
+        "col1_title": "#### 1. Área de Trabajo y Carga de Informes",
         "pat_label": "Patología Neurológica Base",
         "dom_label": "Dominio / Trastorno Logopédico",
+        "caso_preset": "Cargar caso clínico de demostración / banco",
+        "upload_pdf": "Subir informe clínico en PDF (anonimización automática)",
         "inst_label": "Evaluación instrumental previa de deglución (FEES / VFSS)",
         "notas_label": "Hallazgos clínicos, escalas y motivo de consulta",
         "btn_analizar": "Analizar Caso Clínico",
         "btn_limpiar": "Limpiar",
+        # Columna Central: Síntesis y Decisión Clínica
+        "col2_title": "#### 2. Síntesis y Decisión Clínica",
         "alerta_fen": "Alerta Fenotípica SNOMED CT",
         "perfil_fen": "Perfil Fenotípico SNOMED CT",
+        "sec_fisio": "Análisis Fisiopatológico y Semiología",
+        "sec_dif": "Diagnóstico Diferencial Funcional",
+        "sec_dilema": "Resolución Clínica Basada en la Evidencia",
+        "sec_escalas": "Escalas y Pruebas Sugeridas (Validación Humana)",
+        "sec_comp": "Estrategias Compensatorias y Adaptaciones",
+        "sec_reac": "Reactivación Neuromuscular y Entrenamiento",
+        "sec_iddsi": "Adaptación Dietética y Seguridad Deglutoria (IDDSI)",
+        "sec_alertas": "Signos de Alerta y Cortafuegos de Seguridad",
+        "obs_sup": "Observaciones de Supervisión Clínica (Art. 14 EU AI Act)",
         "exp_titulo": "##### Exportación y Validación Clínica",
         "btn_pdf": "📄 Validar y Descargar PDF Clínico",
         "btn_txt": "📝 Descargar Resumen SOAP (.txt)",
         "btn_fhir": "🔗 Exportar Bundle HL7 FHIR R4 (.json)",
+        # Columna Derecha: Inspector CitaRAG
+        "col3_title": "#### 3. Inspector CitaRAG",
+        "col3_sub": "Trazabilidad documental y nivel de certeza de cada afirmación",
+        "cita_guia": "📘 Guía/Manual",
+        "cita_estudio": "Síntesis / Estudio",
+        "cita_loc": "Localizador",
+        "cita_pub": "🔗 Publicación oficial",
+        "cita_pdf": "📄 Abrir PDF",
     },
     "en": {
-        "lang_label": "🌐 Language / Idioma",
-        "nav_title": "Clinical Navigation",
         "nav_consulta": "🩺 Clinical Consultation",
         "nav_extractor": "🔬 Evidence Extractor",
         "nav_auditoria": "🛡️ AI Act Audit",
+        # Left Column: Workspace
+        "col1_title": "#### 1. Workspace & Clinical Report Input",
         "pat_label": "Underlying Neurological Condition",
         "dom_label": "Speech-Language Domain / Disorder",
+        "caso_preset": "Load demo / benchmark clinical case",
+        "upload_pdf": "Upload clinical PDF report (automatic de-identification)",
         "inst_label": "Prior instrumental swallowing assessment (FEES / VFSS)",
         "notas_label": "Clinical findings, scales, and reason for referral",
         "btn_analizar": "Analyze Clinical Case",
         "btn_limpiar": "Clear",
+        # Center Column: Synthesis & Clinical Decision
+        "col2_title": "#### 2. Clinical Synthesis & Decision Support",
         "alerta_fen": "SNOMED CT Phenotypic Alert",
         "perfil_fen": "SNOMED CT Phenotypic Profile",
+        "sec_fisio": "Pathophysiological Analysis & Semiology",
+        "sec_dif": "Functional Differential Diagnosis",
+        "sec_dilema": "Evidence-Based Clinical Resolution",
+        "sec_escalas": "Suggested Scales & Assessments (Human Sign-Off)",
+        "sec_comp": "Compensatory Strategies & Environmental Adaptations",
+        "sec_reac": "Neuromuscular Reactivation & Motor Training",
+        "sec_iddsi": "Dietary Adaptation & Swallowing Safety (IDDSI)",
+        "sec_alertas": "Red Flags & Clinical Safety Guardrails",
+        "obs_sup": "Clinical Supervision Notes (Art. 14 EU AI Act)",
         "exp_titulo": "##### Report Export & Clinical Sign-off",
         "btn_pdf": "📄 Validate & Download Clinical PDF",
         "btn_txt": "📝 Download SOAP Summary (.txt)",
         "btn_fhir": "🔗 Export HL7 FHIR R4 Bundle (.json)",
+        # Right Column: CitaRAG Inspector
+        "col3_title": "#### 3. CitaRAG Evidence Inspector",
+        "col3_sub": "Document traceability and certainty grading per clinical claim",
+        "cita_guia": "📘 Guideline/Manual",
+        "cita_estudio": "Synthesis / Study",
+        "cita_loc": "Locator",
+        "cita_pub": "🔗 Official publication",
+        "cita_pdf": "📄 Open PDF",
     },
 }
 
@@ -1469,9 +1511,15 @@ if vista_activa == "🩺 Consulta Clínica":
                 f"Ámbito: {f['ambito']} | Cortafuego obligatorio: {f['alerta']}"
                 for f in fenotipos_ataxia_det
             ]
-            bloque_fenotipo_prompt = (
+        bloque_fenotipo_prompt = (
                 "=== ESTRATIFICACIÓN FENOTÍPICA SNOMED CT DETECTADA ===\n"
                 + "\n".join(lineas_fen) + "\n\n"
+                + (
+                "\n10. OUTPUT LANGUAGE (ENGLISH): Write all narrative text values in the JSON output "
+                "(pathophysiological analysis, differential diagnosis, dilemma resolution, interventions, "
+                "scales, dietary guidance, and safety alerts) in precise clinical English, keeping all JSON "
+                "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged."
+                if st.session_state.get("lang") == "en" else ""
             )
 
         prompt = ( 
