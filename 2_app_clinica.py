@@ -1434,9 +1434,9 @@ if vista_activa == "🩺 Consulta Clínica":
     }.get(x, x) if st.session_state.get("lang") == "en" else x,
 )
     opciones_pat = [p.value for p in PatologiaBase]
-        idx_pat = 0
-        texto_auto = ""
-        caso_activo = None
+    idx_pat = 0
+    texto_auto = ""
+    caso_activo = None
 
         if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
             casos_dict = {"-- Selecciona un caso --": None}
