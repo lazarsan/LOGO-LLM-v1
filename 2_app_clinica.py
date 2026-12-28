@@ -1480,7 +1480,7 @@ if vista_activa == "🩺 Consulta Clínica":
         else:
             texto_auto = renderizar_ficha_real()
 
-                pat_sel = st.selectbox(
+            pat_sel = st.selectbox(
             tr("pat_label"),
             opciones_pat,
             index=idx_pat,
