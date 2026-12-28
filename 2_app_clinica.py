@@ -1433,7 +1433,7 @@ if vista_activa == "🩺 Consulta Clínica":
         "Ficha Caso Real (Manual)": "Real Case Form (Manual)",
     }.get(x, x) if st.session_state.get("lang") == "en" else x,
 )
-        opciones_pat = [p.value for p in PatologiaBase]
+    opciones_pat = [p.value for p in PatologiaBase]
         idx_pat = 0
         texto_auto = ""
         caso_activo = None
