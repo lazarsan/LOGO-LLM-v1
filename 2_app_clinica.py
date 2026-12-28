@@ -1347,7 +1347,7 @@ st.markdown(f"""
         {logo_html}
     <div>
         <span class="nav-title" style="font-size:1.28rem;">LOGO-Pilot</span>
-        <span style="color:#475569; font-size:0.98rem; margin-left:10px; font-weight:500;">Soporte Clínico en Logopedia Neurológica</span>
+        <span style="color:#475569; font-size:0.98rem; margin-left:10px; font-weight:500;">{"Clinical Decision Support in Neurological SLP" if st.session_state.get("lang") == "en" else "Soporte Clínico en Logopedia Neurológica"}
     </div>
 </div>
         <div style="display:flex; align-items:center; gap:10px;">
@@ -1380,8 +1380,15 @@ with c_nav1:
         "Espacio de trabajo",
         ["🩺 Consulta Clínica", "💬 Pregunta a LOGO-Pilot", "🧬 Evidencia Científica", "🛡️ Auditoría AI Act"],
         default="🩺 Consulta Clínica",
-        label_visibility="collapsed"
+        label_visibility="collapsed",
+        format_func=lambda x: {
+            "🩺 Consulta Clínica": "🩺 Clinical Consultation",
+            "💬 Pregunta a LOGO-Pilot": "💬 Ask LOGO-Pilot",
+            "🧬 Evidencia Científica": "🧬 Scientific Evidence",
+            "🛡️ Auditoría AI Act": "🛡️ AI Act Audit",
+        }.get(x, x) if st.session_state.get("lang") == "en" else x,
     )
+
 with c_nav2:
     if novedades_evidencia:
         with st.popover(f"🔔 {len(novedades_evidencia)} Nuevas Evidencias", use_container_width=True):
@@ -1416,12 +1423,16 @@ if vista_activa == "🩺 Consulta Clínica":
         with c1_i.popover("ℹ️"):
             st.caption("1. Elija fuente de datos.\n2. Verifique anonimización (sin nombres ni NHC).\n3. Pulse Analizar.")
 
-        modo_ingreso = st.radio(
-            "Fuente de datos clínicos:",
-            ["Banco Maestro Casos Clínicos sintéticos", "Subir Informe (PDF/DOCX/TXT/XLSX)", "Ficha Caso Real (Manual)"],
-            on_change=limpiar_estado_anterior
-        )
-
+    modo_ingreso = st.radio(
+    "Data source:" if st.session_state.get("lang") == "en" else "Fuente de datos clínicos:",
+    ["Banco Maestro Casos Clínicos sintéticos", "Subir Informe (PDF/DOCX/TXT/XLSX)", "Ficha Caso Real (Manual)"],
+    on_change=limpiar_estado_anterior,
+    format_func=lambda x: {
+        "Banco Maestro Casos Clínicos sintéticos": "Synthetic Clinical Benchmark Bank",
+        "Subir Informe (PDF/DOCX/TXT/XLSX)": "Upload Report (PDF/DOCX/TXT/XLSX)",
+        "Ficha Caso Real (Manual)": "Real Case Form (Manual)",
+    }.get(x, x) if st.session_state.get("lang") == "en" else x,
+)
         opciones_pat = [p.value for p in PatologiaBase]
         idx_pat = 0
         texto_auto = ""
@@ -1454,11 +1465,16 @@ if vista_activa == "🩺 Consulta Clínica":
                     except json.JSONDecodeError as err:
                         st.warning(f"Error de sintaxis JSON en {archivo_maestro} (línea {err.lineno}, col {err.colno}).")
 
-            seleccion = st.selectbox(
-                "Caso clínico:",
-                list(casos_dict.keys()),
-                on_change=limpiar_estado_anterior
-            )
+    pat_sel = st.selectbox(
+        tr("pat_label"),
+        opciones_pat,
+        index=idx_pat,
+        format_func=lambda x: {
+            "Daño Cerebral Adquirido": "Acquired Brain Injury (ABI)",
+            "Enfermedad de Parkinson": "Parkinson's Disease (PD)",
+            "Ataxia Hereditaria": "Hereditary Ataxia",
+    }.get(x, x) if st.session_state.get("lang") == "en" else x,
+)
             caso_activo = casos_dict[seleccion]
 
             if caso_activo:
@@ -1613,7 +1629,7 @@ if vista_activa == "🩺 Consulta Clínica":
         reporte = st.session_state["reporte"]
         with col_centro:
             c_rep_h, c_cie_pop = st.columns([0.88, 0.12])
-            c_rep_h.markdown("#### 2. Síntesis y Decisión Clínica")
+            c_rep_h.markdown(tr("col2_title"))
             pop_cie = c_cie_pop.popover("ℹ️")
             pop_cie.markdown(f"**Guía de Codificación CIE-11 ({reporte.diagnostico.codigo_cie11})**")
             pop_cie.markdown(
@@ -1718,7 +1734,7 @@ if vista_activa == "🩺 Consulta Clínica":
                             links_md = " · ".join([f"[{nombre}]({url})" for nombre, url in st.session_state["enlaces_externos"].items()])
                             st.caption(f"**Repositorios pre-filtrados:** {links_md}")
 
-            st.markdown("#### 3. Plan Propuesto (Validación Profesional)")
+             st.markdown("#### 3. Proposed Care Plan (Clinical Sign-Off)" if st.session_state.get("lang") == "en" else "#### 3. Plan Propuesto (Validación Profesional)")
             with st.container(border=True):
                 c_ev, c_ev_i = st.columns([0.9, 0.1])
                 c_ev.markdown("**Evaluación y Pruebas Sugeridas**")
@@ -2130,7 +2146,7 @@ if vista_activa == "🩺 Consulta Clínica":
             )
 
             c_exp_tit, c_exp_info = st.columns([0.88, 0.12])
-            c_exp_tit.markdown("##### Exportación y Validación Clínica")
+            c_exp_tit.markdown(tr("exp_titulo"))
             pop_exp = c_exp_info.popover("ℹ️")
             pop_exp.markdown("**Estándares Clínicos y Regulatorios de Exportación**")
             pop_exp.markdown(
@@ -2142,7 +2158,7 @@ if vista_activa == "🩺 Consulta Clínica":
             c_act1, c_act2, c_act3 = st.columns([0.42, 0.30, 0.28])
             with c_act1:
                 st.download_button(
-                    "📄 Validar y Descargar PDF Clínico",
+                    tr("btn_pdf"),
                     data=pdf_bytes,
                     file_name="informe_LOGO_Pilot_validado.pdf",
                     mime="application/pdf",
@@ -2153,7 +2169,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 )
             with c_act2:
                 st.download_button(
-                    "📝 Descargar TXT",
+                    tr("btn_txt"),
                     data=resumen_txt,
                     file_name="informe_LOGO_Pilot_validado.txt",
                     on_click=registrar_validacion_humana,
@@ -2188,7 +2204,7 @@ if vista_activa == "🩺 Consulta Clínica":
         if col_der is not None:
             with col_der:
                 c_rag, c_rag_i = st.columns([0.85, 0.15])
-                c_rag.markdown("#### 3. Inspector CitaRAG")
+                c_rag.markdown(tr("col3_title"))
                 pop_rag = c_rag_i.popover("ℹ️")
                 pop_rag.markdown("**Trazabilidad Documental CitaRAG**")
                 pop_rag.caption(
@@ -2252,10 +2268,10 @@ if vista_activa == "🩺 Consulta Clínica":
                                 break
 
                     if cita.tipo_fuente == "Guía Clínica / Manual":
-                        icono_fuente = "📘 Guía/Manual"
+                        icono_fuente = tr("cita_guia")
                     else:
                         emoji_sem = evaluar_semaforo(meta_rs.get("riesgo_sesgo_calidad", ""), meta_rs.get("nivel_evidencia", ""))[0] if meta_rs else "🟡"
-                        icono_fuente = f"{emoji_sem} Síntesis / Estudio"
+                        icono_fuente = f"{emoji_sem} {tr('cita_estudio')}"
 
                     # Mapa auxiliar para traducir rs_id de Capa 2 a su ficha completa en mapa_fuentes.json
                     mapa_rs_a_doc = {
