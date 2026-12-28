@@ -623,7 +623,6 @@ def renderizar_dilema_copilot(texto_dilema: str):
         </div>
         """, unsafe_allow_html=True)
 
-
 def limpiar_etiqueta_intervencion(texto: str) -> tuple[str, str]:
     m = re.match(r'^\[([^\]]+)\]\s*(.*)$', texto.strip())
     if m:
@@ -1341,18 +1340,23 @@ logo_html = (
     if img_b64 else '<span style="font-size:1.75rem; margin-right:12px;">🧭</span>'
 )
 
+es_en_cab = "EN" in str(st.session_state.get("idioma_radio", ""))
+subtitulo_cab = "Clinical Decision Support in Neurological SLP" if es_en_cab else "Soporte Clínico en Logopedia Neurológica"
+pats_cab = "ABI · Parkinson · Ataxias" if es_en_cab else "DCA · Parkinson · Ataxias"
+badge_cab = "● Active Human Oversight (Art. 14)" if es_en_cab else "● Supervisión Humana Activa (Art. 14)"
+
 st.markdown(f"""
 <div class="top-navbar" style="padding: 0.85rem 1.4rem;">
     <div style="display:flex; align-items:center;">
         {logo_html}
-    <div>
-        <span class="nav-title" style="font-size:1.28rem;">LOGO-Pilot</span>
-        <span style="color:#475569; font-size:0.98rem; margin-left:10px; font-weight:500;">{"Clinical Decision Support in Neurological SLP" if st.session_state.get("lang") == "en" else "Soporte Clínico en Logopedia Neurológica"}
+        <div>
+            <span class="nav-title" style="font-size:1.28rem;">LOGO-Pilot</span>
+            <span style="color:#475569; font-size:0.98rem; margin-left:10px; font-weight:500;">{subtitulo_cab}</span>
+        </div>
     </div>
-</div>
-        <div style="display:flex; align-items:center; gap:10px;">
-        <span class="pill pill-info" style="font-size:0.82rem; padding: 3px 10px;">DCA · Parkinson · Ataxias</span>
-        <span class="nav-badge" style="font-size:0.84rem; padding: 4px 12px;">● Supervisión Humana Activa (Art. 14)</span>
+    <div style="display:flex; align-items:center; gap:10px;">
+        <span class="pill pill-info" style="font-size:0.82rem; padding: 3px 10px;">{pats_cab}</span>
+        <span class="nav-badge" style="font-size:0.84rem; padding: 4px 12px;">{badge_cab}</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
