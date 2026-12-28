@@ -1486,8 +1486,8 @@ if vista_activa == "🩺 Consulta Clínica":
                     if k not in ["id_caso", "id", "numero", "rubrica", "criterio_experto"] and isinstance(v, str)
                 ]
                 texto_auto = "\n".join(lineas_caso)
-   
-        elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
+
+        elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":  
             archivo_informe = st.file_uploader("Sube el informe clínico:", type=["pdf", "docx", "txt", "xlsx"])
             if archivo_informe:
                 texto_auto = anonimizar_texto_clinico(extraer_texto_archivo(archivo_informe))
