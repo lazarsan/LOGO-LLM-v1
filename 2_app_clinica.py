@@ -1291,8 +1291,6 @@ def detectar_fenotipo_ataxia(texto_clinico: str) -> list[dict]:
 # ==============================================================================
 st.set_page_config(page_title="LOGO-Pilot | CDSS Logopedia Neurológica", page_icon="🧭", layout="wide")
 apply_copilot_theme()
-idioma_sel = st.sidebar.radio("🌐 Idioma / Language", ["Español", "English"], horizontal=True, key="idioma_radio")
-st.session_state["lang"] = "en" if idioma_sel == "English" else "es"
 archivos_img = glob.glob("**/*.png", recursive=True) + glob.glob("**/*.jpg", recursive=True) + glob.glob("**/*.jpeg", recursive=True)
 img_b64 = base64.b64encode(open(archivos_img[0], "rb").read()).decode() if archivos_img else ""
 logo_html = (
@@ -1305,17 +1303,28 @@ st.markdown(f"""
 <div class="top-navbar" style="padding: 0.85rem 1.4rem;">
     <div style="display:flex; align-items:center;">
         {logo_html}
-        <div>
-            <span class="nav-title" style="font-size:1.28rem;">LOGO-Pilot</span>
-            <span style="color:#475569; font-size:0.98rem; margin-left:10px; font-weight:500;">Soporte Clínico en Logopedia Neurológica</span>
-        </div>
+    <div>
+        <span class="nav-title" style="font-size:1.28rem;">LOGO-Pilot</span>
+        <span style="color:#475569; font-size:0.98rem; margin-left:10px; font-weight:500;">Soporte Clínico en Logopedia Neurológica</span>
     </div>
-    <div style="display:flex; align-items:center; gap:10px;">
+</div>
+        <div style="display:flex; align-items:center; gap:10px;">
         <span class="pill pill-info" style="font-size:0.82rem; padding: 3px 10px;">DCA · Parkinson · Ataxias</span>
         <span class="nav-badge" style="font-size:0.84rem; padding: 4px 12px;">● Supervisión Humana Activa (Art. 14)</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
+
+_, c_lang = st.columns([0.84, 0.16])
+with c_lang:
+    idioma_sel = st.radio(
+        "🌐",
+        ["🌐 ES", "🌐 EN"],
+        horizontal=True,
+        label_visibility="collapsed",
+        key="idioma_radio"
+    )
+    st.session_state["lang"] = "en" if "EN" in idioma_sel else "es"
 
 if not os.getenv("OPENAI_API_KEY"):
     st.error("Falta configurar OPENAI_API_KEY en Secrets de Streamlit Cloud o en el entorno local.")
