@@ -1510,10 +1510,10 @@ if vista_activa == "🩺 Consulta Clínica":
             lineas_estimadas = texto_auto.count("\n") + (len(texto_auto) // 48) + 3
             altura_dinamica = max(140, min(lineas_estimadas * 22, 420))
             notas = st.text_area("Hallazgos clínicos consolidados (Revisar antes de enviar):", value=texto_auto, height=altura_dinamica)
-
             analizar = st.button(f"✨ {tr('btn_analizar')}", type="primary", use_container_width=True)
 
     if analizar and notas:
+
         notas_limpias = anonimizar_texto_clinico(notas)
         consulta_completa = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
         consulta_embedding = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias[:12000]}"
