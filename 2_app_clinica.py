@@ -1659,21 +1659,39 @@ if "reporte" in st.session_state:
             c_rep_h, c_cie_pop = st.columns([0.88, 0.12])
             c_rep_h.markdown(tr("col2_title"))
             pop_cie = c_cie_pop.popover("ℹ️")
-            pop_cie.markdown(f"**Guía de Codificación CIE-11 ({reporte.diagnostico.codigo_cie11})**")
-            pop_cie.markdown(
-                "- **8A00.0:** Enfermedad de Parkinson.\n"
-                "- **8A03.10:** Ataxias hereditarias (Ataxia de Friedreich).\n"
-                "- **8B11 / 8B20:** DCA vascular (Ictus).\n"
-                "- **NA07:** DCA traumático (TCE)."
-            )
+            if es_en:
+                pop_cie.markdown(f"**ICD-11 Coding Guide ({reporte.diagnostico.codigo_cie11})**")
+                pop_cie.markdown(
+                    "- **8A00.0:** Parkinson's disease.\n"
+                    "- **8A03.10:** Hereditary ataxias (Friedreich's ataxia).\n"
+                    "- **8B11 / 8B20:** Vascular ABI (Stroke).\n"
+                    "- **NA07:** Traumatic ABI (TBI)."
+                )
+            else:
+                pop_cie.markdown(f"**Guía de Codificación CIE-11 ({reporte.diagnostico.codigo_cie11})**")
+                pop_cie.markdown(
+                    "- **8A00.0:** Enfermedad de Parkinson.\n"
+                    "- **8A03.10:** Ataxias hereditarias (Ataxia de Friedreich).\n"
+                    "- **8B11 / 8B20:** DCA vascular (Ictus).\n"
+                    "- **NA07:** DCA traumático (TCE)."
+                )
+
             ALERTAS_CRITICAS_FEN = {
                 "FEN-04", "FEN-05", "FEN-06",
                 "EP-FEN-03", "EP-FEN-04", "EP-FEN-06",
                 "DCA-FEN-02", "DCA-FEN-07",
             }
+            todos_macros = {
+                **cargar_fenotipos_ataxia().get("macrofenotipos", {}),
+                **cargar_fenotipos_parkinson().get("macrofenotipos", {}),
+                **cargar_fenotipos_dca().get("macrofenotipos", {}),
+            }
             for f_atx in st.session_state.get("fenotipos_ataxia_det", []):
+                info_m = todos_macros.get(f_atx["fen_id"], {})
+                nombre_fen = (info_m.get("nombre_en") or f_atx["nombre"]) if es_en else f_atx["nombre"]
+                alerta_fen = (info_m.get("alerta_seguridad_y_caa_en") or f_atx["alerta"]) if es_en else f_atx["alerta"]
                 coinc_txt = ", ".join(f_atx["coincidencias"])
-                alerta_html = enriquecer_acronimos(html.escape(f_atx["alerta"]))
+                alerta_html = enriquecer_acronimos(html.escape(alerta_fen))
                 es_critica = f_atx["fen_id"] in ALERTAS_CRITICAS_FEN
                 bg_color = "#FEF3C7" if es_critica else "#E0F2FE"
                 border_color = "#F59E0B" if es_critica else "#0284C7"
@@ -1681,7 +1699,7 @@ if "reporte" in st.session_state:
 
                 st.markdown(
                     f"<div style='background-color:{bg_color}; border-left:4px solid {border_color}; padding:12px 16px; border-radius:6px; margin-bottom:12px; color:#0F172A; font-size:0.92rem; line-height:1.5;'>"
-                    f"<strong>🧬 {etiqueta} ({f_atx['fen_id']} · {f_atx['nombre']})</strong> — <em>{coinc_txt}</em><br><br>"
+                    f"<strong>🧬 {etiqueta} ({f_atx['fen_id']} · {nombre_fen})</strong> — <em>{coinc_txt}</em><br><br>"
                     f"{alerta_html}"
                     f"</div>",
                     unsafe_allow_html=True
@@ -2164,17 +2182,31 @@ if "reporte" in st.session_state:
                 f"P (PLAN VALIDADO POR EL LOGOPEDA):\n{bloque_p}\n"
             )
 
-            with st.expander("📋 Vista previa y copia rápida de Nota SOAP (Para Historia Clínica Electrónica)", expanded=False):
-                st.caption("Se actualiza dinámicamente según las casillas de evaluación e intervención que marques arriba. Usa el icono superior derecho del recuadro para copiar con un clic.")
+            with st.expander(
+                "📋 Preview & Quick Copy of SOAP Note (For Electronic Health Record)" if es_en
+                else "📋 Vista previa y copia rápida de Nota SOAP (Para Historia Clínica Electrónica)",
+                expanded=False
+            ):
+                st.caption(
+                    "Updates dynamically based on the assessment and intervention checkboxes selected above. Use the top-right icon to copy with one click."
+                    if es_en else "Se actualiza dinámicamente según las casillas de evaluación e intervención que marques arriba. Usa el icono superior derecho del recuadro para copiar con un clic."
+                )
                 st.code(nota_soap_txt, language="text")
-    
-            with st.expander("🔒 Datos identificativos para el informe final (Solo local · No se envían a la IA)", expanded=False):
-                st.caption("Estos datos se incorporan únicamente en tu navegador al generar el PDF/TXT final y nunca se transmiten ni almacenan en servidores externos.")
+
+            with st.expander(
+                "🔒 Patient & Clinician Identifiers for Final Report (Local only · Not sent to AI)" if es_en
+                else "🔒 Datos identificativos para el informe final (Solo local · No se envían a la IA)",
+                expanded=False
+            ):
+                st.caption(
+                    "These identifiers are merged locally in your browser when generating the final PDF/TXT and are never transmitted to external servers."
+                    if es_en else "Estos datos se incorporan únicamente en tu navegador al generar el PDF/TXT final y nunca se transmiten ni almacenan en servidores externos."
+                )
                 c_id1, c_id2 = st.columns(2)
-                pac_nombre_loc = c_id1.text_input("Nombre y Apellidos del Paciente:", placeholder="Opcional", key="loc_pac_nom")
-                pac_nhc_loc = c_id2.text_input("NHC / Código Historia Clínica:", placeholder="Opcional", key="loc_pac_nhc")
-                prof_nombre_loc = c_id1.text_input("Logopeda Supervisor:", placeholder="Opcional", key="loc_prof_nom")
-                prof_col_loc = c_id2.text_input("N.º de Colegiado:", placeholder="Opcional", key="loc_prof_col")
+                pac_nombre_loc = c_id1.text_input("Patient Full Name:" if es_en else "Nombre y Apellidos del Paciente:", placeholder="Optional" if es_en else "Opcional", key="loc_pac_nom")
+                pac_nhc_loc = c_id2.text_input("MRN / Medical Record ID:" if es_en else "NHC / Código Historia Clínica:", placeholder="Optional" if es_en else "Opcional", key="loc_pac_nhc")
+                prof_nombre_loc = c_id1.text_input("Supervising SLP:" if es_en else "Logopeda Supervisor:", placeholder="Optional" if es_en else "Opcional", key="loc_prof_nom")
+                prof_col_loc = c_id2.text_input("License / Registration No.:" if es_en else "N.º de Colegiado:", placeholder="Optional" if es_en else "Opcional", key="loc_prof_col")
 
             datos_locales_dict = {
                 "paciente": pac_nombre_loc.strip(),
@@ -2197,12 +2229,20 @@ if "reporte" in st.session_state:
             c_exp_tit, c_exp_info = st.columns([0.88, 0.12])
             c_exp_tit.markdown(tr("exp_titulo"))
             pop_exp = c_exp_info.popover("ℹ️")
-            pop_exp.markdown("**Estándares Clínicos y Regulatorios de Exportación**")
-            pop_exp.markdown(
-                "- **Art. 14 (EU AI Act · Reglamento UE 2024/1689):** Garantiza la supervisión humana efectiva (*Human-in-the-Loop*). El sistema funciona únicamente como apoyo documental; el logopeda revisa, valida o descarta cada recomendación antes de firmar o exportar.\n"
-                "- **Formato SOAP:** Estructura estandarizada de nota clínica evolutiva dividida en **S** (*Subjetivo*: síntomas y motivo de consulta), **O** (*Objetivo*: hallazgos exploratorios e instrumentales), **A** (*Análisis*: valoración fisiopatológica y diagnóstico diferencial) y **P** (*Plan*: objetivos, intervención y seguimiento).\n"
-                "- **HL7 FHIR R4 (Bundle JSON):** Estándar internacional de interoperabilidad sanitaria que estructura el informe en recursos clínicos (`Patient`, `Condition`, `Procedure`, `ClinicalImpression`) codificados en **CIE-11** y **SNOMED CT** (`http://snomed.info`) para su integración en historia clínica electrónica."
-            )
+            if es_en:
+                pop_exp.markdown("**Clinical & Regulatory Export Standards**")
+                pop_exp.markdown(
+                    "- **Art. 14 (EU AI Act · Regulation EU 2024/1689):** Ensures effective human oversight (*Human-in-the-Loop*). The system serves strictly as decision support; the Speech-Language Pathologist reviews, validates, or discards every recommendation prior to sign-off or export.\n"
+                    "- **SOAP Format:** Standardized clinical progress note structure divided into **S** (*Subjective*: symptoms and reason for referral), **O** (*Objective*: clinical and instrumental findings), **A** (*Assessment*: pathophysiological analysis and differential diagnosis), and **P** (*Plan*: goals, validated interventions, and follow-up).\n"
+                    "- **HL7 FHIR R4 (JSON Bundle):** International healthcare interoperability standard structuring the report into clinical resources (`Patient`, `Condition`, `DiagnosticReport`, `DetectedIssue`, `CarePlan`) coded in **ICD-11** and **SNOMED CT** (`http://snomed.info`) for Electronic Health Record integration."
+                )
+            else:
+                pop_exp.markdown("**Estándares Clínicos y Regulatorios de Exportación**")
+                pop_exp.markdown(
+                    "- **Art. 14 (EU AI Act · Reglamento UE 2024/1689):** Garantiza la supervisión humana efectiva (*Human-in-the-Loop*). El sistema funciona únicamente como apoyo documental; el logopeda revisa, valida o descarta cada recomendación antes de firmar o exportar.\n"
+                    "- **Formato SOAP:** Estructura estandarizada de nota clínica evolutiva dividida en **S** (*Subjetivo*: síntomas y motivo de consulta), **O** (*Objetivo*: hallazgos exploratorios e instrumentales), **A** (*Análisis*: valoración fisiopatológica y diagnóstico diferencial) y **P** (*Plan*: objetivos, intervención y seguimiento).\n"
+                    "- **HL7 FHIR R4 (Bundle JSON):** Estándar internacional de interoperabilidad sanitaria que estructura el informe en recursos clínicos (`Patient`, `Condition`, `DiagnosticReport`, `DetectedIssue`, `CarePlan`) codificados en **CIE-11** y **SNOMED CT** (`http://snomed.info`) para su integración en historia clínica electrónica."
+                )
 
             c_act1, c_act2, c_act3 = st.columns([0.42, 0.30, 0.28])
             with c_act1:
