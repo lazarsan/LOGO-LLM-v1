@@ -1465,7 +1465,7 @@ if vista_activa == "🩺 Consulta Clínica":
                     except json.JSONDecodeError as err:
                         st.warning(f"Error de sintaxis JSON en {archivo_maestro} (línea {err.lineno}, col {err.colno}).")
 
-              seleccion = st.selectbox(
+            seleccion = st.selectbox(
                 "Clinical case:" if st.session_state.get("lang") == "en" else "Caso clínico:",
                 list(casos_dict.keys()),
                 on_change=limpiar_estado_anterior
