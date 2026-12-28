@@ -1475,7 +1475,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "Ataxia Hereditaria": "Hereditary Ataxia",
     }.get(x, x) if st.session_state.get("lang") == "en" else x,
 )
-            caso_activo = casos_dict[seleccion]
+        caso_activo = casos_dict[seleccion]
 
             if caso_activo:
                 pat_caso = str(caso_activo.get("patologia_base") or caso_activo.get("patologia") or "")
