@@ -1729,7 +1729,7 @@ if vista_activa == "🩺 Consulta Clínica":
                             links_md = " · ".join([f"[{nombre}]({url})" for nombre, url in st.session_state["enlaces_externos"].items()])
                             st.caption(f"**Repositorios pre-filtrados:** {links_md}")
 
-             st.markdown("#### 3. Proposed Care Plan (Clinical Sign-Off)" if st.session_state.get("lang") == "en" else "#### 3. Plan Propuesto (Validación Profesional)")
+            st.markdown("#### 3. Proposed Care Plan (Clinical Sign-Off)" if st.session_state.get("lang") == "en" else "#### 3. Plan Propuesto (Validación Profesional)")
             with st.container(border=True):
                 c_ev, c_ev_i = st.columns([0.9, 0.1])
                 c_ev.markdown("**Evaluación y Pruebas Sugeridas**")
