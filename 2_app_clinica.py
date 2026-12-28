@@ -2377,7 +2377,7 @@ st.caption(
 # ==============================================================================
 # VISTA 1B: ASK LOGO-PILOT (PREGUNTAS CLÍNICAS EN LENGUAJE NATURAL CON CITA-RAG)
 # ==============================================================================
-elif vista_activa == "💬 Pregunta a LOGO-Pilot":
+if vista_activa == "💬 Pregunta a LOGO-Pilot":
 
     st.markdown("#### 💬 Pregunta a LOGO-Pilot · Consulta Clínica Basada en Evidencia")
     st.caption(
