@@ -1455,7 +1455,8 @@ if vista_activa == "🩺 Consulta Clínica":
         caso_activo = None
 
         if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
-            casos_dict = {"-- Select a case --" if st.session_state.get("lang") == "en" else "-- Selecciona un caso --": None}
+            es_en_c = st.session_state.get("lang") == "en"
+            casos_dict = {"-- Select a case --" if es_en_c else "-- Selecciona un caso --": None}
             for archivo_maestro in [
                 "LOGO_LLM_25_Casos_Clinicos_Sinteticos_Banco_Maestro_v1_0.json",
                 "casos_desafio_ataxia_rs_26_31.json"
@@ -1476,13 +1477,17 @@ if vista_activa == "🩺 Consulta Clínica":
                                 "dilema_clinico": c.get("dilema_clinico") or c.get("dilema", ""),
                                 "criterio_experto": c.get("criterio_experto") or c.get("respuesta_esperada", ""),
                             }
-                            etiqueta = f"{c_norm['id_caso']} · {c_norm.get('titulo') or c_norm['patologia_base']}"
+                            tit_sel = (
+                                (c.get("titulo_en") or c.get("perfil_en") or c.get("patologia_base_en"))
+                                if es_en_c else (c_norm.get("titulo") or c_norm["patologia_base"])
+                            )
+                            etiqueta = f"{c_norm['id_caso']} · {tit_sel}"
                             casos_dict[etiqueta] = c_norm
                     except json.JSONDecodeError as err:
                         st.warning(f"Error de sintaxis JSON en {archivo_maestro} (línea {err.lineno}, col {err.colno}).")
 
             seleccion = st.selectbox(
-                "Clinical case:" if st.session_state.get("lang") == "en" else "Caso clínico:",
+                "Clinical case:" if es_en_c else "Caso clínico:",
                 list(casos_dict.keys()),
                 on_change=limpiar_estado_anterior
             )
@@ -1491,11 +1496,18 @@ if vista_activa == "🩺 Consulta Clínica":
             if caso_activo:
                 pat_caso = str(caso_activo.get("patologia_base") or caso_activo.get("patologia") or "")
                 idx_pat = next((i for i, p in enumerate(opciones_pat) if p.lower() in pat_caso.lower()), 0)
-                lineas_caso = [
-                    f"{k.upper().replace('_', ' ')}: {v}"
-                    for k, v in caso_activo.items()
-                    if k not in ["id_caso", "id", "numero", "rubrica", "criterio_experto"] and isinstance(v, str)
-                ]
+                if es_en_c and any(k.endswith("_en") for k in caso_activo.keys()):
+                    lineas_caso = [
+                        f"{k[:-3].upper().replace('_', ' ')}: {v}"
+                        for k, v in caso_activo.items()
+                        if k.endswith("_en") and isinstance(v, str) and v.strip()
+                    ]
+                else:
+                    lineas_caso = [
+                        f"{k.upper().replace('_', ' ')}: {v}"
+                        for k, v in caso_activo.items()
+                        if k not in ["id_caso", "id", "numero", "rubrica", "criterio_experto"] and not k.endswith("_en") and isinstance(v, str)
+                    ]
                 texto_auto = "\n".join(lineas_caso)
 
         elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
