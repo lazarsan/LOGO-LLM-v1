@@ -1454,7 +1454,7 @@ if vista_activa == "🩺 Consulta Clínica":
         texto_auto = ""
         caso_activo = None
 
-    if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
+        if modo_ingreso == "Banco Maestro Casos Clínicos sintéticos":
             es_en_c = st.session_state.get("lang") == "en"
             casos_dict = {"-- Select a case --" if es_en_c else "-- Selecciona un caso --": None}
             for archivo_maestro in [
@@ -1523,7 +1523,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 else:
                     texto_auto = f"TÍTULO: {titulo_c}\n\nHISTORIA CLÍNICA:\n{historia_es}\n\nDILEMA CLÍNICO:\n{dilema_es}"
 
-    elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
+        elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
             archivo_informe = st.file_uploader(
                 "Upload clinical report:" if st.session_state.get("lang") == "en" else "Sube el informe clínico:",
                 type=["pdf", "docx", "txt", "xlsx"]
@@ -1532,7 +1532,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 texto_auto = extraer_texto_archivo(archivo_informe)
                 st.success("Report loaded and de-identified locally." if st.session_state.get("lang") == "en" else "Informe cargado y anonimizado localmente.")
 
-    else:
+        else:
             texto_auto = renderizar_ficha_real()
 
         pat_sel = st.selectbox(
@@ -1552,7 +1552,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 "Disfagia Neurogénica": "Neurogenic Dysphagia",
                 "Disartria": "Dysarthria",
                 "Afasia": "Aphasia",
-                "Dispraxia / Apraxia del Habla / Orofacial": "Apraxia of Speech / Orofacial Apraxia",
+                "Dispraxia / Apraxia del Habla / Orofacial": "Apraxia of Speech / Orofacial Apiaxia",
             }.get(x, x) if st.session_state.get("lang") == "en" else x,
         )
         instrumental = st.checkbox(tr("inst_label"))
@@ -1569,7 +1569,7 @@ if vista_activa == "🩺 Consulta Clínica":
             altura_dinamica = max(140, min(lineas_estimadas * 22, 420))
             notas = st.text_area(tr("notas_label"), value=texto_auto, height=altura_dinamica)
 
-        analizar = st.button(f"✨ {tr('btn_analizar')}", type="primary", use_container_width=True)       
+        analizar = st.button(f"✨ {tr('btn_analizar')}", type="primary", use_container_width=True)
 
     if analizar and notas:
         notas_limpias = anonimizar_texto_clinico(notas)
