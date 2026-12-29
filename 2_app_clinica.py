@@ -593,7 +593,7 @@ def renderizar_dilema_copilot(texto_dilema: str):
     es_en_d = st.session_state.get("lang") == "en"
     patrones = [
         (r'\[(?:Bloque|Block) 1[^\]]*\]:?', "Operational Recommendation" if es_en_d else "Recomendación Operativa", "pill-success", "#15803D"),
-        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#F7CA16"),
+        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#B45309"),
         (r'\[(?:Bloque|Block) 3[^\]]*\]:?', "Red Flags & Contraindications" if es_en_d else "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
     ]
 
@@ -858,13 +858,17 @@ def detectar_subtipo_consulta(texto: str) -> str:
     return "hereditaria_inespecifica"
 
 def evaluar_semaforo(sesgo: str, certeza: str) -> tuple[str, str, str]:
+    es_en_s = st.session_state.get("lang") == "en"
     s = (sesgo or "").lower()
     c = (certeza or "").lower()
-    if "alto" in s or "muy baja" in c:
-        return "🔴", "Alto riesgo de sesgo / Certeza muy baja", "#FEE2E2"
-    if "bajo" in s and ("alta" in c or "moderada" in c):
-        return "🟢", "Bajo riesgo de sesgo / Certeza moderada-alta", "#DCFCE7"
-    return "🟡", "Precaución / Evidencia intermedia (Algunas preocupaciones / Piloto)", "#FEF3C7"
+    if "alto" in s or "high" in s or "muy baja" in c or "very low" in c:
+        txt = "High risk of bias / Very low certainty" if es_en_s else "Alto riesgo de sesgo / Certeza muy baja"
+        return "🔴", txt, "#FEE2E2"
+    if ("bajo" in s or "low" in s) and ("alta" in c or "moderada" in c or "high" in c or "moderate" in c):
+        txt = "Low risk of bias / Moderate-high certainty" if es_en_s else "Bajo riesgo de sesgo / Certeza moderada-alta"
+        return "🟢", txt, "#DCFCE7"
+    txt = "Caution / Intermediate evidence (Some concerns / Pilot)" if es_en_s else "Precaución / Evidencia intermedia (Algunas preocupaciones / Piloto)"
+    return "🟡", txt, "#FEF3C7"
 
 @st.cache_data(show_spinner=False)
 def cargar_fenotipos_parkinson() -> dict:
@@ -1623,9 +1627,10 @@ if vista_activa == "🩺 Consulta Clínica":
             )
 
         directiva_idioma = (
-            "\n10. OUTPUT LANGUAGE (ENGLISH): Write all narrative text values in the JSON output "
+            "\n10. OUTPUT LANGUAGE (ENGLISH): Write ALL narrative text values in the JSON output "
             "(pathophysiological analysis, differential diagnosis, dilemma resolution, interventions, "
-            "scales, dietary guidance, and safety alerts) in precise clinical English, keeping all JSON "
+            "scales, dietary guidance, safety alerts, and EVERY 'hecho_clinico_factual' summary inside 'evidencia_rag') "
+            "in precise clinical English, translating any Spanish source text accurately while keeping all JSON "
             "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged."
             if st.session_state.get("lang") == "en" else ""
         )
@@ -2444,19 +2449,42 @@ if "reporte" in st.session_state:
                     with st.expander(f"{icono_fuente} · {id_limpio}", expanded=True):
                         st.markdown(f"**{titulo_mostrar}**")
                         if not es_tier_generico:
-                            st.caption(f"Localizador: {cita.fuente_documental}")
+                            lbl_loc = "Locator" if es_en else "Localizador"
+                            st.caption(f"{lbl_loc}: {cita.fuente_documental}")
                         elif meta_rs and meta_rs.get("anio_publicacion"):
-                            st.caption(f"Fuente indexada: {meta_rs.get('tipo_fuente', 'Síntesis').replace('_', ' ').capitalize()} ({meta_rs['anio_publicacion']})")
+                            lbl_f = "Indexed source" if es_en else "Fuente indexada"
+                            st.caption(f"{lbl_f}: {meta_rs.get('tipo_fuente', 'Synthesis' if es_en else 'Síntesis').replace('_', ' ').capitalize()} ({meta_rs['anio_publicacion']})")
 
                         if meta_rs and cita.tipo_fuente != "Guía Clínica / Manual":
                             emoji_sem, desc_sem, color_bg = evaluar_semaforo(
                                 meta_rs.get("riesgo_sesgo_calidad", ""),
                                 meta_rs.get("nivel_evidencia", "")
                             )
+                            sesgo_val = meta_rs.get("riesgo_sesgo_calidad", "N/A" if es_en else "N/D")
+                            cert_val = meta_rs.get("nivel_evidencia", "N/A" if es_en else "N/D")
+                            if es_en:
+                                for es_term, en_term in [
+                                    ("Algunas preocupaciones", "Some concerns"),
+                                    ("Bajo riesgo de sesgo", "Low risk of bias"),
+                                    ("Alto riesgo de sesgo", "High risk of bias"),
+                                    ("Moderada-Alta", "Moderate-High"),
+                                    ("Moderada", "Moderate"),
+                                    ("Muy baja", "Very low"),
+                                    ("Baja", "Low"),
+                                    ("Alta", "High"),
+                                    ("Guía", "Guideline"),
+                                    ("Metodología", "Methodology"),
+                                    ("estudios", "studies"),
+                                ]:
+                                    sesgo_val = sesgo_val.replace(es_term, en_term)
+                                    cert_val = cert_val.replace(es_term, en_term)
+
+                            lbl_bias = "Bias" if es_en else "Sesgo"
+                            lbl_cert = "Certainty" if es_en else "Certeza"
                             st.markdown(
                                 f"<div style='background-color:{color_bg}; padding:6px 10px; border-radius:6px; font-size:0.8rem; color:#0F172A; margin-bottom:8px;'>"
                                 f"<strong>{emoji_sem} {desc_sem}</strong><br>"
-                                f"<span>Sesgo: {meta_rs.get('riesgo_sesgo_calidad', 'N/D')} · Certeza: {meta_rs.get('nivel_evidencia', 'N/D')}</span>"
+                                f"<span>{lbl_bias}: {sesgo_val} · {lbl_cert}: {cert_val}</span>"
                                 f"</div>",
                                 unsafe_allow_html=True
                             )
@@ -2465,7 +2493,8 @@ if "reporte" in st.session_state:
 
                         doi = str(info_doc.get("doi", "") or (meta_rs.get("doi", "") if meta_rs else "")).strip()
                         if doi.startswith("10."):
-                            st.markdown(f"[🔗 Publicación oficial (DOI: {doi})](https://doi.org{doi})")
+                            lbl_pub = "Official publication" if es_en else "Publicación oficial"
+                            st.markdown(f"[🔗 {lbl_pub} (DOI: {doi})](https://doi.org{doi})")
 
                         nombre_pdf = info_doc.get("archivo_pdf", "") or mapa_rs_pdfs.get(id_limpio, "") or (meta_rs.get("archivo_origen", "") if meta_rs else "")
                         norm_objetivo = normalizar_nombre(nombre_pdf)
@@ -2477,7 +2506,6 @@ if "reporte" in st.session_state:
                                     info_pdf = (arch_real, ruta_real)
                                     break
 
-                        # Solo buscar por palabras clave si hay un nombre de archivo explícito y evitando cruzar patologías
                         if not info_pdf and norm_objetivo:
                             pool_busqueda = pdfs_patologia if pdfs_patologia else todos_los_pdfs
                             pistas = normalizar_nombre(nombre_pdf).split()
@@ -2493,16 +2521,17 @@ if "reporte" in st.session_state:
 
                         if info_pdf:
                             nombre_real, ruta_encontrada = info_pdf
+                            lbl_pdf = f"📄 Open PDF ({nombre_real})" if es_en else f"📄 Abrir PDF ({nombre_real})"
                             with open(ruta_encontrada, "rb") as pdf_file:
                                 st.download_button(
-                                    label=f"📄 Abrir PDF ({nombre_real})",
+                                    label=lbl_pdf,
                                     data=pdf_file.read(),
                                     file_name=nombre_real,
                                     mime="application/pdf",
                                     key=f"pdf_{id_limpio}_{idx}",
                                     use_container_width=True
                                 )
-                    
+
 st.caption(
     "⚖️ **Research prototype (no CE marking · Regulation EU 2017/745):** Informational decision-support tool under mandatory human oversight (Art. 14 EU AI Act)."
     if st.session_state.get("lang") == "en"
