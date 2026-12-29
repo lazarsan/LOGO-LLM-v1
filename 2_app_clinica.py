@@ -269,7 +269,7 @@ def apply_copilot_theme():
             font-size: 0.74rem; font-weight: 600; letter-spacing: 0.01em;
         }
         .pill-info { background: #F1F5F9; color: #475569; }
-        .pill-warn { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+        .pill-warn { background: #FAF1CD; color: #F7CA16; border: 1px solid #FDE68A; }
         .pill-danger { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
         .pill-success { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
         .cite-chip {
@@ -593,7 +593,7 @@ def renderizar_dilema_copilot(texto_dilema: str):
     es_en_d = st.session_state.get("lang") == "en"
     patrones = [
         (r'\[(?:Bloque|Block) 1[^\]]*\]:?', "Operational Recommendation" if es_en_d else "Recomendación Operativa", "pill-success", "#15803D"),
-        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#B45309"),
+        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#F7CA16"),
         (r'\[(?:Bloque|Block) 3[^\]]*\]:?', "Red Flags & Contraindications" if es_en_d else "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
     ]
 
