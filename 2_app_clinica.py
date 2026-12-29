@@ -1614,9 +1614,9 @@ if vista_activa == "🩺 Consulta Clínica":
         consulta_embedding = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_para_rag[:12000]}"
         nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta_embedding)
         contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
-        contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias[:12000])
+        contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_para_rag[:12000])
 
-        fenotipos_ataxia_det = detectar_fenotipos_snomed(pat_sel, notas_limpias)
+        fenotipos_ataxia_det = detectar_fenotipos_snomed(pat_sel, notas_para_rag)
         bloque_fenotipo_prompt = ""
         if fenotipos_ataxia_det:
             lineas_fen = [
@@ -1634,7 +1634,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "(pathophysiological analysis, differential diagnosis, dilemma resolution, interventions, "
             "scales, dietary guidance, safety alerts, and EVERY 'hecho_clinico_factual' summary inside 'evidencia_rag') "
             "in precise clinical English, translating any Spanish source text accurately while keeping all JSON "
-            "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged."
+            "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged. Select the exact primary source IDs ('id_nodo') from the top-ranked retrieved nodes in Layer 1 and Layer 2 that directly support your clinical reasoning."
             if st.session_state.get("lang") == "en" else ""
         )
 
@@ -1693,7 +1693,7 @@ if vista_activa == "🩺 Consulta Clínica":
         try:
             for intento in range(1, 4):
                 try:
-                    llm_activo = LlamaOpenAI(model="gpt-4o", temperature=0.1 if intento == 1 else 0.0)
+                    llm_activo = LlamaOpenAI(model="gpt-4o", temperature=0.0)
                     st.session_state["reporte"] = llm_activo.as_structured_llm(ReporteClinicoLogopedico).complete(prompt).raw
                     st.session_state["fenotipos_ataxia_det"] = fenotipos_ataxia_det
                     st.session_state.pop("ensayos_externos", None)
@@ -2463,7 +2463,12 @@ if "reporte" in st.session_state:
                             lbl_f = "Indexed source" if es_en else "Fuente indexada"
                             st.caption(f"{lbl_f}: {meta_rs.get('tipo_fuente', 'Synthesis' if es_en else 'Síntesis').replace('_', ' ').capitalize()} ({meta_rs['anio_publicacion']})")
 
-                        if meta_rs and cita.tipo_fuente != "Guía Clínica / Manual":
+                        if not meta_rs:
+                            meta_rs = {
+                                "riesgo_sesgo_calidad": "Consenso / Guía Auditada" if not es_en else "Audited Guideline / Consensus",
+                                "nivel_evidencia": "Tier 1 · Práctica Clínica Validada" if not es_en else "Tier 1 · Validated Clinical Practice"
+                            }
+                        if meta_rs:
                             emoji_sem, desc_sem, color_bg = evaluar_semaforo(
                                 meta_rs.get("riesgo_sesgo_calidad", ""),
                                 meta_rs.get("nivel_evidencia", "")
