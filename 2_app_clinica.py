@@ -757,7 +757,7 @@ class ReporteClinicoLogopedico(BaseModel):
     diagnostico: DiagnosticoEstructurado
     evaluacion: EvaluacionClinica
     intervencion: IntervencionLogopedica
-    evidencia_rag: List[CitaRAG] = Field(min_length=1)
+    evidencia_rag: List[CitaRAG] = Field(min_length=2, max_length=5, description='Entre 3 y 5 fuentes principales realmente citadas en el informe central.')
 
     @model_validator(mode="after")
     def cortafuegos_clinico(self) -> "ReporteClinicoLogopedico":
@@ -1608,7 +1608,10 @@ if vista_activa == "🩺 Consulta Clínica":
     if analizar and notas:
         notas_limpias = anonimizar_texto_clinico(notas)
         consulta_completa = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias}"
-        consulta_embedding = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_limpias[:12000]}"
+        notas_para_rag = anonimizar_texto_clinico(
+            " ".join([str(v) for k, v in caso_activo.items() if not k.endswith("_en") and isinstance(v, str)])
+        ) if caso_activo else notas_limpias
+        consulta_embedding = f"Patología: {pat_sel}. Trastorno: {trast_sel}. Instrumental previo: {'Sí' if instrumental else 'No'}. Hallazgos: {notas_para_rag[:12000]}"
         nodos = indice.as_retriever(similarity_top_k=8).retrieve(consulta_embedding)
         contexto = "\n\n".join([f"[{n.metadata['claim_id']} | {n.metadata['doc_id']} | {n.metadata['localizador']}] {n.text}" for n in nodos])
         contexto_rs = recuperar_evidencia_rs(pat_sel, trast_sel, notas_limpias[:12000])
