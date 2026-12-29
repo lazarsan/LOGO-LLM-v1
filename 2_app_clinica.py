@@ -1493,22 +1493,40 @@ if vista_activa == "🩺 Consulta Clínica":
             )
             caso_activo = casos_dict[seleccion]
 
-            if caso_activo:
-                pat_caso = str(caso_activo.get("patologia_base") or caso_activo.get("patologia") or "")
-                idx_pat = next((i for i, p in enumerate(opciones_pat) if p.lower() in pat_caso.lower()), 0)
-                if es_en_c and any(k.endswith("_en") for k in caso_activo.keys()):
-                    lineas_caso = [
-                        f"{k[:-3].upper().replace('_', ' ')}: {v}"
-                        for k, v in caso_activo.items()
-                        if k.endswith("_en") and isinstance(v, str) and v.strip()
-                    ]
+        if caso_activo:
+            # 1. Detectar patología en ambos idiomas
+            pat_caso = str(
+                caso_activo.get("patologia_base_en") or caso_activo.get("patologia_en")
+                or caso_activo.get("patologia_base") or caso_activo.get("patologia") or ""
+            )
+            idx_pat = next((i for i, p in enumerate(opciones_pat) if p.lower() in pat_caso.lower()), 0)
+
+            # 2. Extraer campos clínicos según idioma activo con respaldo automático
+            titulo_c = (caso_activo.get("titulo_en") if es_en else caso_activo.get("titulo")) or caso_activo.get("titulo") or ""
+            
+            historia_en = (
+                caso_activo.get("historia_clinica_en")
+                or caso_activo.get("historia_en")
+                or caso_activo.get("clinical_history")
+                or caso_activo.get("descripcion_en")
+            )
+            dilema_en = (
+                caso_activo.get("dilema_clinico_en")
+                or caso_activo.get("dilema_en")
+                or caso_activo.get("clinical_dilemma")
+            )
+
+            historia_es = caso_activo.get("historia_clinica") or caso_activo.get("historia") or caso_activo.get("descripcion") or ""
+            dilema_es = caso_activo.get("dilema_clinico") or caso_activo.get("dilema") or ""
+
+            if es_en:
+                if historia_en:
+                    texto_auto = f"TITLE: {titulo_c}\n\nCLINICAL HISTORY:\n{historia_en}\n\nCLINICAL DILEMMA:\n{dilema_en or ''}"
                 else:
-                    lineas_caso = [
-                        f"{k.upper().replace('_', ' ')}: {v}"
-                        for k, v in caso_activo.items()
-                        if k not in ["id_caso", "id", "numero", "rubrica", "criterio_experto"] and not k.endswith("_en") and isinstance(v, str)
-                    ]
-                texto_auto = "\n".join(lineas_caso)
+                    # Respaldo si el caso (ej. CASO-001..025) aún no tiene traducción del cuerpo en el JSON
+                    texto_auto = f"TITLE: {titulo_c}\n\nCLINICAL HISTORY (Source ES):\n{historia_es}\n\nCLINICAL DILEMMA:\n{dilema_es}"
+            else:
+                texto_auto = f"TÍTULO: {titulo_c}\n\nHISTORIA CLÍNICA:\n{historia_es}\n\nDILEMA CLÍNICO:\n{dilema_es}"
 
         elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
             archivo_informe = st.file_uploader(
