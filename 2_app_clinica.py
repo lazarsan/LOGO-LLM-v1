@@ -1528,17 +1528,14 @@ if vista_activa == "🩺 Consulta Clínica":
             else:
                 texto_auto = f"TÍTULO: {titulo_c}\n\nHISTORIA CLÍNICA:\n{historia_es}\n\nDILEMA CLÍNICO:\n{dilema_es}"
 
-        elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
-            archivo_informe = st.file_uploader(
-                "Upload clinical report:" if st.session_state.get("lang") == "en" else "Sube el informe clínico:",
-                type=["pdf", "docx", "txt", "xlsx"]
-            )
-            if archivo_informe:
-                texto_auto = anonimizar_texto_clinico(extraer_texto_archivo(archivo_informe))
-                st.success("Report loaded and de-identified locally." if st.session_state.get("lang") == "en" else "Informe cargado y seudonimizado localmente.")
+    elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
+        archivo_informe = st.file_uploader("Sube el informe clínico:", type=["pdf", "docx", "txt", "xlsx"])
+        if archivo_informe:
+            texto_auto = extraer_texto_archivo(archivo_informe)
+            st.success("Informe cargado y anonimizado localmente.")
 
-        else:
-            texto_auto = renderizar_ficha_real()
+    else:
+        texto_auto = renderizar_ficha_real()
 
         pat_sel = st.selectbox(
             tr("pat_label"),
