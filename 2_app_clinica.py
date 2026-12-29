@@ -1500,28 +1500,27 @@ if vista_activa == "🩺 Consulta Clínica":
                 )
                 idx_pat = next((i for i, p in enumerate(opciones_pat) if p.lower() in pat_caso.lower()), 0)
 
-                titulo_c = (caso_activo.get("titulo_en") if es_en_c else caso_activo.get("titulo")) or caso_activo.get("titulo") or ""
-                historia_en = (
-                    caso_activo.get("historia_clinica_en")
-                    or caso_activo.get("historia_en")
-                    or caso_activo.get("clinical_history")
-                    or caso_activo.get("descripcion_en")
-                )
-                dilema_en = (
-                    caso_activo.get("dilema_clinico_en")
-                    or caso_activo.get("dilema_en")
-                    or caso_activo.get("clinical_dilemma")
-                )
-                historia_es = caso_activo.get("historia_clinica") or caso_activo.get("historia") or caso_activo.get("descripcion") or ""
-                dilema_es = caso_activo.get("dilema_clinico") or caso_activo.get("dilema") or ""
+                ignorar = {
+                    "id_caso", "id", "numero", "rubrica", "criterio_experto",
+                    "respuesta_esperada", "fallo_critico", "uso", "fuentes",
+                    "codigo_origen", "grupo", "nivel_riesgo", "tipo_desafio", "tipo_desafio_en"
+                }
+
+                lineas_es, lineas_en = [], []
+                for k, v in caso_activo.items():
+                    if k in ignorar or not isinstance(v, str) or not v.strip():
+                        continue
+                    if k.endswith("_en"):
+                        etq = k[:-3].upper().replace("_", " ")
+                        lineas_en.append(f"{etq}: {v}")
+                    else:
+                        etq = k.upper().replace("_", " ")
+                        lineas_es.append(f"{etq}: {v}")
 
                 if es_en_c:
-                    if historia_en:
-                        texto_auto = f"TITLE: {titulo_c}\n\nCLINICAL HISTORY:\n{historia_en}\n\nCLINICAL DILEMMA:\n{dilema_en or ''}"
-                    else:
-                        texto_auto = f"TITLE: {titulo_c}\n\nCLINICAL HISTORY (Source ES):\n{historia_es}\n\nCLINICAL DILEMMA:\n{dilema_es}"
+                    texto_auto = "\n\n".join(lineas_en) if len(lineas_en) >= 2 else "\n\n".join(lineas_es)
                 else:
-                    texto_auto = f"TÍTULO: {titulo_c}\n\nHISTORIA CLÍNICA:\n{historia_es}\n\nDILEMA CLÍNICO:\n{dilema_es}"
+                    texto_auto = "\n\n".join(lineas_es)
 
         elif modo_ingreso == "Subir Informe (PDF/DOCX/TXT/XLSX)":
             archivo_informe = st.file_uploader(
