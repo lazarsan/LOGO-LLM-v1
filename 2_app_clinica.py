@@ -1511,7 +1511,23 @@ if vista_activa == "🩺 Consulta Clínica":
                     if k in ignorar or not isinstance(v, str) or not v.strip():
                         continue
                     if k.endswith("_en"):
-                        etq = k[:-3].upper().replace("_", " ")
+                        mapa_etq = {
+                            "cohorte": "COHORT",
+                            "titulo": "TITLE",
+                            "diagnostico_medico": "MEDICAL DIAGNOSIS",
+                            "perfil_logopedico": "SLP CLINICAL PROFILE",
+                            "historia_clinica": "CLINICAL HISTORY",
+                            "historia": "CLINICAL HISTORY",
+                            "dilema_clinico": "CLINICAL DILEMMA",
+                            "dilema": "CLINICAL DILEMMA",
+                            "patologia_base": "UNDERLYING CONDITION",
+                            "patologia": "UNDERLYING CONDITION",
+                            "dominio_logopedico": "SLP DOMAIN",
+                            "trastorno": "DISORDER",
+                            "pregunta_clinica": "CLINICAL QUESTION"
+                        }
+                        clave_base = k[:-3].lower()
+                        etq = mapa_etq.get(clave_base, clave_base.upper().replace("_", " "))
                         lineas_en.append(f"{etq}: {v}")
                     else:
                         etq = k.upper().replace("_", " ")
