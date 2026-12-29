@@ -859,15 +859,38 @@ def detectar_subtipo_consulta(texto: str) -> str:
 
 def evaluar_semaforo(sesgo: str, certeza: str) -> tuple[str, str, str]:
     es_en_s = st.session_state.get("lang") == "en"
-    s = (sesgo or "").lower()
-    c = (certeza or "").lower()
-    if "alto" in s or "high" in s or "muy baja" in c or "very low" in c:
-        txt = "High risk of bias / Very low certainty" if es_en_s else "Alto riesgo de sesgo / Certeza muy baja"
+    texto = f"{sesgo or ''} {certeza or ''}".lower()
+
+    # CAPA 3 (Rojo): Experiencia clínica, case reports, práctica extrapolable o alto riesgo/muy baja certeza
+    if any(k in texto for k in [
+        "tier 3", "tier_3", "extrapola", "case report", "experiencia", "consenso experto",
+        "alto riesgo", "high risk", "muy baja", "very low", "insuficiente", "critico", "crítico"
+    ]):
+        txt = (
+            "Layer 3 · Clinical Experience / Case Reports / Extrapolated Practice (High Caution)"
+            if es_en_s else
+            "Capa 3 · Experiencia Clínica / Case Reports / Práctica Extrapolable (Alta Precaución)"
+        )
         return "🔴", txt, "#FEE2E2"
-    if ("bajo" in s or "low" in s) and ("alta" in c or "moderada" in c or "high" in c or "moderate" in c):
-        txt = "Low risk of bias / Moderate-high certainty" if es_en_s else "Bajo riesgo de sesgo / Certeza moderada-alta"
+
+    # CAPA 1 (Verde): Guías clínicas oficiales, manuales auditados, GRADE alto/moderado o bajo riesgo de sesgo
+    if any(k in texto for k in [
+        "tier 1", "tier_1", "guía auditada", "audited guideline", "manual",
+        "bajo riesgo", "low risk", "grade alto", "grade moderad", "high certainty", "moderate certainty"
+    ]):
+        txt = (
+            "Layer 1 · Audited Clinical Guideline / Official Manual (High Reliability)"
+            if es_en_s else
+            "Capa 1 · Guía Clínica Oficial / Manual Auditado (Alta Fiabilidad)"
+        )
         return "🟢", txt, "#DCFCE7"
-    txt = "Caution / Intermediate evidence (Some concerns / Pilot)" if es_en_s else "Precaución / Evidencia intermedia (Algunas preocupaciones / Piloto)"
+
+    # CAPA 2 (Ámbar): Revisiones sistemáticas, ECA, ensayos clínicos y literatura no GRADE
+    txt = (
+        "Layer 2 · Systematic Review / RCT / Clinical Literature (Methodological Caution)"
+        if es_en_s else
+        "Capa 2 · Revisión Sistemática / ECA / Literatura Científica (Precaución Metodológica)"
+    )
     return "🟡", txt, "#FEF3C7"
 
 @st.cache_data(show_spinner=False)
@@ -2422,7 +2445,7 @@ if "reporte" in st.session_state:
                                 break
 
                     if cita.tipo_fuente == "Guía Clínica / Manual":
-                        icono_fuente = tr("cita_guia")
+                        icono_fuente = f"🟢 {tr('cita_guia')}"
                     else:
                         emoji_sem = evaluar_semaforo(meta_rs.get("riesgo_sesgo_calidad", ""), meta_rs.get("nivel_evidencia", ""))[0] if meta_rs else "🟡"
                         icono_fuente = f"{emoji_sem} {tr('cita_estudio')}"
@@ -2465,7 +2488,7 @@ if "reporte" in st.session_state:
 
                         if not meta_rs:
                             meta_rs = {
-                                "riesgo_sesgo_calidad": "Consenso / Guía Auditada" if not es_en else "Audited Guideline / Consensus",
+                                "riesgo_sesgo_calidad": "Guía Clínica Oficial Auditada" if not es_en else "Audited Official Clinical Guideline",
                                 "nivel_evidencia": "Tier 1 · Práctica Clínica Validada" if not es_en else "Tier 1 · Validated Clinical Practice"
                             }
                         if meta_rs:
