@@ -269,7 +269,7 @@ def apply_copilot_theme():
             font-size: 0.74rem; font-weight: 600; letter-spacing: 0.01em;
         }
         .pill-info { background: #F1F5F9; color: #475569; }
-        .pill-warn { background: #FAF1CD; color: #F7CA16; border: 1px solid #FDE68A; }
+        .pill-warn { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
         .pill-danger { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
         .pill-success { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
         .cite-chip {
@@ -593,7 +593,7 @@ def renderizar_dilema_copilot(texto_dilema: str):
     es_en_d = st.session_state.get("lang") == "en"
     patrones = [
         (r'\[(?:Bloque|Block) 1[^\]]*\]:?', "Operational Recommendation" if es_en_d else "Recomendación Operativa", "pill-success", "#15803D"),
-        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#F7CA16"),
+        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#B45309"),
         (r'\[(?:Bloque|Block) 3[^\]]*\]:?', "Red Flags & Contraindications" if es_en_d else "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
     ]
 
@@ -1848,8 +1848,9 @@ if "reporte" in st.session_state:
                 notas_norm = normalizar_nombre(notas)
                 frases_notas = re.split(r'[.;\n]+', notas_norm)
                 patrones_pendiente = [
-                    "sin ", "no consta", "no realizad", "no se ha", "no se realiz",
-                    "pendiente", "ausencia", "falta ", "valorar ", "indicar ", "solicitar ", "?"
+                    "sin ", "no ", "ni ", "ningun", "ausencia", "falta ", "pendiente",
+                    "valorar ", "indicar ", "solicitar ", "?",
+                    "without ", "not ", "lack of ", "absence of ", "pending", "rule out"
                 ]
 
                 for esc in reporte.evaluacion.escalas_sugeridas:
@@ -1857,12 +1858,15 @@ if "reporte" in st.session_state:
                     sigla_prueba = normalizar_nombre(parte_base).strip()
 
                     ya_realizada = False
-                    if len(sigla_prueba) >= 3 and "seguimiento" not in normalizar_nombre(esc):
-                        patron_sigla = r'\b' + re.escape(sigla_prueba) + r'\b'
-                        for frase in frases_notas:
-                            if re.search(patron_sigla, frase) and not any(p in frase for p in patrones_pendiente):
-                                ya_realizada = True
-                                break
+                    if len(sigla_prueba) >= 3 and "seguimiento" not in normalizar_nombre(esc) and "follow-up" not in normalizar_nombre(esc):
+                        if any(k in sigla_prueba for k in ["fees", "vfss", "videofluoroscop", "fibroendoscop"]) and not instrumental:
+                            ya_realizada = False
+                        else:
+                            patron_sigla = r'\b' + re.escape(sigla_prueba) + r'\b'
+                            for frase in frases_notas:
+                                if re.search(patron_sigla, frase) and not any(p in frase for p in patrones_pendiente):
+                                    ya_realizada = True
+                                    break
 
                     c_chk, c_lbl = st.columns([0.07, 0.93])
                     with c_chk:
@@ -1873,8 +1877,9 @@ if "reporte" in st.session_state:
                             label_visibility="collapsed"
                         )
                     with c_lbl:
+                        txt_badge = "Already in report" if es_en else "Ya consta en informe"
                         badge_historial = (
-                            ' <span class="pill pill-warn" style="margin-left:6px;">Ya consta en informe</span>'
+                            f' <span class="pill pill-warn" style="margin-left:6px;">{txt_badge}</span>'
                             if ya_realizada else ""
                         )
                         st.markdown(
