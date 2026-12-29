@@ -1503,7 +1503,9 @@ if vista_activa == "🩺 Consulta Clínica":
                 ignorar = {
                     "id_caso", "id", "numero", "rubrica", "criterio_experto",
                     "respuesta_esperada", "fallo_critico", "uso", "fuentes",
-                    "codigo_origen", "grupo", "nivel_riesgo", "tipo_desafio", "tipo_desafio_en"
+                    "codigo_origen", "grupo", "nivel_riesgo", "tipo_desafio", "tipo_desafio_en",
+                    "nota_pertinencia", "nota_pertinencia_en", "estado_validacion", "estado_validacion_en",
+                    "dataset_split", "dataset_split_en", "proveniencia", "proveniencia_en"
                 }
 
                 lineas_es, lineas_en = [], []
@@ -1516,6 +1518,8 @@ if vista_activa == "🩺 Consulta Clínica":
                             "titulo": "TITLE",
                             "diagnostico_medico": "MEDICAL DIAGNOSIS",
                             "perfil_logopedico": "SLP CLINICAL PROFILE",
+                            "estado_cognitivo_conductual": "COGNITIVE-BEHAVIORAL STATUS",
+                            "prompt_desafio": "CLINICAL CHALLENGE / QUERY",
                             "historia_clinica": "CLINICAL HISTORY",
                             "historia": "CLINICAL HISTORY",
                             "dilema_clinico": "CLINICAL DILEMMA",
@@ -1524,7 +1528,17 @@ if vista_activa == "🩺 Consulta Clínica":
                             "patologia": "UNDERLYING CONDITION",
                             "dominio_logopedico": "SLP DOMAIN",
                             "trastorno": "DISORDER",
-                            "pregunta_clinica": "CLINICAL QUESTION"
+                            "pregunta_clinica": "CLINICAL QUESTION",
+                            "antecedentes": "MEDICAL HISTORY",
+                            "exploracion": "CLINICAL EXAMINATION",
+                            "hallazgos": "CLINICAL FINDINGS",
+                            "deglucion": "SWALLOWING",
+                            "respiracion": "RESPIRATION",
+                            "fonacion": "PHONATION",
+                            "articulacion": "ARTICULATION",
+                            "prosodia": "PROSODY",
+                            "lenguaje": "LANGUAGE",
+                            "cognicion": "COGNITION"
                         }
                         clave_base = k[:-3].lower()
                         etq = mapa_etq.get(clave_base, clave_base.upper().replace("_", " "))
