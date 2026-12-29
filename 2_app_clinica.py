@@ -1492,7 +1492,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 on_change=limpiar_estado_anterior
             )
             caso_activo = casos_dict[seleccion]
-
+        es_en = (st.session_state.get("idioma") == "English") or (locals().get("idioma") == "English") or (locals().get("lang") in ["en", "EN", "English"])
         if caso_activo:
             # 1. Detectar patología en ambos idiomas
             pat_caso = str(
