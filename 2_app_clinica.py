@@ -1533,6 +1533,7 @@ if vista_activa == "🩺 Consulta Clínica":
                             "exploracion": "CLINICAL EXAMINATION",
                             "hallazgos": "CLINICAL FINDINGS",
                             "deglucion": "SWALLOWING",
+                            "seguridad_deglutoria": "SWALLOWING SAFETY",
                             "respiracion": "RESPIRATION",
                             "fonacion": "PHONATION",
                             "articulacion": "ARTICULATION",
