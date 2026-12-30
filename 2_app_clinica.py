@@ -1441,7 +1441,8 @@ with c_nav2:
     else:
         st.caption("✅ RAG Up to Date" if st.session_state.get("lang") == "en" else "✅ RAG Actualizado")
 with c_nav3:
-    mostrar_inspector = st.toggle("Inspector CitaRAG", value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
+    lbl_toggle = "CitaRAG Inspector" if st.session_state.get("lang") == "en" else "Inspector CitaRAG"
+mostrar_inspector = st.toggle(lbl_toggle, value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
 
 # ==============================================================================
 # VISTA 1: CONSULTA CLÍNICA (ESTACIÓN DE TRABAJO DEL LOGOPEDA)
