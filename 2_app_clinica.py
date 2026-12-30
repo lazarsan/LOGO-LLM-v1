@@ -1443,6 +1443,25 @@ with c_nav2:
 with c_nav3:
     mostrar_inspector = st.toggle("CitaRAG Inspector" if st.session_state.get("lang") == "en" else "Inspector CitaRAG", value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
 
+
+@st.cache_data(show_spinner=False)
+def indexar_pdfs_referencias():
+    carpeta = "referencias" if os.path.exists("referencias") else r"F:\VIU\IA SLP\Proyecto LOGO-LLM\Referencias"
+    disp, todos = {}, []
+    if os.path.exists(carpeta):
+        for rz, _, archs in os.walk(carpeta):
+            for a in archs:
+                if a.lower().endswith(".pdf"):
+                    rc = os.path.join(rz, a)
+                    an = normalizar_nombre(a)
+                    disp[an] = (a, rc)
+                    todos.append((an, a, rc, normalizar_nombre(rz)))
+    return disp, todos
+
+@st.cache_data(show_spinner=False)
+def leer_bytes_pdf(ruta):
+    with open(ruta, "rb") as f: return f.read()
+
 # ==============================================================================
 # VISTA 1: CONSULTA CLÍNICA (ESTACIÓN DE TRABAJO DEL LOGOPEDA)
 # ==============================================================================
@@ -2484,23 +2503,9 @@ if "reporte" in st.session_state:
                     "Ataxia Hereditaria": ["ataxia", "friedreich", "sca"]
                 }.get(pat_sel, [])
 
-                carpeta_referencias = "referencias" if os.path.exists("referencias") else r"F:\VIU\IA SLP\Proyecto LOGO-LLM\Referencias"
-                pdfs_disponibles = {}
-                pdfs_patologia = []
-                todos_los_pdfs = []
-
-                if os.path.exists(carpeta_referencias):
-                    for raiz, _, archivos in os.walk(carpeta_referencias):
-                        raiz_norm = normalizar_nombre(raiz)
-                        es_carpeta_pat = any(al in raiz_norm for al in aliases_pat)
-                        for arch in archivos:
-                            if arch.lower().endswith(".pdf"):
-                                ruta_completa = os.path.join(raiz, arch)
-                                arch_norm = normalizar_nombre(arch)
-                                pdfs_disponibles[arch_norm] = (arch, ruta_completa)
-                                todos_los_pdfs.append((arch_norm, arch, ruta_completa))
-                                if es_carpeta_pat:
-                                    pdfs_patologia.append((arch_norm, arch, ruta_completa))
+                pdfs_disponibles, todos_raw = indexar_pdfs_referencias()
+                todos_los_pdfs = [(a_n, a_r, r_c) for a_n, a_r, r_c, _ in todos_raw]
+                pdfs_patologia = [(a_n, a_r, r_c) for a_n, a_r, r_c, rz_n in todos_raw if any(al in rz_n for al in aliases_pat)]
 
                 for idx, cita in enumerate(reporte.evidencia_rag):
                     id_limpio = cita.id_nodo.upper().replace("RS_ID:", "").strip()
@@ -2676,10 +2681,9 @@ if "reporte" in st.session_state:
                         if info_pdf:
                             nombre_real, ruta_encontrada = info_pdf
                             lbl_pdf = f"📄 Open PDF ({nombre_real})" if es_en else f"📄 Abrir PDF ({nombre_real})"
-                            with open(ruta_encontrada, "rb") as pdf_file:
-                                st.download_button(
-                                    label=lbl_pdf,
-                                    data=pdf_file.read(),
+                            st.download_button(
+                                label=lbl_pdf,
+                                data=leer_bytes_pdf(ruta_encontrada),
                                     file_name=nombre_real,
                                     mime="application/pdf",
                                     key=f"pdf_{id_limpio}_{idx}",
