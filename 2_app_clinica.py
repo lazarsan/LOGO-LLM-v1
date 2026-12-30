@@ -1507,7 +1507,6 @@ if "reporte" in st.session_state:
                 </div>""",
                 unsafe_allow_html=True
             )
-
             if reporte.evaluacion.signos_alerta_seguridad:
                 items_alerta = "".join([f"<li style='margin-bottom:4px;'>{formatear_texto_copilot(a)}</li>" for a in reporte.evaluacion.signos_alerta_seguridad])
                 tit_al = "⚠️ Clinical Safety Alerts" if es_en else "⚠️ Alertas de Seguridad Clínica"
