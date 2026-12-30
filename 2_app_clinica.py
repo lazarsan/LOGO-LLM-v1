@@ -1104,6 +1104,108 @@ def tr(clave: str) -> str:
     idioma_act = st.session_state.get("lang", "es")
     return TEXTOS_UI.get(idioma_act, TEXTOS_UI["es"]).get(clave, TEXTOS_UI["es"].get(clave, clave))
 
+
+def limpiar_estado_anterior():
+    for clave in ["reporte", "ensayos_externos", "enlaces_externos"]:
+        st.session_state.pop(clave, None)
+
+import unicodedata
+def normalizar_nombre(texto: str) -> str:
+    if not texto:
+        return ""
+    s = unicodedata.normalize("NFD", str(texto).lower())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn")
+
+
+import io
+import docx
+from pypdf import PdfReader
+
+def anonimizar_texto_clinico(texto: str) -> str:
+    if not texto:
+        return ""
+    t = re.sub(r'\b\d{7,8}[A-Za-z]\b', '[ID_ANON]', texto)
+    t = re.sub(r'\b(?:NHC|MRN|HISTORIA|ID)[:\s]*\d+\b', '[NHC_ANON]', t, flags=re.IGNORECASE)
+    t = re.sub(r'\b(?:Paciente|Nombre|Patient)[:\s]+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+){0,3}', 'Paciente: [ANONIMIZADO]', t)
+    return t
+
+def extraer_texto_archivo(archivo) -> str:
+    nombre = archivo.name.lower()
+    raw = ""
+    try:
+        if nombre.endswith(".txt"):
+            raw = archivo.read().decode("utf-8", errors="ignore")
+        elif nombre.endswith(".pdf"):
+            lector = PdfReader(io.BytesIO(archivo.read()))
+            raw = "\n".join([p.extract_text() or "" for p in lector.pages])
+        elif nombre.endswith(".docx"):
+            doc = docx.Document(io.BytesIO(archivo.read()))
+            raw = "\n".join([p.text for p in doc.paragraphs])
+        elif nombre.endswith(".xlsx"):
+            df_x = pd.read_excel(archivo)
+            raw = df_x.to_string(index=False)
+    except Exception as e:
+        raw = f"Error al leer archivo: {e}"
+    return anonimizar_texto_clinico(raw)
+
+def enriquecer_acronimos(texto: str) -> str:
+    if not texto:
+        return ""
+    glosario = {
+        "FEES": "Fiberoptic Endoscopic Evaluation of Swallowing",
+        "VFSS": "Videofluoroscopic Swallowing Study",
+        "IDDSI": "International Dysphagia Diet Standardisation Initiative",
+        "MECV-V": "Método de Exploración Clínica Volumen-Viscosidad",
+        "EAT-10": "Eating Assessment Tool-10",
+        "FDA-2": "Frenchay Dysarthria Assessment-2",
+        "SARA": "Scale for the Assessment and Rating of Ataxia",
+        "LSVT": "Lee Silverman Voice Treatment",
+        "EMST": "Expiratory Muscle Strength Training",
+        "NMES": "Neuromuscular Electrical Stimulation",
+        "tDCS": "Transcranial Direct Current Stimulation",
+        "SNOMED CT": "Systematized Nomenclature of Medicine Clinical Terms"
+    }
+    res = str(texto)
+    for sigla, desc in glosario.items():
+        res = re.sub(rf'\b({re.escape(sigla)})\b', rf'<abbr title="{desc}" style="text-decoration:underline dotted; cursor:help;">\1</abbr>', res, count=1)
+    return res
+
+def formatear_texto_copilot(texto: str) -> str:
+    if not texto:
+        return ""
+    t = enriquecer_acronimos(str(texto))
+    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    t = re.sub(r'\[([^\]]+)\]', r'<span style="background:#EEF2FF; color:#3730A3; padding:1px 5px; border-radius:4px; font-size:0.82rem; font-weight:600;">[\1]</span>', t)
+    return t
+
+def renderizar_ficha_real() -> str:
+    es_en_r = st.session_state.get("lang") == "en"
+    edad = st.number_input("Age / Edad:" if es_en_r else "Edad (años):", min_value=1, max_value=110, value=65)
+    evol = st.text_input("Evolution time / Tiempo de evolución:" if es_en_r else "Tiempo de evolución:", placeholder="Ej. 3 meses post-ictus")
+    hallazgos = st.text_area("Clinical findings / Hallazgos clínicos:" if es_en_r else "Hallazgos clínicos y deglutorios:", height=110)
+    dilema = st.text_input("Main clinical query / Duda clínica:" if es_en_r else "Consulta o dilema clínico principal:")
+    if es_en_r:
+        return f"AGE: {edad} years | EVOLUTION: {evol}\nCLINICAL FINDINGS: {hallazgos}\nCLINICAL QUERY: {dilema}"
+    return f"EDAD: {edad} años | EVOLUCIÓN: {evol}\nHALLAZGOS CLÍNICOS: {hallazgos}\nCONSULTA CLÍNICA: {dilema}"
+
+def renderizar_ficha_resumen_caso(caso: dict):
+    es_en_c = st.session_state.get("lang") == "en"
+    cid = caso.get("id_caso", "CASO")
+    tit = (caso.get("titulo_en") if es_en_c else caso.get("titulo")) or caso.get("titulo", "")
+    hist = (caso.get("historia_clinica_en") or caso.get("historia_en") or caso.get("diagnostico_medico_en") or caso.get("historia_clinica") or caso.get("diagnostico_medico") or "")
+    dil = (caso.get("dilema_clinico_en") or caso.get("dilema_en") or caso.get("prompt_desafio_en") or caso.get("dilema_clinico") or caso.get("prompt_desafio") or "")
+    lbl_h = "Summary" if es_en_c else "Resumen"
+    lbl_q = "Query" if es_en_c else "Consulta"
+    st.markdown(
+        f"""<div style="background:#F8FAFC; border:1px solid #CBD5E1; border-left:4px solid #4C1D95; padding:0.75rem 0.9rem; border-radius:6px; margin:0.5rem 0 0.8rem 0; font-size:0.86rem; color:#1E293B;">
+        <div style="font-weight:700; color:#1E1B4B; margin-bottom:4px;">📋 {cid} · {tit}</div>
+        <div style="margin-bottom:4px;"><strong>{lbl_h}:</strong> {hist[:260]}{'...' if len(hist)>260 else ''}</div>
+        <div><strong>{lbl_q}:</strong> {dil}</div>
+        </div>""",
+        unsafe_allow_html=True
+    )
+
+
 # ==============================================================================
 # VISTA 1: CONSULTA CLÍNICA (ESTACIÓN DE TRABAJO DEL LOGOPEDA)
 # ==============================================================================
