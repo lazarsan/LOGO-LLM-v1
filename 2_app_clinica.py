@@ -1526,6 +1526,18 @@ if vista_activa == "🩺 Consulta Clínica":
                     or caso_activo.get("patologia_base") or caso_activo.get("patologia") or ""
                 )
                 idx_pat = next((i for i, p in enumerate(opciones_pat) if p.lower() in pat_caso.lower()), 0)
+                dom_caso = normalizar_nombre(str(
+                    caso_activo.get("dominio_logopedico") or caso_activo.get("trastorno")
+                    or caso_activo.get("dominio_logopedico_en") or ""
+                ))
+                if any(k in dom_caso for k in ["disfagia", "deglu", "dysphagia", "swallow"]):
+                    st.session_state["idx_trast_auto"] = 0
+                elif any(k in dom_caso for k in ["disartria", "dysarthria", "habla", "speech"]):
+                    st.session_state["idx_trast_auto"] = 1
+                elif any(k in dom_caso for k in ["afasia", "aphasia", "lenguaje", "cognitiv"]):
+                    st.session_state["idx_trast_auto"] = 2
+                elif any(k in dom_caso for k in ["dispraxia", "apraxia"]):
+                    st.session_state["idx_trast_auto"] = 3
 
                 ignorar = {
                     "id_caso", "id", "numero", "rubrica", "criterio_experto",
@@ -1605,6 +1617,7 @@ if vista_activa == "🩺 Consulta Clínica":
         trast_sel = st.selectbox(
             tr("dom_label"),
             [t.value for t in TipoTrastorno],
+            index=st.session_state.get("idx_trast_auto", 0),
             format_func=lambda x: {
                 "Disfagia Neurogénica": "Neurogenic Dysphagia",
                 "Disartria": "Dysarthria",
@@ -1698,6 +1711,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "8. NO REDUNDANCIA EN PRUEBAS YA REALIZADAS (REVISIÓN DE HISTORIAL):\n"
             "   - Antes de incluir cualquier escala o prueba en 'escalas_sugeridas', verifica si ya consta como realizada en los hallazgos clínicos del paciente (ej. SARA, MECV-V, EAT-10, WAB-R, FEES, VFSS).\n"
             "   - Si una prueba YA fue realizada, NO la pidas como valoración inicial pendiente. En su lugar, incluye únicamente las pruebas pendientes o, si propones seguimiento evolutivo de una escala previa, indícalo explícitamente como 'Seguimiento evolutivo: [Nombre prueba] (ya consta basal previa)'.\n"
+            "   - EVALUACIÓN DEGLUTORIA OBLIGATORIA: Si el caso menciona síntomas deglutorios, tos/atragantamiento, sialorrea, riesgo de aspiración, disfagia o indica explícitamente ausencia de estudio instrumental (sin FEES/VFSS), incluye OBLIGATORIAMENTE en 'escalas_sugeridas' tanto 'FEES / VFSS (Evaluación instrumental de la deglución)' como 'MECV-V / EAT-10 (Cribado clínico de disfagia)', incluso si el motivo principal también incluye disartria.\n"
             "   - No cites siglas de entidades editoras o guías (como 'FEP', Federación Española de Párkinson) como si fueran pruebas o escalas diagnósticas. Siempre que el caso corresponda a 'Disartria' (incluidos cambios del habla tras DBS/ECP), incluye obligatoriamente en 'escalas_sugeridas' TANTO 'PEVH Disartria (Toledo & Tobar, 2015/2021; baremos chilenos orientativos)' COMO 'FDA-2 (Frenchay Dysarthria Assessment-2)' (salvo que alguna ya conste realizada en el historial, en cuyo caso indícala como seguimiento evolutivo), además de las escalas vocales o específicas pertinentes (ROMP, GRBAS, CAPE-V o VHI).\n"
             "   - NUNCA incluyas nombres propios, apellidos, iniciales ni datos identificativos del paciente o de su historia clínica en ningún campo de la respuesta (ni en 'analisis_fisiopatologico' ni en 'diagnostico_diferencial'). Refiérete siempre a él como 'el paciente' o 'la paciente'.\n"
             "9. TRASTORNO COGNITIVO-COMUNICATIVO, COGNICIÓN SOCIAL Y TRAUMATISMO CRANEAL (INCOG 2.0 / RCSLT 2026 / CCEAS-MAP):\n"
@@ -1719,7 +1733,14 @@ if vista_activa == "🩺 Consulta Clínica":
             for intento in range(1, 4):
                 try:
                     llm_activo = LlamaOpenAI(model="gpt-4o", temperature=0.0)
-                    st.session_state["reporte"] = llm_activo.as_structured_llm(ReporteClinicoLogopedico).complete(prompt).raw
+                    rep_gen = llm_activo.as_structured_llm(ReporteClinicoLogopedico).complete(prompt).raw
+                    notas_low = normalizar_nombre(notas_limpias)
+                    if not instrumental and any(w in notas_low for w in ["disfagia", "deglu", "atragant", "aspiraci", "dysphagia", "swallow", "chok", "fees", "vfss"]):
+                        if not any("fees" in normalizar_nombre(e) or "vfss" in normalizar_nombre(e) for e in rep_gen.evaluacion.escalas_sugeridas):
+                            rep_gen.evaluacion.escalas_sugeridas.insert(0, "FEES / VFSS (Evaluación instrumental de la deglución — pendiente)")
+                        if not any("mecv" in normalizar_nombre(e) or "eat-10" in normalizar_nombre(e) or "eat 10" in normalizar_nombre(e) for e in rep_gen.evaluacion.escalas_sugeridas):
+                            rep_gen.evaluacion.escalas_sugeridas.insert(1, "MECV-V / EAT-10 (Cribado clínico de seguridad y eficacia deglutoria)")
+                    st.session_state["reporte"] = rep_gen
                     st.session_state["fenotipos_ataxia_det"] = fenotipos_ataxia_det
                     st.session_state.pop("ensayos_externos", None)
                     st.session_state.pop("enlaces_externos", None)
