@@ -757,7 +757,11 @@ class ReporteClinicoLogopedico(BaseModel):
     diagnostico: DiagnosticoEstructurado
     evaluacion: EvaluacionClinica
     intervencion: IntervencionLogopedica
-    evidencia_rag: List[CitaRAG] = Field(min_length=2, max_length=5, description='Entre 3 y 5 fuentes principales realmente citadas en el informe central.')
+    evidencia_rag: List[CitaRAG] = Field(
+        min_length=5,
+        max_length=7,
+        description="Entre 5 y 7 fuentes principales realmente citadas en el informe central."
+    )
 
     @model_validator(mode="after")
     def cortafuegos_clinico(self) -> "ReporteClinicoLogopedico":
@@ -1658,8 +1662,10 @@ if vista_activa == "🩺 Consulta Clínica":
             "(pathophysiological analysis, differential diagnosis, dilemma resolution, interventions, "
             "scales, dietary guidance, safety alerts, and EVERY 'hecho_clinico_factual' summary inside 'evidencia_rag') "
             "in precise clinical English, translating any Spanish source text accurately while keeping all JSON "
-            "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged. Select the exact primary source IDs ('id_nodo') from the top-ranked retrieved nodes in Layer 1 and Layer 2 that directly support your clinical reasoning."
-            if st.session_state.get("lang") == "en" else ""
+            "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged. "
+            "Include between 5 and 7 distinct primary source IDs ('id_nodo') from Layer 1 and Layer 2 in 'evidencia_rag' that directly support your clinical reasoning."
+            if st.session_state.get("lang") == "en" else
+            "\n10. TRAZABILIDAD OBLIGATORIA: Incluye obligatoriamente entre 5 y 7 fuentes distintas ('id_nodo') combinando Capa 1 y Capa 2 dentro de 'evidencia_rag' que respalden directamente tu razonamiento clínico."
         )
 
         prompt = (
