@@ -1723,7 +1723,7 @@ if vista_activa == "🩺 Consulta Clínica":
             "8. NO REDUNDANCIA EN PRUEBAS YA REALIZADAS (REVISIÓN DE HISTORIAL):\n"
             "   - Antes de incluir cualquier escala o prueba en 'escalas_sugeridas', verifica si ya consta como realizada en los hallazgos clínicos del paciente (ej. SARA, MECV-V, EAT-10, WAB-R, FEES, VFSS).\n"
             "   - Si una prueba YA fue realizada, NO la pidas como valoración inicial pendiente. En su lugar, incluye únicamente las pruebas pendientes o, si propones seguimiento evolutivo de una escala previa, indícalo explícitamente como 'Seguimiento evolutivo: [Nombre prueba] (ya consta basal previa)'.\n"
-            "   - EVALUACIÓN DEGLUTORIA OBLIGATORIA: Si el caso menciona síntomas deglutorios, tos/atragantamiento, sialorrea, riesgo de aspiración, disfagia o indica explícitamente ausencia de estudio instrumental (sin FEES/VFSS), incluye OBLIGATORIAMENTE en 'escalas_sugeridas' tanto 'FEES / VFSS (Evaluación instrumental de la deglución)' como 'MECV-V / EAT-10 (Cribado clínico de disfagia)', incluso si el motivo principal también incluye disartria.\n"
+            "   - EVALUACIÓN DEGLUTORIA ESTRICTA: Sugiere 'FEES / VFSS' o 'MECV-V / EAT-10' ÚNICAMENTE si el caso trata sobre Disfagia Neurogénica o describe signos clínicos reales de alteración deglutoria o sospecha de aspiración silente. Si la deglución está conservada, es normal o no existen síntomas deglutorios (ej. casos puros de Afasia, Disartria o Apraxia sin clínica deglutoria), ESTÁ PROHIBIDO sugerir FEES, VFSS, MECV-V o EAT-10.\n"
             "   - No cites siglas de entidades editoras o guías (como 'FEP', Federación Española de Párkinson) como si fueran pruebas o escalas diagnósticas. Siempre que el caso corresponda a 'Disartria' (incluidos cambios del habla tras DBS/ECP), incluye obligatoriamente en 'escalas_sugeridas' TANTO 'PEVH Disartria (Toledo & Tobar, 2015/2021; baremos chilenos orientativos)' COMO 'FDA-2 (Frenchay Dysarthria Assessment-2)' (salvo que alguna ya conste realizada en el historial, en cuyo caso indícala como seguimiento evolutivo), además de las escalas vocales o específicas pertinentes (ROMP, GRBAS, CAPE-V o VHI).\n"
             "   - NUNCA incluyas nombres propios, apellidos, iniciales ni datos identificativos del paciente o de su historia clínica en ningún campo de la respuesta (ni en 'analisis_fisiopatologico' ni en 'diagnostico_diferencial'). Refiérete siempre a él como 'el paciente' o 'la paciente'.\n"
             "9. TRASTORNO COGNITIVO-COMUNICATIVO, COGNICIÓN SOCIAL Y TRAUMATISMO CRANEAL (INCOG 2.0 / RCSLT 2026 / CCEAS-MAP):\n"
@@ -1758,7 +1758,12 @@ if vista_activa == "🩺 Consulta Clínica":
                         and not any(neg in fr for neg in negaciones_degl)
                         for fr in frases_eval
                     )
-                    if not instrumental and sospecha_deglutoria:
+                    if not sospecha_deglutoria:
+                        rep_gen.evaluacion.escalas_sugeridas = [
+                            e for e in rep_gen.evaluacion.escalas_sugeridas
+                            if not any(k in normalizar_nombre(e) for k in ["fees", "vfss", "mecv", "eat-10", "eat 10", "deglu", "swallow", "dysphagia", "disfagia"])
+                        ]
+                    elif not instrumental and sospecha_deglutoria:
                         if not any("fees" in normalizar_nombre(e) or "vfss" in normalizar_nombre(e) for e in rep_gen.evaluacion.escalas_sugeridas):
                             lbl_fees = "FEES / VFSS (Instrumental swallowing assessment — pending)" if st.session_state.get("lang") == "en" else "FEES / VFSS (Evaluación instrumental de la deglución — pendiente)"
                             rep_gen.evaluacion.escalas_sugeridas.insert(0, lbl_fees)
