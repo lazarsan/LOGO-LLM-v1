@@ -1507,12 +1507,6 @@ if "reporte" in st.session_state:
                 </div>""",
                 unsafe_allow_html=True
             )
-                    <strong style="color: #4C1D95;">{lbl_dif}</strong> {formatear_texto_copilot()
-
-                    <strong style="color: #4C1D95;">{lbl_dif}</strong> {formatear_texto_copilot(reporte.diagnostico.diagnostico_diferencial)}
-                    </div>""",
-                    unsafe_allow_html=True
-                )
 
             if reporte.evaluacion.signos_alerta_seguridad:
                 items_alerta = "".join([f"<li style='margin-bottom:4px;'>{formatear_texto_copilot(a)}</li>" for a in reporte.evaluacion.signos_alerta_seguridad])
