@@ -1072,6 +1072,38 @@ with c_nav2:
 with c_nav3:
     mostrar_inspector = st.toggle("CitaRAG Inspector" if st.session_state.get("lang") == "en" else "Inspector CitaRAG", value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
 
+
+TEXTOS_UI = {
+    "es": {
+        "col1_title": "### 1. Contexto Clínico",
+        "col2_title": "### 2. Razonamiento Clínico",
+        "col3_title": "### 3. Inspector CitaRAG",
+        "pat_label": "Patología Neurológica Base:",
+        "dom_label": "Dominio / Trastorno Logopédico:",
+        "inst_label": "Evaluación instrumental previa realizada (FEES / VFSS)",
+        "notas_label": "Informe / Notas Clínicas (Anonimizadas):",
+        "btn_analizar": "Analizar Caso Clínico",
+        "cita_guia": "Guía Clínica / Manual",
+        "cita_estudio": "Revisión Sistemática / Estudio"
+    },
+    "en": {
+        "col1_title": "### 1. Clinical Context",
+        "col2_title": "### 2. Clinical Reasoning",
+        "col3_title": "### 3. CitaRAG Inspector",
+        "pat_label": "Underlying Neurological Condition:",
+        "dom_label": "Speech-Language Domain / Disorder:",
+        "inst_label": "Prior instrumental swallowing assessment performed (FEES / VFSS)",
+        "notas_label": "Clinical Report / Notes (De-identified):",
+        "btn_analizar": "Analyze Clinical Case",
+        "cita_guia": "Clinical Guideline / Manual",
+        "cita_estudio": "Systematic Review / Primary Study"
+    }
+}
+
+def tr(clave: str) -> str:
+    idioma_act = st.session_state.get("lang", "es")
+    return TEXTOS_UI.get(idioma_act, TEXTOS_UI["es"]).get(clave, TEXTOS_UI["es"].get(clave, clave))
+
 # ==============================================================================
 # VISTA 1: CONSULTA CLÍNICA (ESTACIÓN DE TRABAJO DEL LOGOPEDA)
 # ==============================================================================
