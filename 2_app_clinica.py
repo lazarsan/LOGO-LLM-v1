@@ -662,7 +662,7 @@ class TipoTrastorno(str, Enum):
 
 
 class EvaluacionClinica(BaseModel):
-    escalas_sugeridas: List[str] = Field(description="Escalas y pruebas instrumentales recomendadas.")
+    escalas_sugeridas: List[str] = Field(min_length=2, description="Mínimo 2 escalas o baterías clínicas pertinentes al dominio afectado.")
     signos_alerta_seguridad: List[str] = Field(
         description="Signos clínicos críticos y contraindicaciones detectadas, terminando cada alerta con el identificador exacto del documento fuente entre corchetes (ej. [ATX-007], [ESO-2025], [COCHRANE-2014])."
     )
@@ -1634,7 +1634,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 "Disfagia Neurogénica": "Neurogenic Dysphagia",
                 "Disartria": "Dysarthria",
                 "Afasia": "Aphasia",
-                "Dispraxia / Apraxia del Habla / Orofacial": "Apraxia of Speech / Orofacial Apraxia",
+                "Dispraxia / Apraxia del Habla / Orofacial": "Apraxia of Speech / Orofacial Apiaxia",
             }.get(x, x) if st.session_state.get("lang") == "en" else x,
         )
         instrumental = st.checkbox(tr("inst_label"))
@@ -1763,6 +1763,22 @@ if vista_activa == "🩺 Consulta Clínica":
                             e for e in rep_gen.evaluacion.escalas_sugeridas
                             if not any(k in normalizar_nombre(e) for k in ["fees", "vfss", "mecv", "eat-10", "eat 10", "deglu", "swallow", "dysphagia", "disfagia"])
                         ]
+                        if not rep_gen.evaluacion.escalas_sugeridas:
+                            if trast_sel == TipoTrastorno.AFASIA.value:
+                                rep_gen.evaluacion.escalas_sugeridas = [
+                                    "WAB-R / BDAE (Comprehensive aphasia & language battery)" if st.session_state.get("lang") == "en" else "WAB-R / BDAE (Batería integral de evaluación de afasia y lenguaje)",
+                                    "CETI / LCQ (Functional communication & participation assessment)" if st.session_state.get("lang") == "en" else "CETI / LCQ (Valoración de comunicación funcional y participación cotidiana)"
+                                ]
+                            elif trast_sel == TipoTrastorno.DISARTRIA.value:
+                                rep_gen.evaluacion.escalas_sugeridas = [
+                                    "FDA-2 (Frenchay Dysarthria Assessment-2)",
+                                    "PEVH Dysarthria & CAPE-V / VHI (Motor speech & voice assessment)" if st.session_state.get("lang") == "en" else "PEVH Disartria y CAPE-V / VHI (Evaluación motora del habla y voz)"
+                                ]
+                            else:
+                                rep_gen.evaluacion.escalas_sugeridas = [
+                                    "ABA-2 / ASRS (Apraxia of Speech Rating Scale)",
+                                    "Orofacial & Verbal Praxis Protocol" if st.session_state.get("lang") == "en" else "Protocolo de Praxias Bucofaciales y Verbales (PBF)"
+                                ]
                     elif not instrumental and sospecha_deglutoria:
                         if not any("fees" in normalizar_nombre(e) or "vfss" in normalizar_nombre(e) for e in rep_gen.evaluacion.escalas_sugeridas):
                             lbl_fees = "FEES / VFSS (Instrumental swallowing assessment — pending)" if st.session_state.get("lang") == "en" else "FEES / VFSS (Evaluación instrumental de la deglución — pendiente)"
@@ -1825,9 +1841,14 @@ if "reporte" in st.session_state:
                 border_color = "#F59E0B" if es_critica else "#0284C7"
                 etiqueta = tr("alerta_fen") if es_critica else tr("perfil_fen")
 
+                if es_en:
+                    coinc_txt = coinc_txt.replace("DCA vascular isquémico o hemorrágico (Ictus)", "Ischemic or Hemorrhagic Vascular ABI (Stroke)")
+                lbl_cie_fen = "ICD-11" if es_en else "CIE-11"
                 st.markdown(
                     f"<div style='background-color:{bg_color}; border-left:4px solid {border_color}; padding:12px 16px; border-radius:6px; margin-bottom:12px; color:#0F172A; font-size:0.92rem; line-height:1.5;'>"
-                    f"<strong>🧬 {etiqueta} ({f_atx['fen_id']} · {nombre_fen})</strong> — <em>{coinc_txt}</em><br><br>"
+                    f"<strong>🧬 {etiqueta} ({f_atx['fen_id']} · {nombre_fen})</strong> · "
+                    f"<span style='background:#BAE6FD; color:#0369A1; padding:2px 7px; border-radius:4px; font-weight:600; font-size:0.82rem;'>{lbl_cie_fen}: {html.escape(reporte.diagnostico.codigo_cie11)}</span><br>"
+                    f"<span style='font-size:0.84rem; color:#475569;'><em>{coinc_txt}</em></span><br><br>"
                     f"{alerta_html}"
                     f"</div>",
                     unsafe_allow_html=True
@@ -2598,6 +2619,16 @@ if "reporte" in st.session_state:
                                     ("calidad", "quality"),
                                     ("evidencia", "evidence"),
                                     ("sin datos", "no data"),
+                                    ("Heterogeneidad y falta de enmascaramiento en ensayos conductuales", "Heterogeneity and lack of blinding in behavioral trials"),
+                                    ("Muestra pequeña N = 8 y ausencia de grupo control", "Small sample N = 8 and absence of control group"),
+                                    ("Estudio piloto Fase II sin grupo control", "Phase II pilot study without control group"),
+                                    ("ausencia de grupo control", "absence of control group"),
+                                    ("Muestra pequeña", "Small sample"),
+                                    ("Estudio piloto", "Pilot study"),
+                                    ("ensayos conductuales", "behavioral trials"),
+                                    ("falta de enmascaramiento", "lack of blinding"),
+                                    ("Heterogeneidad", "Heterogeneity"),
+                                    ("sin grupo control", "without control group"),
                                 ]:
                                     sesgo_val = sesgo_val.replace(es_term, en_term)
                                     cert_val = cert_val.replace(es_term, en_term)
