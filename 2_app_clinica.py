@@ -593,7 +593,7 @@ def renderizar_dilema_copilot(texto_dilema: str):
     es_en_d = st.session_state.get("lang") == "en"
     patrones = [
         (r'\[(?:Bloque|Block) 1[^\]]*\]:?', "Operational Recommendation" if es_en_d else "Recomendación Operativa", "pill-success", "#15803D"),
-        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#B45309"),
+        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#f7ca16"),
         (r'\[(?:Bloque|Block) 3[^\]]*\]:?', "Red Flags & Contraindications" if es_en_d else "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
     ]
 
