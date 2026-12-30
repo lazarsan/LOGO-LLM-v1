@@ -269,7 +269,7 @@ def apply_copilot_theme():
             font-size: 0.74rem; font-weight: 600; letter-spacing: 0.01em;
         }
         .pill-info { background: #F1F5F9; color: #475569; }
-        .pill-warn { background: #FEF3C7; color: #f7ca16; border: 1px solid #FDE68A; }
+        .pill-warn { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
         .pill-danger { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
         .pill-success { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
         .cite-chip {
@@ -593,7 +593,7 @@ def renderizar_dilema_copilot(texto_dilema: str):
     es_en_d = st.session_state.get("lang") == "en"
     patrones = [
         (r'\[(?:Bloque|Block) 1[^\]]*\]:?', "Operational Recommendation" if es_en_d else "Recomendación Operativa", "pill-success", "#15803D"),
-        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#f7ca16"),
+        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#B45309"),
         (r'\[(?:Bloque|Block) 3[^\]]*\]:?', "Red Flags & Contraindications" if es_en_d else "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
     ]
 
@@ -738,7 +738,7 @@ class IntervencionLogopedica(BaseModel):
 
 class CitaRAG(BaseModel):
     id_nodo: str
-    tipo_fuente: Literal["Guía Clínica / Manual", "Revisión Sistemática / Estudio Primario"]
+    tipo_fuente: Literal["Guía Clínica / Manual", "Revisión Sistemática / Estudio Primario", "Capa 3 · RWE / Matriz de Decisión / Consenso Experto"]
     fuente_documental: str
     hecho_clinico_factual: str
 
@@ -757,11 +757,7 @@ class ReporteClinicoLogopedico(BaseModel):
     diagnostico: DiagnosticoEstructurado
     evaluacion: EvaluacionClinica
     intervencion: IntervencionLogopedica
-    evidencia_rag: List[CitaRAG] = Field(
-        min_length=5,
-        max_length=7,
-        description="Entre 5 y 7 fuentes principales realmente citadas en el informe central."
-    )
+    evidencia_rag: List[CitaRAG] = Field(min_length=5, max_length=7, description='Entre 5 y 7 fuentes principales realmente citadas (Capa 1, Capa 2 y Capa 3 si aplica).')
 
     @model_validator(mode="after")
     def cortafuegos_clinico(self) -> "ReporteClinicoLogopedico":
@@ -1443,10 +1439,9 @@ with c_nav2:
                 )
             st.info("💡 Descarga el PDF desde el enlace e incorpóralo auditado en la pestaña **🧬 Evidencia Científica**.")
     else:
-        st.caption("✅ RAG Up to Date" if st.session_state.get("lang") == "en" else "✅ RAG Actualizado")
+        st.caption("✅ RAG Actualizado")
 with c_nav3:
-    lbl_toggle = "CitaRAG Inspector" if st.session_state.get("lang") == "en" else "Inspector CitaRAG"
-    mostrar_inspector = st.toggle(lbl_toggle, value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
+    mostrar_inspector = st.toggle("Inspector CitaRAG", value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
 
 # ==============================================================================
 # VISTA 1: CONSULTA CLÍNICA (ESTACIÓN DE TRABAJO DEL LOGOPEDA)
@@ -1662,10 +1657,8 @@ if vista_activa == "🩺 Consulta Clínica":
             "(pathophysiological analysis, differential diagnosis, dilemma resolution, interventions, "
             "scales, dietary guidance, safety alerts, and EVERY 'hecho_clinico_factual' summary inside 'evidencia_rag') "
             "in precise clinical English, translating any Spanish source text accurately while keeping all JSON "
-            "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged. "
-            "Include between 5 and 7 distinct primary source IDs ('id_nodo') from Layer 1 and Layer 2 in 'evidencia_rag' that directly support your clinical reasoning."
-            if st.session_state.get("lang") == "en" else
-            "\n10. TRAZABILIDAD OBLIGATORIA: Incluye obligatoriamente entre 5 y 7 fuentes distintas ('id_nodo') combinando Capa 1 y Capa 2 dentro de 'evidencia_rag' que respalden directamente tu razonamiento clínico."
+            "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged. Select the exact primary source IDs ('id_nodo') from the top-ranked retrieved nodes in Layer 1 and Layer 2 that directly support your clinical reasoning."
+            if st.session_state.get("lang") == "en" else ""
         )
 
         prompt = (
@@ -1693,7 +1686,9 @@ if vista_activa == "🩺 Consulta Clínica":
             "   - [Bloque 1 · Recomendación Operativa]: Acción terapéutica concreta (frecuencia, intensidad, foco y maniobras) extraída de Capa 1 y Capa 2.\n"
             "   - [Bloque 2 · Grado de Certeza y Evidencia]: Grado de respaldo según las revisiones sistemáticas/guías GRADE (citando datos estadísticos o limitaciones).\n"
             "   - [Bloque 3 · Banderas Rojas y Contraindicaciones]: Criterios de seguridad, control de fatiga y derivaciones.\n"
-            "5. ETIQUETADO EPISTÉMICO OBLIGATORIO EN INTERVENCIÓN PROPUESTA: Encabeza CADA elemento de 'estrategias_compensatorias' y 'reactivacion_neuromuscular' con '[Evidencia Guía/Estudio · ID_EXACTO]' cuando exista respaldo directo en Capa 1/2 para esa patología, o con '[Consenso Clínico / Extrapolación Segura]' cuando sea práctica estándar logopédica por ausencia de ensayos específicos.\n"
+            "5. JERARQUÍA ESTRICTA DE SEGURIDAD Y ETIQUETADO EPISTÉMICO EN INTERVENCIÓN PROPUESTA:\n"
+            "   - SUBORDINACIÓN ABSOLUTA DE CAPA 3: Incorpora si existen evidencias de Capa 3 (RWE, matrices de decisión y consenso de especialistas por fenotipo) citándolas en 'evidencia_rag', pero una práctica local o consenso de Capa 3 JAMÁS puede anular ni contradecir una bandera roja o contraindicación de Capa 1 (ej. NMES en Friedreich, tDCS rutinaria en DCA o IDDSI sin FEES/VFSS).\n"
+            "   - ETIQUETADO OBLIGATORIO: Encabeza CADA ítem de 'estrategias_compensatorias' y 'reactivacion_neuromuscular' con '[Evidencia Guía/Estudio · ID_EXACTO]' (en inglés '[Guideline/Study Evidence · EXACT_ID]') cuando exista respaldo en Capa 1/2, o con '[Consenso Clínico / Extrapolación Segura]' (en inglés '[Clinical Consensus / Safe Extrapolation]') cuando provenga de Capa 3 o consenso experto.\n"
             "6. CITAS GRANULARES EN EL TEXTO: Incluye siempre el identificador entre corchetes (ej. [ATX-007], [COCHRANE-2014], [CLM-M-00568]) al final de cada regla en 'signos_alerta_seguridad' y en 'diagnostico_diferencial', asegurando correspondencia exacta con 'evidencia_rag'.\n"
             "   - Si el caso incluye un dispositivo o intervención específica (ej. DBS/ECP) con cobertura parcial en Capa 1/2, cita obligatoriamente los nodos recuperados más próximos (evaluación en ON/OFF, inteligibilidad y derivación a neurología) indicando explícitamente el límite de cobertura.\n"
             "7. CORTAFUEGOS ESTRICTO DE SEGURIDAD IDDSI (CERO PRESCRIPCIÓN SIN PRUEBA INSTRUMENTAL):\n"
@@ -2453,6 +2448,8 @@ if "reporte" in st.session_state:
 
                     if cita.tipo_fuente == "Guía Clínica / Manual":
                         icono_fuente = f"🟢 {tr('cita_guia')}"
+                    elif "Capa 3" in cita.tipo_fuente:
+                        icono_fuente = "🔴 Capa 3 · RWE / Consenso" if not es_en else "🔴 Layer 3 · RWE / Consensus"
                     else:
                         emoji_sem = evaluar_semaforo(meta_rs.get("riesgo_sesgo_calidad", ""), meta_rs.get("nivel_evidencia", ""))[0] if meta_rs else "🟡"
                         icono_fuente = f"{emoji_sem} {tr('cita_estudio')}"
