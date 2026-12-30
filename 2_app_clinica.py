@@ -216,7 +216,7 @@ def apply_copilot_theme():
     """, unsafe_allow_html=True)
 
     cie_code = getattr(reporte.diagnostico, "codigo_cie11", "N/D")
-                lbl_cie = "ICD-11 Classification" if es_en else "Clasificación CIE-11"
+    lbl_cie = "ICD-11 Classification" if es_en else "Clasificación CIE-11"
                 
                 if pat_sel == TipoPatologia.DCA.value:
                     nota_fen = (
