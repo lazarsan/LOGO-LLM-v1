@@ -2512,6 +2512,13 @@ if "reporte" in st.session_state:
                                 ("Dominio: Disartria", "Domain: Dysarthria"),
                                 ("Dominio: Afasia", "Domain: Aphasia"),
                                 ("Dominio: Dispraxia", "Domain: Apraxia"),
+                                ("Terapia logopédica", "Speech and Language Therapy"),
+                                ("Rehabilitación logopédica", "Speech-Language Rehabilitation"),
+                                ("Tratamiento de la disfagia", "Dysphagia Treatment"),
+                                ("Tratamiento de la disartria", "Dysarthria Treatment"),
+                                ("Entrenamiento vocal", "Voice Training"),
+                                ("Maniobras deglutorias", "Swallowing Maneuvers"),
+                                ("Modificación de la dieta", "Diet Modification"),
                             ]:
                                 titulo_mostrar = titulo_mostrar.replace(es_t, en_t)
                                 cita.fuente_documental = cita.fuente_documental.replace(es_t, en_t)
@@ -2548,6 +2555,9 @@ if "reporte" in st.session_state:
                                     ("Guía", "Guideline"),
                                     ("Metodología", "Methodology"),
                                     ("estudios", "studies"),
+                                    ("calidad", "quality"),
+                                    ("evidencia", "evidence"),
+                                    ("sin datos", "no data"),
                                 ]:
                                     sesgo_val = sesgo_val.replace(es_term, en_term)
                                     cert_val = cert_val.replace(es_term, en_term)
