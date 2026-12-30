@@ -1439,7 +1439,7 @@ with c_nav2:
                 )
             st.info("💡 Descarga el PDF desde el enlace e incorpóralo auditado en la pestaña **🧬 Evidencia Científica**.")
     else:
-        st.caption("✅ RAG Actualizado")
+        st.caption("✅ RAG Up to Date" if st.session_state.get("lang") == "en" else "✅ RAG Actualizado")
 with c_nav3:
     mostrar_inspector = st.toggle("Inspector CitaRAG", value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
 
