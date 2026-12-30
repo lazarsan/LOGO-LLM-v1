@@ -643,7 +643,7 @@ def evaluar_semaforo(riesgo_sesgo: str, nivel_evidencia: str) -> tuple[str, str,
         return "🔴", "Alerta metodológica (Alto riesgo / Certeza muy baja)", "#FEE2E2"
     if any(k in texto for k in ["bajo riesgo", "low risk", "alta", "moderada", "jbi alto", "solido", "sólido"]):
         return "🟢", "Solidez metodológica (Bajo riesgo / Certeza moderada-alta)", "#DCFCE7"
-        return "🟡", "Precaución / Evidencia intermedia (Algunas preocupaciones / Piloto)", "#FEF3C7"
+    return "🟡", "Precaución / Evidencia intermedia (Algunas preocupaciones / Piloto)", "#FEF3C7"
     
 # ==============================================================================
 # 2. ESQUEMAS PYDANTIC Y CORTAFUEGOS CLÍNICOS
@@ -1758,7 +1758,12 @@ if vista_activa == "🩺 Consulta Clínica":
                         and not any(neg in fr for neg in negaciones_degl)
                         for fr in frases_eval
                     )
-                    if not instrumental and sospecha_deglutoria:
+                    if not sospecha_deglutoria:
+                        rep_gen.evaluacion.escalas_sugeridas = [
+                            e for e in rep_gen.evaluacion.escalas_sugeridas
+                            if not any(k in normalizar_nombre(e) for k in ["fees", "vfss", "mecv", "eat-10", "eat 10", "deglu", "swallow", "dysphagia", "disfagia"])
+                        ]
+                    elif not instrumental and sospecha_deglutoria:
                         if not any("fees" in normalizar_nombre(e) or "vfss" in normalizar_nombre(e) for e in rep_gen.evaluacion.escalas_sugeridas):
                             lbl_fees = "FEES / VFSS (Instrumental swallowing assessment — pending)" if st.session_state.get("lang") == "en" else "FEES / VFSS (Evaluación instrumental de la deglución — pendiente)"
                             rep_gen.evaluacion.escalas_sugeridas.insert(0, lbl_fees)
@@ -2250,7 +2255,6 @@ if "reporte" in st.session_state:
                         "resourceType": "CarePlan",
                         "id": cp_uuid,
                         "status": "active",
-                        "status": "active",
                         "intent": "proposal",
                         "title": "Plan de Intervención Logopédica Asistido por LOGO-Pilot (Supervisión Humana Art. 14 EU AI Act)",
                         "subject": {"reference": f"urn:uuid:{pat_uuid}"},
@@ -2527,7 +2531,11 @@ if "reporte" in st.session_state:
                         or (titulo_doc if titulo_doc not in ("Tier_1", "Tier_2", "Tier_3") else id_limpio)
                     )
 
-                    with st.expander(f"{icono_fuente} · {id_limpio}", expanded=True):
+                    etq_exp = f"{icono_fuente} · {id_limpio}"
+                    if es_en:
+                        for es_u, en_u in [("DISFAGIA", "DYSPHAGIA"), ("DISARTRIA", "DYSARTHRIA"), ("AFASIA", "APHASIA"), ("DISPRAXIA", "APRAXIA")]:
+                            etq_exp = etq_exp.replace(es_u, en_u)
+                    with st.expander(etq_exp, expanded=True):
                         if es_en:
                             for es_t, en_t in [
                                 ("Patología: Ataxia Hereditaria", "Condition: Hereditary Ataxia"),
@@ -2537,6 +2545,13 @@ if "reporte" in st.session_state:
                                 ("Dominio: Disartria", "Domain: Dysarthria"),
                                 ("Dominio: Afasia", "Domain: Aphasia"),
                                 ("Dominio: Dispraxia", "Domain: Apraxia"),
+                                ("DISFAGIA NEUROGÉNICA", "NEUROGENIC DYSPHAGIA"),
+                                ("DISFAGIA", "DYSPHAGIA"),
+                                ("DISARTRIA", "DYSARTHRIA"),
+                                ("AFASIA", "APHASIA"),
+                                ("DISPRAXIA", "APRAXIA"),
+                                ("EVALUACIÓN", "ASSESSMENT"),
+                                ("Terapia del habla", "Speech Therapy"),
                                 ("Terapia logopédica", "Speech and Language Therapy"),
                                 ("Rehabilitación logopédica", "Speech-Language Rehabilitation"),
                                 ("Tratamiento de la disfagia", "Dysphagia Treatment"),
