@@ -86,6 +86,39 @@ def construir_informe_pdf(
         f"Código CIE-11: {reporte.diagnostico.codigo_cie11}"
     )
     seccion("3. ANÁLISIS FISIOPATOLÓGICO", reporte.diagnostico.analisis_fisiopatologico)
+    seccion("4. DIAGNÓSTICO DIFERENCIAL", cie_code = getattr(reporte.diagnostico, "codigo_cie11", "N/D")
+    seccion("4. DIAGNÓSTICO DIFERENCIAL", es_en_f = st.session_state.get("lang") == "en"
+    seccion("4. DIAGNÓSTICO DIFERENCIAL", lbl_cie = "ICD-11 Classification" if es_en_f else "Clasificación CIE-11"
+
+    seccion("4. DIAGNÓSTICO DIFERENCIAL", if pat_sel == TipoPatologia.DCA.value:
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     nota_fen = (
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         "Early screening for dysphagia (<4–24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration according to lesion location."
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         if es_en_f else
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         "Cribado precoz de disfagia (<4–24 h) antes de ingesta oral; prohibido prescribir niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente según localización lesional."
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     )
+    seccion("4. DIAGNÓSTICO DIFERENCIAL", elif pat_sel == TipoPatologia.PARKINSON.value:
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     nota_fen = (
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         "Monitor motor fluctuations (ON/OFF states), hypokinetic dysarthria, and silent pharyngeal residue/aspiration; instrumental confirmation (FEES/VFSS) required before IDDSI modifications."
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         if es_en_f else
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         "Monitorizar fluctuaciones motoras (estados ON/OFF), disartria hipocinética y residuo/aspiración silente; confirmación instrumental (FEES/VFSS) requerida antes de modificar texturas IDDSI."
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     )
+    seccion("4. DIAGNÓSTICO DIFERENCIAL", else:
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     nota_fen = (
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         "Monitor progressive cerebellar dysarthria and neurogenic dysphagia; avoid fatiguing high-intensity protocols and NMES in Friedreich ataxia; confirm swallowing safety via FEES/VFSS."
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         if es_en_f else
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         "Monitorizar disartria cerebelosa progresiva y disfagia neurogénica; evitar protocolos fatigantes y NMES en ataxia de Friedreich; confirmar seguridad deglutoria mediante FEES/VFSS."
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     )
+
+    seccion("4. DIAGNÓSTICO DIFERENCIAL", st.markdown(
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     f"""<div style="background-color: #E0F2FE; border-left: 5px solid #0284C7; padding: 0.9rem 1.1rem; border-radius: 8px; margin-bottom: 1rem; color: #0F172A;">
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     <div style="font-weight: 700; font-size: 0.95rem; color: #0369A1;">
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",         🧬 {lbl_cie}: <span style="background:#BAE6FD; padding:2px 8px; border-radius:4px;">{cie_code}</span> · {pat_sel}
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     </div>
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     <div style="margin-top: 6px; font-size: 0.9rem; line-height: 1.45;">{nota_fen}</div>
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     </div>""",
+    seccion("4. DIAGNÓSTICO DIFERENCIAL",     unsafe_allow_html=True
+    seccion("4. DIAGNÓSTICO DIFERENCIAL", )
+
     seccion("4. DIAGNÓSTICO DIFERENCIAL", reporte.diagnostico.diagnostico_diferencial)
     seccion("5. SÍNTESIS DE DECISIÓN CLÍNICA", reporte.intervencion.respuesta_dilema_clinico)
 
@@ -215,38 +248,6 @@ def apply_copilot_theme():
     </style>
     """, unsafe_allow_html=True)
 
-    cie_code = getattr(reporte.diagnostico, "codigo_cie11", "N/D")
-    es_en_f = st.session_state.get("lang") == "en"
-    lbl_cie = "ICD-11 Classification" if es_en_f else "Clasificación CIE-11"
-
-    if pat_sel == TipoPatologia.DCA.value:
-        nota_fen = (
-            "Early screening for dysphagia (<4–24 h) before oral intake; prescribing IDDSI levels without FEES/VFSS is prohibited; monitor bulbar dysarthria and silent aspiration according to lesion location."
-            if es_en_f else
-            "Cribado precoz de disfagia (<4–24 h) antes de ingesta oral; prohibido prescribir niveles IDDSI sin FEES/VFSS; vigilar disartria bulbar y aspiración silente según localización lesional."
-        )
-    elif pat_sel == TipoPatologia.PARKINSON.value:
-        nota_fen = (
-            "Monitor motor fluctuations (ON/OFF states), hypokinetic dysarthria, and silent pharyngeal residue/aspiration; instrumental confirmation (FEES/VFSS) required before IDDSI modifications."
-            if es_en_f else
-            "Monitorizar fluctuaciones motoras (estados ON/OFF), disartria hipocinética y residuo/aspiración silente; confirmación instrumental (FEES/VFSS) requerida antes de modificar texturas IDDSI."
-        )
-    else:
-        nota_fen = (
-            "Monitor progressive cerebellar dysarthria and neurogenic dysphagia; avoid fatiguing high-intensity protocols and NMES in Friedreich ataxia; confirm swallowing safety via FEES/VFSS."
-            if es_en_f else
-            "Monitorizar disartria cerebelosa progresiva y disfagia neurogénica; evitar protocolos fatigantes y NMES en ataxia de Friedreich; confirmar seguridad deglutoria mediante FEES/VFSS."
-        )
-
-    st.markdown(
-        f"""<div style="background-color: #E0F2FE; border-left: 5px solid #0284C7; padding: 0.9rem 1.1rem; border-radius: 8px; margin-bottom: 1rem; color: #0F172A;">
-        <div style="font-weight: 700; font-size: 0.95rem; color: #0369A1;">
-            🧬 {lbl_cie}: <span style="background:#BAE6FD; padding:2px 8px; border-radius:4px;">{cie_code}</span> · {pat_sel}
-        </div>
-        <div style="margin-top: 6px; font-size: 0.9rem; line-height: 1.45;">{nota_fen}</div>
-        </div>""",
-        unsafe_allow_html=True
-    )
 
 def renderizar_dilema_copilot(texto_dilema: str):
     es_en_d = st.session_state.get("lang") == "en"
