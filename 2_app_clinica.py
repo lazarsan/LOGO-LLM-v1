@@ -1521,23 +1521,35 @@ if vista_activa == "🩺 Consulta Clínica":
             caso_activo = casos_dict[seleccion]
 
             if caso_activo:
-                pat_caso = str(
+                # 1. Detección automática de Patología Neurológica (metadato + respaldo en texto/ID)
+                id_c_up = str(caso_activo.get("id_caso", "")).upper()
+                pat_raw = normalizar_nombre(str(
                     caso_activo.get("patologia_base_en") or caso_activo.get("patologia_en")
-                    or caso_activo.get("patologia_base") or caso_activo.get("patologia") or ""
-                )
-                idx_pat = next((i for i, p in enumerate(opciones_pat) if p.lower() in pat_caso.lower()), 0)
-                dom_caso = normalizar_nombre(str(
-                    caso_activo.get("dominio_logopedico") or caso_activo.get("trastorno")
-                    or caso_activo.get("dominio_logopedico_en") or ""
+                    or caso_activo.get("patologia_base") or caso_activo.get("patologia")
+                    or caso_activo.get("cohorte") or caso_activo.get("diagnostico_medico") or ""
                 ))
-                if any(k in dom_caso for k in ["disfagia", "deglu", "dysphagia", "swallow"]):
-                    st.session_state["idx_trast_auto"] = 0
-                elif any(k in dom_caso for k in ["disartria", "dysarthria", "habla", "speech"]):
-                    st.session_state["idx_trast_auto"] = 1
-                elif any(k in dom_caso for k in ["afasia", "aphasia", "lenguaje", "cognitiv"]):
-                    st.session_state["idx_trast_auto"] = 2
-                elif any(k in dom_caso for k in ["dispraxia", "apraxia"]):
-                    st.session_state["idx_trast_auto"] = 3
+                if any(k in pat_raw for k in ["ataxia", "friedreich", "espinocerebelosa", "spinocerebellar", "sca"]) or id_c_up.startswith("AH-"):
+                    idx_pat = 2
+                elif any(k in pat_raw for k in ["parkinson", "levodopa", "bradicinesia", "bradykinesia"]) or id_c_up.startswith("EP-"):
+                    idx_pat = 1
+                else:
+                    idx_pat = 0
+
+                # 2. Detección automática de Dominio / Trastorno Logopédico
+                dom_raw = normalizar_nombre(str(
+                    caso_activo.get("dominio_logopedico_en") or caso_activo.get("trastorno_en")
+                    or caso_activo.get("dominio_logopedico") or caso_activo.get("trastorno")
+                    or caso_activo.get("titulo") or caso_activo.get("perfil_logopedico") or ""
+                ))
+                if any(k in dom_raw for k in ["dispraxia", "apraxia"]):
+                    idx_trast_auto = 3
+                elif any(k in dom_raw for k in ["afasia", "aphasia", "lenguaje", "language", "cognitiv", "comunicacion", "communication"]):
+                    idx_trast_auto = 2
+                elif any(k in dom_raw for k in ["disartria", "dysarthria", "habla", "speech", "voz", "voice", "fonacion"]):
+                    idx_trast_auto = 1
+                else:
+                    idx_trast_auto = 0
+                st.session_state["idx_trast_auto"] = idx_trast_auto
 
                 ignorar = {
                     "id_caso", "id", "numero", "rubrica", "criterio_experto",
@@ -1617,6 +1629,7 @@ if vista_activa == "🩺 Consulta Clínica":
         trast_sel = st.selectbox(
             tr("dom_label"),
             [t.value for t in TipoTrastorno],
+            index=st.session_state.get("idx_trast_auto", 0),
             index=st.session_state.get("idx_trast_auto", 0),
             format_func=lambda x: {
                 "Disfagia Neurogénica": "Neurogenic Dysphagia",
