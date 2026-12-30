@@ -1532,12 +1532,23 @@ if vista_activa == "🩺 Consulta Clínica":
                     except json.JSONDecodeError as err:
                         st.warning(f"Error de sintaxis JSON en {archivo_maestro} (línea {err.lineno}, col {err.colno}).")
 
+            keys_casos = list(casos_dict.keys())
+            id_guardado = st.session_state.get("caso_id_persistente", "")
+            idx_sel_def = 0
+            if id_guardado:
+                for i_k, k_txt in enumerate(keys_casos):
+                    if k_txt.startswith(f"{id_guardado} ·"):
+                        idx_sel_def = i_k
+                        break
+
             seleccion = st.selectbox(
                 "Clinical case:" if es_en_c else "Caso clínico:",
-                list(casos_dict.keys()),
+                keys_casos,
+                index=idx_sel_def,
                 on_change=limpiar_estado_anterior
             )
             caso_activo = casos_dict[seleccion]
+            st.session_state["caso_id_persistente"] = caso_activo["id_caso"] if caso_activo else ""
 
             if caso_activo:
                 # 1. Detección automática de Patología Neurológica (metadato + respaldo en texto/ID)
@@ -1806,6 +1817,7 @@ if vista_activa == "🩺 Consulta Clínica":
                             lbl_mecv = "MECV-V / EAT-10 (Clinical dysphagia screening)" if st.session_state.get("lang") == "en" else "MECV-V / EAT-10 (Cribado clínico de seguridad y eficacia deglutoria)"
                             rep_gen.evaluacion.escalas_sugeridas.insert(1, lbl_mecv)
                     st.session_state["reporte"] = rep_gen
+                    st.session_state["lang_reporte"] = st.session_state.get("lang", "es")
                     st.session_state["fenotipos_ataxia_det"] = fenotipos_ataxia_det
                     st.session_state.pop("ensayos_externos", None)
                     st.session_state.pop("enlaces_externos", None)
@@ -1818,6 +1830,14 @@ if vista_activa == "🩺 Consulta Clínica":
 if "reporte" in st.session_state:
         reporte = st.session_state["reporte"]
         with col_centro:
+            lang_actual = st.session_state.get("lang", "es")
+            lang_rep = st.session_state.get("lang_reporte", lang_actual)
+            if lang_actual != lang_rep:
+                st.warning(
+                    "🌐 Language changed to **English**, but the current report was generated in **Spanish**. Click **✨ Analyze Clinical Case** on the left to translate and regenerate the full clinical reasoning and citations."
+                    if lang_actual == "en" else
+                    "🌐 Has cambiado el idioma a **Español**, pero el informe actual se generó en **Inglés**. Pulsa **✨ Analizar Caso Clínico** a la izquierda para regenerar todo el análisis y las citas en español."
+                )
             c_rep_h, c_cie_pop = st.columns([0.88, 0.12])
             c_rep_h.markdown(tr("col2_title"))
             es_en = st.session_state.get("lang") == "en"
