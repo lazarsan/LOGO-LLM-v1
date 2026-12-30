@@ -269,7 +269,7 @@ def apply_copilot_theme():
             font-size: 0.74rem; font-weight: 600; letter-spacing: 0.01em;
         }
         .pill-info { background: #F1F5F9; color: #475569; }
-        .pill-warn { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+        .pill-warn { background: #FEF3C7; color: #f7ca16; border: 1px solid #FDE68A; }
         .pill-danger { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
         .pill-success { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
         .cite-chip {
