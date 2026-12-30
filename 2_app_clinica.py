@@ -1630,7 +1630,6 @@ if vista_activa == "🩺 Consulta Clínica":
             tr("dom_label"),
             [t.value for t in TipoTrastorno],
             index=st.session_state.get("idx_trast_auto", 0),
-            index=st.session_state.get("idx_trast_auto", 0),
             format_func=lambda x: {
                 "Disfagia Neurogénica": "Neurogenic Dysphagia",
                 "Disartria": "Dysarthria",
