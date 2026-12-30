@@ -1634,7 +1634,7 @@ if vista_activa == "🩺 Consulta Clínica":
                 "Disfagia Neurogénica": "Neurogenic Dysphagia",
                 "Disartria": "Dysarthria",
                 "Afasia": "Aphasia",
-                "Dispraxia / Apraxia del Habla / Orofacial": "Apraxia of Speech / Orofacial Apiaxia",
+                "Dispraxia / Apraxia del Habla / Orofacial": "Apraxia of Speech / Orofacial Apraxia",
             }.get(x, x) if st.session_state.get("lang") == "en" else x,
         )
         instrumental = st.checkbox(tr("inst_label"))
