@@ -269,7 +269,7 @@ def apply_copilot_theme():
             font-size: 0.74rem; font-weight: 600; letter-spacing: 0.01em;
         }
         .pill-info { background: #F1F5F9; color: #475569; }
-        .pill-warn { background: #FEF3C7; color: #f7ca16; border: 1px solid #FDE68A; }
+        .pill-warn { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
         .pill-danger { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
         .pill-success { background: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
         .cite-chip {
@@ -593,7 +593,7 @@ def renderizar_dilema_copilot(texto_dilema: str):
     es_en_d = st.session_state.get("lang") == "en"
     patrones = [
         (r'\[(?:Bloque|Block) 1[^\]]*\]:?', "Operational Recommendation" if es_en_d else "Recomendación Operativa", "pill-success", "#15803D"),
-        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#FEF3C7"),
+        (r'\[(?:Bloque|Block) 2[^\]]*\]:?', "Certainty & Evidence Level" if es_en_d else "Grado de Certeza y Evidencia", "pill-warn", "#B45309"),
         (r'\[(?:Bloque|Block) 3[^\]]*\]:?', "Red Flags & Contraindications" if es_en_d else "Banderas Rojas y Contraindicaciones", "pill-danger", "#B91C1C"),
     ]
 
@@ -1439,9 +1439,9 @@ with c_nav2:
                 )
             st.info("💡 Descarga el PDF desde el enlace e incorpóralo auditado en la pestaña **🧬 Evidencia Científica**.")
     else:
-        st.caption("✅ RAG Actualizado")
+        st.caption("✅ RAG Up to Date" if st.session_state.get("lang") == "en" else "✅ RAG Actualizado")
 with c_nav3:
-    mostrar_inspector = st.toggle("Inspector CitaRAG", value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
+    mostrar_inspector = st.toggle("CitaRAG Inspector" if st.session_state.get("lang") == "en" else "Inspector CitaRAG", value=True, disabled=(vista_activa != "🩺 Consulta Clínica"))
 
 # ==============================================================================
 # VISTA 1: CONSULTA CLÍNICA (ESTACIÓN DE TRABAJO DEL LOGOPEDA)
@@ -1653,12 +1653,12 @@ if vista_activa == "🩺 Consulta Clínica":
             )
 
         directiva_idioma = (
-            "\n10. OUTPUT LANGUAGE (ENGLISH): Write ALL narrative text values in the JSON output "
-            "(pathophysiological analysis, differential diagnosis, dilemma resolution, interventions, "
-            "scales, dietary guidance, safety alerts, and EVERY 'hecho_clinico_factual' summary inside 'evidencia_rag') "
-            "in precise clinical English, translating any Spanish source text accurately while keeping all JSON "
-            "schema keys, SNOMED CT codes, ICD-11 codes, and study IDs unchanged. Select the exact primary source IDs ('id_nodo') from the top-ranked retrieved nodes in Layer 1 and Layer 2 that directly support your clinical reasoning."
-            if st.session_state.get("lang") == "en" else ""
+            "\n10. MANDATORY ENGLISH OUTPUT: Write EVERY SINGLE narrative string in the JSON output in clinical English. "
+            "This STRICTLY includes all fields inside 'evidencia_rag' ('hecho_clinico_factual' AND 'fuente_documental'): "
+            "translate all Spanish source facts and locators into accurate English while keeping JSON keys, SNOMED CT codes, "
+            "ICD-11 codes, and exact study/node IDs ('id_nodo') unchanged. Include between 5 and 7 distinct sources from Layers 1, 2, and 3."
+            if st.session_state.get("lang") == "en" else
+            "\n10. TRAZABILIDAD OBLIGATORIA: Incluye entre 5 y 7 fuentes distintas ('id_nodo') combinando Capa 1, Capa 2 y Capa 3 (si aplica) dentro de 'evidencia_rag'."
         )
 
         prompt = (
@@ -2482,6 +2482,18 @@ if "reporte" in st.session_state:
                     )
 
                     with st.expander(f"{icono_fuente} · {id_limpio}", expanded=True):
+                        if es_en:
+                            for es_t, en_t in [
+                                ("Patología: Ataxia Hereditaria", "Condition: Hereditary Ataxia"),
+                                ("Patología: Enfermedad de Parkinson", "Condition: Parkinson's Disease"),
+                                ("Patología: Daño Cerebral Adquirido", "Condition: Acquired Brain Injury"),
+                                ("Dominio: Disfagia", "Domain: Dysphagia"),
+                                ("Dominio: Disartria", "Domain: Dysarthria"),
+                                ("Dominio: Afasia", "Domain: Aphasia"),
+                                ("Dominio: Dispraxia", "Domain: Apraxia"),
+                            ]:
+                                titulo_mostrar = titulo_mostrar.replace(es_t, en_t)
+                                cita.fuente_documental = cita.fuente_documental.replace(es_t, en_t)
                         st.markdown(f"**{titulo_mostrar}**")
                         if not es_tier_generico:
                             lbl_loc = "Locator" if es_en else "Localizador"
