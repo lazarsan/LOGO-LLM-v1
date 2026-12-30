@@ -1630,6 +1630,7 @@ if vista_activa == "🩺 Consulta Clínica":
             tr("dom_label"),
             [t.value for t in TipoTrastorno],
             index=st.session_state.get("idx_trast_auto", 0),
+            index=st.session_state.get("idx_trast_auto", 0),
             format_func=lambda x: {
                 "Disfagia Neurogénica": "Neurogenic Dysphagia",
                 "Disartria": "Dysarthria",
@@ -1747,11 +1748,24 @@ if vista_activa == "🩺 Consulta Clínica":
                     llm_activo = LlamaOpenAI(model="gpt-4o", temperature=0.0)
                     rep_gen = llm_activo.as_structured_llm(ReporteClinicoLogopedico).complete(prompt).raw
                     notas_low = normalizar_nombre(notas_limpias)
-                    if not instrumental and any(w in notas_low for w in ["disfagia", "deglu", "atragant", "aspiraci", "dysphagia", "swallow", "chok", "fees", "vfss"]):
+                    frases_eval = re.split(r'[.;\n]+', notas_low)
+                    negaciones_degl = [
+                        "sin disfagia", "no disfagia", "deglucion conservada", "deglucion normal",
+                        "sin alteracion deglutoria", "no complaints of swallowing", "no subjective complaints",
+                        "normal swallowing", "intact swallowing", "no dysphagia", "denies dysphagia"
+                    ]
+                    sospecha_deglutoria = (trast_sel == TipoTrastorno.DISFAGIA.value) or any(
+                        any(w in fr for w in ["disfagia", "atragant", "aspiraci", "dysphagia", "chok", "penetracion", "penetration", "residuo faringeo"])
+                        and not any(neg in fr for neg in negaciones_degl)
+                        for fr in frases_eval
+                    )
+                    if not instrumental and sospecha_deglutoria:
                         if not any("fees" in normalizar_nombre(e) or "vfss" in normalizar_nombre(e) for e in rep_gen.evaluacion.escalas_sugeridas):
-                            rep_gen.evaluacion.escalas_sugeridas.insert(0, "FEES / VFSS (Evaluación instrumental de la deglución — pendiente)")
+                            lbl_fees = "FEES / VFSS (Instrumental swallowing assessment — pending)" if st.session_state.get("lang") == "en" else "FEES / VFSS (Evaluación instrumental de la deglución — pendiente)"
+                            rep_gen.evaluacion.escalas_sugeridas.insert(0, lbl_fees)
                         if not any("mecv" in normalizar_nombre(e) or "eat-10" in normalizar_nombre(e) or "eat 10" in normalizar_nombre(e) for e in rep_gen.evaluacion.escalas_sugeridas):
-                            rep_gen.evaluacion.escalas_sugeridas.insert(1, "MECV-V / EAT-10 (Cribado clínico de seguridad y eficacia deglutoria)")
+                            lbl_mecv = "MECV-V / EAT-10 (Clinical dysphagia screening)" if st.session_state.get("lang") == "en" else "MECV-V / EAT-10 (Cribado clínico de seguridad y eficacia deglutoria)"
+                            rep_gen.evaluacion.escalas_sugeridas.insert(1, lbl_mecv)
                     st.session_state["reporte"] = rep_gen
                     st.session_state["fenotipos_ataxia_det"] = fenotipos_ataxia_det
                     st.session_state.pop("ensayos_externos", None)
