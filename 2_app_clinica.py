@@ -227,13 +227,16 @@ def apply_copilot_theme():
             background-color: #F8FAFC;
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
         }
-        button[kind="primary"] {
+        button[kind="primary"],
+        div[data-testid="stFormSubmitButton"] button {
             background-color: #0F6CBD !important;
             border-color: #0F6CBD !important;
+            color: #FFFFFF !important;
             border-radius: 8px !important;
             font-weight: 600 !important;
         }
-        button[kind="primary"]:hover { background-color: #115EA3 !important; }
+        button[kind="primary"]:hover,
+        div[data-testid="stFormSubmitButton"] button:hover { background-color: #115EA3 !important; }
         .stDownloadButton button { border-radius: 8px !important; font-weight: 500 !important; }
         .top-navbar {
             display: flex;
@@ -2721,9 +2724,17 @@ st.caption(
 # VISTA 1B: ASK LOGO-PILOT (PREGUNTAS CLÍNICAS EN LENGUAJE NATURAL CON CITA-RAG)
 # ==============================================================================
 if vista_activa == "💬 Pregunta a LOGO-Pilot":
+    es_en_ask = st.session_state.get("lang") == "en"
 
-    st.markdown("#### 💬 Pregunta a LOGO-Pilot · Consulta Clínica Basada en Evidencia")
+    st.markdown(
+        "#### 💬 Ask LOGO-Pilot · Evidence-Based Clinical Query"
+        if es_en_ask else
+        "#### 💬 Pregunta a LOGO-Pilot · Consulta Clínica Basada en Evidencia"
+    )
     st.caption(
+        "Ask any clinical question on neurological Speech-Language Pathology (ABI, Parkinson's Disease, or Hereditary Ataxias). "
+        "All answers are generated strictly from the audited corpus and enforce GRADE/ESO safety guardrails."
+        if es_en_ask else
         "Formula cualquier pregunta clínica sobre logopedia neurológica (DCA, Parkinson o Ataxias Hereditarias). "
         "Todas las respuestas se generan exclusivamente a partir del corpus auditado y respetan los cortafuegos GRADE/ESO."
     )
@@ -2731,27 +2742,36 @@ if vista_activa == "💬 Pregunta a LOGO-Pilot":
     c_ask_filt, c_ask_clear = st.columns([0.82, 0.18])
     with c_ask_filt:
         filtro_pat_ask = st.selectbox(
-            "Filtrar contexto por patología (opcional):",
+            "Filter context by condition (optional):" if es_en_ask else "Filtrar contexto por patología (opcional):",
             ["Todas las patologías (DCA · Parkinson · Ataxias)", "Daño Cerebral Adquirido", "Enfermedad de Parkinson", "Ataxia Hereditaria"],
-            key="filtro_ask_pat"
+            key="filtro_ask_pat",
+            format_func=lambda x: {
+                "Todas las patologías (DCA · Parkinson · Ataxias)": "All conditions (ABI · Parkinson's · Ataxias)",
+                "Daño Cerebral Adquirido": "Acquired Brain Injury (ABI)",
+                "Enfermedad de Parkinson": "Parkinson's Disease (PD)",
+                "Ataxia Hereditaria": "Hereditary Ataxia",
+            }.get(x, x) if es_en_ask else x,
         )
     with c_ask_clear:
         st.write("")
-        if st.button("🗑️ Limpiar chat", use_container_width=True):
+        if st.button("🗑️ Clear chat" if es_en_ask else "🗑️ Limpiar chat", use_container_width=True):
             st.session_state["mensajes_ask"] = []
             st.rerun()
 
+    saludo_inicial = (
+        "I am the **Ask LOGO-Pilot** module. You can ask me about assessment criteria "
+        "(e.g., *When should FEES/VFSS be requested in Friedreich's ataxia?*), intervention efficacy "
+        "(*What does evidence say about LSVT or EMST in Parkinson's disease?*), or clinical contraindications."
+        if es_en_ask else
+        "Soy el módulo **Pregunta a LOGO-Pilot**. Puedes consultarme sobre criterios de evaluación "
+        "(ej. *¿Cuándo derivar a FEES/VFSS en Ataxia de Friedreich?*), eficacia de técnicas (*¿Qué dice la evidencia sobre LSVT o EMST en Parkinson?*) "
+        "o contraindicaciones clínicas."
+    )
+
     if "mensajes_ask" not in st.session_state or not st.session_state["mensajes_ask"]:
-        st.session_state["mensajes_ask"] = [
-            {
-                "role": "assistant",
-                "content": (
-                    "Soy el módulo **Pregunta a LOGO-Pilot**. Puedes consultarme sobre criterios de evaluación "
-                    "(ej. *¿Cuándo derivar a FEES/VFSS en Ataxia de Friedreich?*), eficacia de técnicas (*¿Qué dice la evidencia sobre LSVT o EMST en Parkinson?*) "
-                    "o contraindicaciones clínicas."
-                )
-            }
-        ]
+        st.session_state["mensajes_ask"] = [{"role": "assistant", "content": saludo_inicial}]
+    else:
+        st.session_state["mensajes_ask"][0]["content"] = saludo_inicial
 
     # 1. Saludo inicial (siempre arriba)
     primer_msg = st.session_state["mensajes_ask"][0]
@@ -2759,21 +2779,21 @@ if vista_activa == "💬 Pregunta a LOGO-Pilot":
         st.markdown(formatear_texto_copilot(primer_msg["content"]), unsafe_allow_html=True)
 
     # 2. Campo de escritura limpio, una sola vez debajo del saludo
-    st.markdown("**✍️ Escribe tu consulta clínica:**")
+    st.markdown("**✍️ Enter your clinical query:**" if es_en_ask else "**✍️ Escribe tu consulta clínica:**")
     with st.form("form_pregunta_clinica", clear_on_submit=True, border=False):
         c_q1, c_q2 = st.columns([0.84, 0.16])
         pregunta_clinica = c_q1.text_input(
-            "Consulta clínica",
-            placeholder="Ej. ¿Cuándo está indicada la videofluoroscopia en Ataxia de Friedreich?",
+            "Clinical query" if es_en_ask else "Consulta clínica",
+            placeholder="E.g., When is videofluoroscopy (VFSS) indicated in Friedreich's ataxia?" if es_en_ask else "Ej. ¿Cuándo está indicada la videofluoroscopia en Ataxia de Friedreich?",
             label_visibility="collapsed"
         )
-        enviar_pregunta = c_q2.form_submit_button("Enviar ➤", type="primary", use_container_width=True)
+        enviar_pregunta = c_q2.form_submit_button("Send ➤" if es_en_ask else "Enviar ➤", type="primary", use_container_width=True)
 
     if enviar_pregunta and pregunta_clinica.strip():
         pregunta_segura = anonimizar_texto_clinico(pregunta_clinica)
         st.session_state["mensajes_ask"].append({"role": "user", "content": pregunta_segura})
 
-        with st.spinner("Consultando guías clínicas..."):
+        with st.spinner("Querying clinical guidelines..." if es_en_ask else "Consultando guías clínicas..."):
             indice = inicializar_indice()
             query_rag = pregunta_segura if "Todas" in filtro_pat_ask else f"{filtro_pat_ask}: {pregunta_segura}"
             nodos_ask = indice.as_retriever(similarity_top_k=7).retrieve(query_rag)
@@ -2798,11 +2818,16 @@ if vista_activa == "💬 Pregunta a LOGO-Pilot":
                 for _, r in rs_relevantes[:4]
             ]) or "Sin registros específicos adicionales en Capa 2."
 
-            # Añadimos contexto breve de los últimos 2 turnos para mantener el hilo si hace repreguntas
             historial_previo = "\n".join([
                 f"{m['role'].upper()}: {m['content']}"
                 for m in st.session_state["mensajes_ask"][1:-1][-4:]
             ])
+
+            regla_idioma_ask = (
+                "5. OUTPUT LANGUAGE (ENGLISH): Write the ENTIRE response in precise clinical English, translating all retrieved evidence while keeping exact source IDs in brackets (e.g., [CLM-M-00138], [ATX-007])."
+                if es_en_ask else
+                "5. IDIOMA DE SALIDA (ESPAÑOL): Redacta toda la respuesta en español clínico."
+            )
 
             prompt_ask = (
                 "Eres el módulo Pregunta a LOGO-Pilot, un asistente clínico experto en Logopedia Neurológica. "
@@ -2817,7 +2842,8 @@ if vista_activa == "💬 Pregunta a LOGO-Pilot":
                 "1. Cita SIEMPRE la fuente exacta entre corchetes tras cada afirmación clínica (ej. [CLM-M-00138], [ATX-007], [COCHRANE-2014-RESUMEN]).\n"
                 "2. Respeta los cortafuegos de seguridad: desaconseja NMES en Ataxia de Friedreich, restringe tDCS a ensayos clínicos y nunca prescribas espesantes IDDSI sin evaluación instrumental previa (FEES/VFSS).\n"
                 "3. Si el corpus no contiene evidencia suficiente para responder algún aspecto, decláralo explícitamente sin inventar datos.\n"
-                "4. Estructura la respuesta de forma clara, directa y útil para la toma de decisiones en consulta."
+                "4. Estructura la respuesta de forma clara, directa y útil para la toma de decisiones en consulta.\n"
+                f"{regla_idioma_ask}"
             )
 
             llm_ask = LlamaOpenAI(model="gpt-4o", temperature=0.1)
@@ -2825,7 +2851,6 @@ if vista_activa == "💬 Pregunta a LOGO-Pilot":
             st.session_state["mensajes_ask"].append({"role": "assistant", "content": respuesta_ask})
             st.rerun()
 
-    # Renderizado persistente de TODO el historial debajo del formulario (pares más recientes primero)
     historial_usuario_asistente = st.session_state["mensajes_ask"][1:]
     pares = [historial_usuario_asistente[i:i+2] for i in range(0, len(historial_usuario_asistente), 2)]
     for par in reversed(pares):
