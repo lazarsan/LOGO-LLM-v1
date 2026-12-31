@@ -2863,10 +2863,17 @@ if vista_activa == "💬 Pregunta a LOGO-Pilot":
 # VISTA 2: EXTRACTOR Y AUDITOR DE EVIDENCIA CIENTÍFICA (C2)
 # ==============================================================================
 elif vista_activa == "🧬 Evidencia Científica":
-    st.markdown("#### 🧬 Extractor y Auditor de Evidencia Científica (Capa 2)")
+    es_en_ev = st.session_state.get("lang") == "en"
+
+    st.markdown(
+        "#### 🧬 Scientific Evidence Extractor & Auditor (Layer 2)"
+        if es_en_ev else
+        "#### 🧬 Extractor y Auditor de Evidencia Científica (Capa 2)"
+    )
     st.caption(
-        "Procesa Revisiones Sistemáticas, Ensayos Clínicos y Artículos Primarios para alimentar "
-        "`capa_evidencia_rs.json` sin contaminar los protocolos clínicos de la Capa 1."
+        "Processes Systematic Reviews, Clinical Trials, and Primary Articles to feed `capa_evidencia_rs.json` without contaminating Layer 1 clinical protocols."
+        if es_en_ev else
+        "Procesa Revisiones Sistemáticas, Ensayos Clínicos y Artículos Primarios para alimentar `capa_evidencia_rs.json` sin contaminar los protocolos clínicos de la Capa 1."
     )
 
     if "capa_rs_acumulada" not in st.session_state:
@@ -2876,39 +2883,67 @@ elif vista_activa == "🧬 Evidencia Científica":
 
     with col_ext_izq:
         with st.container(border=True):
-            st.markdown("**1. Carga y Metadatos del Documento**")
-            pdf_subido = st.file_uploader("Sube el PDF científico:", type=["pdf"], key="uploader_capa2")
+            st.markdown("**1. Document Upload & Metadata**" if es_en_ev else "**1. Carga y Metadatos del Documento**")
+            pdf_subido = st.file_uploader(
+                "Upload scientific PDF:" if es_en_ev else "Sube el PDF científico:",
+                type=["pdf"],
+                key="uploader_capa2"
+            )
 
             tipo_doc = st.selectbox(
-                "Tipo de documento científico:",
+                "Scientific document type:" if es_en_ev else "Tipo de documento científico:",
                 [
                     "Revisión Sistemática / Metaanálisis",
                     "Ensayo Clínico Aleatorizado / Clinical Trial",
                     "Artículo Científico Primario / Observacional"
-                ]
+                ],
+                format_func=lambda x: {
+                    "Revisión Sistemática / Metaanálisis": "Systematic Review / Meta-Analysis",
+                    "Ensayo Clínico Aleatorizado / Clinical Trial": "Randomized Controlled Trial / Clinical Trial",
+                    "Artículo Científico Primario / Observacional": "Primary / Observational Scientific Article"
+                }.get(x, x) if es_en_ev else x
             )
 
             patologia_ext = st.selectbox(
-                "Patología Neurológica Base:",
+                "Underlying Neurological Condition:" if es_en_ev else "Patología Neurológica Base:",
                 [p.value for p in PatologiaBase],
                 index=2,
-                key="pat_extractor"
+                key="pat_extractor",
+                format_func=lambda x: {
+                    "Daño Cerebral Adquirido": "Acquired Brain Injury (ABI)",
+                    "Enfermedad de Parkinson": "Parkinson's Disease (PD)",
+                    "Ataxia Hereditaria": "Hereditary Ataxia"
+                }.get(x, x) if es_en_ev else x
             )
 
             c_id, c_anio = st.columns([0.65, 0.35])
-            id_base = c_id.text_input("Identificador corto (sin espacios):", value="COCHRANE-2014-ATX")
-            anio_pub = c_anio.number_input("Año:", min_value=1990, max_value=2030, value=2024, step=1)
+            id_base = c_id.text_input(
+                "Short identifier (no spaces):" if es_en_ev else "Identificador corto (sin espacios):",
+                value="COCHRANE-2014-ATX"
+            )
+            anio_pub = c_anio.number_input(
+                "Year:" if es_en_ev else "Año:",
+                min_value=1990, max_value=2030, value=2024, step=1
+            )
 
-            st.caption("🟢 Bajo riesgo / Certeza moderada-alta · 🟡 Precaución / Piloto · 🔴 Alto riesgo / Certeza muy baja")
-            procesar_doc = st.button("⚙️ Extraer Metadatos, Estadística y Sesgo", type="primary", use_container_width=True)
+            st.caption(
+                "🟢 Low risk / Moderate-high certainty · 🟡 Caution / Pilot · 🔴 High risk / Very low certainty"
+                if es_en_ev else
+                "🟢 Bajo riesgo / Certeza moderada-alta · 🟡 Precaución / Piloto · 🔴 Alto riesgo / Certeza muy baja"
+            )
+            procesar_doc = st.button(
+                "⚙️ Extract Metadata, Statistics & Bias" if es_en_ev else "⚙️ Extraer Metadatos, Estadística y Sesgo",
+                type="primary",
+                use_container_width=True
+            )
 
     if procesar_doc:
         if not pdf_subido:
-            st.warning("Por favor, sube primero un archivo PDF.")
+            st.warning("Please upload a PDF file first." if es_en_ev else "Por favor, sube primero un archivo PDF.")
         elif not id_base.strip():
-            st.warning("Escribe un identificador corto (ej. COCHRANE-2014-ATX).")
+            st.warning("Please enter a short identifier (e.g., COCHRANE-2014-ATX)." if es_en_ev else "Escribe un identificador corto (ej. COCHRANE-2014-ATX).")
         else:
-            with st.spinner("Analizando texto, variables continuas/categóricas y riesgo de sesgo con GPT-4o..."):
+            with st.spinner("Analyzing text, continuous/categorical variables, and risk of bias with GPT-4o..." if es_en_ev else "Analizando texto, variables continuas/categóricas y riesgo de sesgo con GPT-4o..."):
                 lector = PdfReader(pdf_subido)
                 paginas = []
                 for i, pag in enumerate(lector.pages[:35]):
@@ -2916,6 +2951,11 @@ elif vista_activa == "🧬 Evidencia Científica":
                     if txt.strip():
                         paginas.append(f"--- PÁGINA {i + 1} ---\n{txt}")
                 texto_pdf = "\n\n".join(paginas)[:48000]
+
+                regla_lang_ext = (
+                    "- OUTPUT LANGUAGE: Write all extracted narrative fields ('intervencion_evaluada', 'comparadores', 'desenlaces_primarios_secundarios', 'riesgo_sesgo_calidad', 'nivel_evidencia', 'limitaciones', 'contenido_chunk') in precise clinical ENGLISH.\n"
+                    if es_en_ev else ""
+                )
 
                 prompt_extraccion = (
                     f"Eres un metodólogo clínico experto en Medicina Basada en la Evidencia y Logopedia Neurológica. "
@@ -2929,7 +2969,8 @@ elif vista_activa == "🧬 Evidencia Científica":
                     "- Clasifica 'evidence_tier' como 'Tier_1' (Guías de práctica clínica, manuales clínicos y ECA validados), 'Tier_2' (Literatura observacional, RS, metaanálisis y síntesis metodológicas) o 'Tier_3' (Práctica clínica, RWE, estudios piloto controlados, consensos y matrices expertas).\n"
                     "- Clasifica 'evidence_status' como 'insufficient_rct' (sin ECA concluyentes pero plausible/seguro), 'contraindicated_or_harmful' (provoca fatiga extrema o riesgo de aspiración) o 'supported' (respaldo favorable).\n"
                     "- Especifica 'subtipo_ataxia' (friedreich, sca3, sca2, sca6, sca_general o hereditaria_inespecifica), 'phenotypes' e 'intervention_intent'.\n"
-                    "- Extrae intervenciones/comparadores, desenlaces primarios/secundarios, instrumentos y tiempos de medición, variables continuas, variables categóricas, hallazgos cualitativos y riesgo de sesgo (Cochrane RoB 2, ROBINS-I, JBI o GRADE).\n\n"
+                    "- Extrae intervenciones/comparadores, desenlaces primarios/secundarios, instrumentos y tiempos de medición, variables continuas, variables categóricas, hallazgos cualitativos y riesgo de sesgo (Cochrane RoB 2, ROBINS-I, JBI o GRADE).\n"
+                    f"{regla_lang_ext}\n"
                     f"TEXTO DEL DOCUMENTO ({pdf_subido.name}):\n{texto_pdf}"
                 )
 
@@ -2973,32 +3014,59 @@ elif vista_activa == "🧬 Evidencia Científica":
                 with open("capa_evidencia_rs.json", "w", encoding="utf-8") as f_out:
                     json.dump(st.session_state["capa_rs_acumulada"], f_out, ensure_ascii=False, indent=2)
                 cargar_capa_rs.clear()
-                st.success(f"Extraídos {len(nuevos_registros)} bloques de '{pdf_subido.name}' e integrados en memoria activa.")
+                st.success(
+                    f"Extracted {len(nuevos_registros)} chunks from '{pdf_subido.name}' and integrated into active memory."
+                    if es_en_ev else
+                    f"Extraídos {len(nuevos_registros)} bloques de '{pdf_subido.name}' e integrados en memoria activa."
+                )
 
     with col_ext_der:
-        st.markdown("**2. Auditoría Visual y Exportación JSON**")
+        st.markdown("**2. Visual Audit & JSON Export**" if es_en_ev else "**2. Auditoría Visual y Exportación JSON**")
         bloques_mostrar = st.session_state.get("ultimos_extraidos") or st.session_state["capa_rs_acumulada"][-6:]
         if bloques_mostrar:
             for b in bloques_mostrar:
                 emoji_s, desc_s, color_bg = evaluar_semaforo(b.get("riesgo_sesgo_calidad", ""), b.get("nivel_evidencia", ""))
-                with st.expander(f"{emoji_s} {b.get('rs_id')} · {b.get('seccion_rs')} ({b.get('dominio_clinico')})", expanded=True):
+                dom_b = b.get("dominio_clinico", "")
+                if es_en_ev:
+                    dom_b = {
+                        "Evaluación": "Assessment",
+                        "Disartria": "Dysarthria",
+                        "Disfagia Neurogénica": "Neurogenic Dysphagia",
+                        "Afasia": "Aphasia",
+                        "Dispraxia": "Apraxia",
+                        "General": "General"
+                    }.get(dom_b, dom_b)
+
+                lbl_bias_b = "Risk of bias / Quality" if es_en_ev else "Riesgo de sesgo / Calidad"
+                lbl_lvl_b = "Level" if es_en_ev else "Nivel"
+                lbl_int_b = "Intervention" if es_en_ev else "Intervención"
+                lbl_comp_b = "Comparators" if es_en_ev else "Comparadores"
+                lbl_out_b = "Outcomes" if es_en_ev else "Desenlaces"
+                lbl_cont_b = "Continuous" if es_en_ev else "Continuas"
+                lbl_cat_b = "Categorical" if es_en_ev else "Categóricas"
+
+                with st.expander(f"{emoji_s} {b.get('rs_id')} · {b.get('seccion_rs')} ({dom_b})", expanded=True):
                     st.markdown(
                         f"<div style='background-color:{color_bg}; padding:6px 10px; border-radius:6px; font-size:0.83rem; color:#0F172A; margin-bottom:8px;'>"
                         f"<strong>{emoji_s} {desc_s}</strong><br>"
-                        f"<span>Riesgo de sesgo / Calidad: {b.get('riesgo_sesgo_calidad')} · Nivel: {b.get('nivel_evidencia')}</span>"
+                        f"<span>{lbl_bias_b}: {b.get('riesgo_sesgo_calidad')} · {lbl_lvl_b}: {b.get('nivel_evidencia')}</span>"
                         f"</div>",
                         unsafe_allow_html=True
                     )
-                    st.markdown(f"**Intervención:** {b.get('intervencion_evaluada')} | **Comparadores:** {b.get('comparadores')}")
-                    st.markdown(f"**Desenlaces:** {b.get('desenlaces_primarios_secundarios')} ({b.get('herramientas_evaluacion')})")
-                    st.markdown(f"**Continuas:** {b.get('variables_continuas')} | **Categóricas:** {b.get('variables_categoricas')}")
+                    st.markdown(f"**{lbl_int_b}:** {b.get('intervencion_evaluada')} | **{lbl_comp_b}:** {b.get('comparadores')}")
+                    st.markdown(f"**{lbl_out_b}:** {b.get('desenlaces_primarios_secundarios')} ({b.get('herramientas_evaluacion')})")
+                    st.markdown(f"**{lbl_cont_b}:** {b.get('variables_continuas')} | **{lbl_cat_b}:** {b.get('variables_categoricas')}")
                     st.write(b.get("contenido_chunk"))
         else:
-            st.info("Sube un PDF científico a la izquierda para comenzar la extracción estructurada.")
+            st.info(
+                "Upload a scientific PDF on the left to start structured extraction."
+                if es_en_ev else
+                "Sube un PDF científico a la izquierda para comenzar la extracción estructurada."
+            )
 
         total_bloques = len(st.session_state["capa_rs_acumulada"])
         st.download_button(
-            label=f"📥 Descargar capa_evidencia_rs.json ({total_bloques} bloques)",
+            label=f"📥 Download capa_evidencia_rs.json ({total_bloques} chunks)" if es_en_ev else f"📥 Descargar capa_evidencia_rs.json ({total_bloques} bloques)",
             data=json.dumps(st.session_state["capa_rs_acumulada"], ensure_ascii=False, indent=2),
             file_name="capa_evidencia_rs.json",
             mime="application/json",
