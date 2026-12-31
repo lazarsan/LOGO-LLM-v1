@@ -1416,10 +1416,15 @@ if not os.getenv("OPENAI_API_KEY"):
 novedades_evidencia = verificar_actualizaciones_evidencia()
 
 c_nav1, c_nav2, c_nav3 = st.columns([0.66, 0.18, 0.16])
+es_admin = str(st.query_params.get("admin", "")).lower() in ["1", "true", "audit"]
+opciones_nav = ["🩺 Consulta Clínica", "💬 Pregunta a LOGO-Pilot", "🧬 Evidencia Científica"]
+if es_admin:
+    opciones_nav.append("🛡️ Auditoría AI Act")
+
 with c_nav1:
     vista_activa = st.segmented_control(
         "Espacio de trabajo",
-        ["🩺 Consulta Clínica", "💬 Pregunta a LOGO-Pilot", "🧬 Evidencia Científica", "🛡️ Auditoría AI Act"],
+        opciones_nav,
         default="🩺 Consulta Clínica",
         label_visibility="collapsed",
         format_func=lambda x: {
